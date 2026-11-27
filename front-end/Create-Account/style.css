@@ -86,3 +86,247 @@ body {
     height: 32px;
   }
 }
+:root {
+  --account-blue: #0874b9;
+  --account-text: #0b0b0b;
+  --account-muted: #625e5e;
+}
+.account-page {
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.account-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 36px 24px;
+  background: #fff;
+}
+
+.account-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #282828;
+  text-decoration: none;
+}
+
+.account-logo {
+  width: 15px;
+  height: 15px;
+  margin-right: 1px;
+  flex: 0 0 auto;
+}
+
+.account-brand-name {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.15px;
+}
+
+.account-brand-divider {
+  width: 1px;
+  height: 12px;
+  margin: 0 2px;
+  background: #d5d5d5;
+}
+
+.account-brand-portal {
+  color: #5c5757;
+  font-size: 8px;
+  letter-spacing: 0.55px;
+  white-space: nowrap;
+}
+
+.account-card h1 {
+  margin: 18px 0 4px;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.55px;
+  line-height: 1.12;
+}
+
+.title-break {
+  display: none;
+}
+
+.account-intro {
+  margin: 0 0 20px;
+  color: var(--account-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.account-field {
+  margin-bottom: 11px;
+}
+
+.field-label-row {
+  min-height: 14px;
+}
+
+.account-field .form-label {
+  display: block;
+  margin: 0 0 5px;
+  color: #252323;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+}
+
+.sso-note,
+.text-action {
+  margin-bottom: 5px;
+  color: var(--account-blue);
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.account-input {
+  height: 26px;
+  min-height: 26px;
+  padding: 4px 8px;
+  border-color: #ddd;
+  border-radius: 2px;
+  font-size: 10px;
+  box-shadow: none;
+}
+
+.account-input::placeholder {
+  color: #aaa;
+  opacity: 1;
+}
+
+.account-input:focus {
+  border-color: #8dbbda;
+  box-shadow: 0 0 0 2px rgb(8 116 185 / 10%);
+}
+
+.text-action {
+  padding: 0;
+  background: none;
+  border: 0;
+  line-height: 1;
+}
+
+.password-meter {
+  height: 3px;
+  margin-top: 6px;
+  background: #e6e6e6;
+}
+
+.password-meter span {
+  display: block;
+  width: 75%;
+  height: 100%;
+  background: var(--account-blue);
+  transition: width 160ms ease;
+}
+
+.password-hint {
+  min-height: 19px;
+  margin: 4px 0 0;
+  color: #6a6666;
+  font-size: 8px;
+  line-height: 1.2;
+}
+
+.confirm-field {
+  margin-top: 1px;
+}
+
+.agreement-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 2px 0 14px;
+  padding-left: 0;
+  color: #555;
+  font-size: 8px;
+  line-height: 1.25;
+}
+
+.agreement-row .form-check-input {
+  width: 10px;
+  height: 10px;
+  margin: 1px 0 0;
+  flex: 0 0 auto;
+  border-color: #aaa;
+  border-radius: 2px;
+}
+
+.agreement-row .form-check-input:checked {
+  background-color: var(--account-blue);
+  border-color: var(--account-blue);
+}
+
+.agreement-row a,
+.signin-prompt a {
+  color: var(--account-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.agreement-row a:hover,
+.signin-prompt a:hover {
+  text-decoration: underline;
+}
+
+.create-account-button {
+  height: 27px;
+  padding: 3px 8px;
+  color: #fff;
+  background: #000;
+  border: 1px solid #000;
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.create-account-button:hover,
+.create-account-button:focus-visible {
+  color: #fff;
+  background: #242424;
+}
+
+.create-account-button span {
+  margin-left: 2px;
+  font-size: 14px;
+  font-weight: 400;
+  vertical-align: -1px;
+}
+
+.signin-prompt {
+  margin: 17px 0 0;
+  color: #696363;
+  font-size: 9px;
+  text-align: center;
+}
+
+.signin-prompt a {
+  margin-left: 2px;
+  font-size: 9px;
+}
+
+@media (max-width: 480px) {
+  .account-page {
+    min-height: 100svh;
+    padding: 10px;
+  }
+
+  .account-card {
+    max-width: 360px;
+    padding: 25px clamp(22px, 7vw, 36px) 22px;
+  }
+}
+
+@media (max-width: 350px) {
+  .account-card h1 {
+    font-size: 23px;
+  }
+
+  .account-brand-portal {
+    font-size: 7px;
+  }
+}

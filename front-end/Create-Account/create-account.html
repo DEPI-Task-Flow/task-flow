@@ -48,5 +48,89 @@
       </div>
     </nav>
   </header>
+  <main class="account-page container-fluid d-flex justify-content-center align-items-center">
+    <section class="account-card" aria-labelledby="create-account-title">
+      <a class="account-brand" href="#" aria-label="TaskFlow Enterprise Portal">
+        <svg class="account-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="13" height="13" rx="1.5" fill="#0874b9" />
+          <rect x="18" y="1" width="13" height="13" rx="1.5" fill="#050505" />
+          <rect x="1" y="18" width="13" height="13" rx="1.5" fill="#050505" />
+          <rect x="18" y="18" width="13" height="13" rx="1.5" fill="#0874b9" />
+        </svg>
+        <span class="account-brand-name">TASKFLOW</span>
+        <span class="account-brand-divider" aria-hidden="true"></span>
+        <span class="account-brand-portal">ENTERPRISE PORTAL</span>
+      </a>
+
+      <h1 id="create-account-title">
+        Create your TaskFlow<br class="title-break"> account
+      </h1>
+      <p class="account-intro">
+        Set up your corporate profile to collaborate and manage projects across your organization.
+      </p>
+
+      <form id="createAccountForm">
+        <div class="account-field">
+          <label class="form-label" for="fullName">FULL NAME</label>
+          <input class="form-control account-input" id="fullName" name="fullName"
+                 type="text" placeholder="E.g., Alex Vance" autocomplete="name" required>
+        </div>
+
+        <div class="account-field">
+          <div class="field-label-row d-flex justify-content-between align-items-center">
+            <label class="form-label" for="workEmail">WORK EMAIL ADDRESS</label>
+            <span class="sso-note">▣ Compatible</span>
+          </div>
+          <input class="form-control account-input" id="workEmail" name="workEmail"
+                 type="email" placeholder="name@company.com" autocomplete="email" required>
+        </div>
+
+        <div class="account-field">
+          <div class="field-label-row d-flex justify-content-between align-items-center">
+            <label class="form-label" for="password">PASSWORD</label>
+            <button class="text-action" id="togglePassword" type="button" aria-pressed="false">
+              Show
+            </button>
+          </div>
+          <input class="form-control account-input" id="password" name="password"
+                 type="password" placeholder="Create a strong password"
+                 autocomplete="new-password" required>
+          <div class="password-meter" aria-label="Password strength">
+            <span id="strengthFill"></span>
+          </div>
+          <p class="password-hint" id="passwordHint">
+            Must contain at least 8 characters, 1 uppercase, and 1 symbol.
+          </p>
+        </div>
+
+        <div class="account-field confirm-field">
+          <label class="form-label" for="confirmPassword">CONFIRM PASSWORD</label>
+          <input class="form-control account-input" id="confirmPassword"
+                 name="confirmPassword" type="password"
+                 placeholder="Re-enter your password"
+                 autocomplete="new-password" required>
+        </div>
+
+        <div class="agreement-row form-check">
+          <input class="form-check-input" id="agreeTerms" type="checkbox" required>
+          <label class="form-check-label" for="agreeTerms">
+            I agree to the
+            <a href="#enterprise-services-agreement">Enterprise Services Agreement</a>
+            and <a href="#privacy-statement">Privacy Statement</a>.
+          </label>
+        </div>
+
+        <button class="btn create-account-button w-100" type="submit">
+          Create Account <span aria-hidden="true">›</span>
+        </button>
+      </form>
+
+      <p class="signin-prompt">
+        Already have an account? <a href="#sign-in">Sign in›</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
