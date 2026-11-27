@@ -444,18 +444,14 @@
                   </span>
                 </div>
               </div>
-
-              <!-- Hover Tooltip -->
-              <div id="gantt-tooltip" class="tf-gantt-tooltip" hidden></div>
             </section>
 
-            <!-- Panel 3 Placeholder: Analytics -->
+            <!-- Panel 3 (Tab 3): Analytics Dashboard (Image 4) -->
             <section
               id="panel-analytics"
               role="tabpanel"
               aria-labelledby="tab-analytics"
-              class="tf-panel tf-placeholder-panel"
-              data-placeholder="analytics"
+              class="tf-panel tf-analytics-panel"
               hidden
             ></section>
           </section>
@@ -525,6 +521,7 @@
                   <option value="SC">Sarah Chen (SC)</option>
                   <option value="MV">Marcus Vance (MV)</option>
                   <option value="ER">Elena Rostova (ER)</option>
+                  <option value="DK">David Kim (DK)</option>
                 </select>
               </div>
               <div class="tf-form-field">
@@ -595,6 +592,9 @@
           </form>
         </div>
       </div>
+
+      <!-- Shared Hover Tooltip -->
+      <div id="gantt-tooltip" class="tf-gantt-tooltip" hidden></div>
 
       <!-- Subtle Toast Feedback -->
       <div id="tf-toast" class="tf-toast" role="status" aria-live="polite" hidden></div>
