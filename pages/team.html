@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow — Team | Azure Cloud Migration Phase 2</title>
+    <meta
+      name="description"
+      content="TaskFlow workspace Team view."
+    />
+    <meta property="og:title" content="TaskFlow — Team | Azure Cloud Migration Phase 2" />
+    <meta
+      property="og:description"
+      content="TaskFlow workspace Team view."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/styles.css" />
+  </head>
+  <body data-tf-page="team">
+    <div id="tf-app" class="tf-shell">
+      <!-- Top Navigation Header -->
+      <header class="tf-topbar">
+        <div class="tf-topbar-left">
+          <a href="./kanban.html" class="tf-brand" aria-label="TaskFlow Home">
+            <span class="tf-brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="2" width="7" height="7" rx="1.2" fill="#0B0F19" />
+                <rect x="11" y="2" width="7" height="7" rx="1.2" fill="#0B0F19" />
+                <rect x="2" y="11" width="7" height="7" rx="1.2" fill="#0B0F19" />
+                <rect x="11" y="11" width="7" height="7" rx="1.2" fill="#0066CC" />
+              </svg>
+            </span>
+            <span class="tf-brand-name">TaskFlow</span>
+          </a>
+        </div>
+
+        <div class="tf-topbar-right">
+          <div class="tf-popover-anchor">
+            <button
+              type="button"
+              id="btn-notifications"
+              class="tf-icon-btn tf-notif-btn"
+              aria-label="Notifications"
+              aria-expanded="false"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="tf-notif-dot" id="notif-dot"></span>
+            </button>
+            <div id="popover-notifications" class="tf-popover tf-popover-right" hidden>
+              <div class="tf-popover-head">
+                <span>Notifications</span>
+                <button type="button" class="tf-link-btn" id="btn-mark-read">Mark all read</button>
+              </div>
+              <div class="tf-popover-body">
+                <div class="tf-notif-item">
+                  <div class="tf-notif-title">Sarah Chen updated CLD-1018</div>
+                  <div class="tf-notif-meta">Terraform Multi-Region DNS Failover · Today</div>
+                </div>
+                <div class="tf-notif-item">
+                  <div class="tf-notif-title">CLD-1024 is marked overdue</div>
+                  <div class="tf-notif-meta">PostgreSQL Schema Migration · Yesterday</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tf-popover-anchor">
+            <button
+              type="button"
+              id="btn-user-menu"
+              class="tf-user-btn"
+              aria-expanded="false"
+            >
+              <span class="tf-user-avatar" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <span class="tf-user-meta">
+                <span class="tf-user-name">Alex Rivera</span>
+                <span class="tf-user-role">Admin</span>
+              </span>
+            </button>
+            <div id="popover-user" class="tf-popover tf-popover-right" hidden>
+              <div class="tf-popover-head">
+                <span>Signed in as Alex Rivera</span>
+              </div>
+              <div class="tf-popover-menu">
+                <button type="button" class="tf-menu-item" id="btn-reset-board">Reset Workspace Demo Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <div class="tf-body">
+        <!-- Left Sidebar -->
+        <aside class="tf-sidebar" aria-label="Workspace navigation">
+          <div class="tf-sidebar-section-label">WORKSPACE</div>
+          <nav class="tf-sidebar-nav">
+            <a href="./kanban.html" class="tf-nav-item">
+              Projects
+            </a>
+            <a href="./team.html" class="tf-nav-item is-active" aria-current="page">
+              Team
+            </a>
+          </nav>
+        </aside>
+
+        <!-- Main Workspace Content -->
+        <main class="tf-main">
+          <!-- Page Placeholder: Team -->
+          <section id="page-team" class="tf-page tf-placeholder-page" data-placeholder="team"></section>
+        </main>
+      </div>
+
+      <!-- Shared Hover Tooltip -->
+      <div id="gantt-tooltip" class="tf-gantt-tooltip" hidden></div>
+
+      <!-- Subtle Toast Feedback -->
+      <div id="tf-toast" class="tf-toast" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <script defer src="../scripts/app.js"></script>
+  </body>
+</html>

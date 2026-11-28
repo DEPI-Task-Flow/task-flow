@@ -248,6 +248,7 @@ button {
 }
 
 .tf-nav-item {
+  display: block;
   width: 100%;
   text-align: left;
   padding: 10px 18px;
@@ -258,6 +259,7 @@ button {
   color: var(--tf-text-secondary);
   font-size: 13.5px;
   font-weight: 500;
+  text-decoration: none;
 }
 
 .tf-nav-item:hover {
@@ -319,6 +321,7 @@ button {
   color: var(--tf-text-muted);
   font-size: 12px;
   font-weight: 500;
+  text-decoration: none;
 }
 
 .tf-crumb-btn:hover {
@@ -389,6 +392,8 @@ button {
   font-weight: 500;
   white-space: nowrap;
   flex-shrink: 0;
+  text-decoration: none;
+  cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
 

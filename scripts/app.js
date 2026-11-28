@@ -632,51 +632,54 @@
   }
 
   /* =========================================================
-     Navigation & Tabs
+     Multi-Page Navigation & Routing
      ========================================================= */
+  function getCurrentPageKind() {
+    return (document.body && document.body.getAttribute("data-tf-page")) || "kanban";
+  }
+
+  function getUrlParams() {
+    try {
+      return new URLSearchParams(window.location.search || "");
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function getPageUrl(pageFile, query) {
+    return "./" + pageFile + (query ? "?" + query : "");
+  }
+
   function switchPage(pageName) {
     state.activePage = pageName;
     state.activeDetailTaskId = null;
-    var navButtons = document.querySelectorAll(".tf-nav-item[data-nav-page]");
-    for (var i = 0; i < navButtons.length; i++) {
-      var btn = navButtons[i];
-      var isActive = btn.getAttribute("data-nav-page") === pageName;
-      btn.classList.toggle("is-active", isActive);
-      if (isActive) btn.setAttribute("aria-current", "page");
-      else btn.removeAttribute("aria-current");
-    }
-
-    var projectsPage = document.getElementById("page-projects");
-    var teamPage = document.getElementById("page-team");
-    var detailPage = document.getElementById("page-task-detail");
-    if (projectsPage && teamPage) {
-      projectsPage.hidden = pageName !== "projects";
-      teamPage.hidden = pageName !== "team";
-    }
-    if (detailPage) {
-      detailPage.hidden = true;
-    }
     saveState();
+
+    if (pageName === "team") {
+      if (getCurrentPageKind() !== "team") {
+        window.location.href = getPageUrl("team.html");
+      }
+      return;
+    }
+    if (getCurrentPageKind() !== "kanban") {
+      window.location.href = getPageUrl("kanban.html");
+    }
   }
 
   function switchTab(tabName) {
     state.activeTab = tabName;
-    var tabs = document.querySelectorAll(".tf-tab");
-    for (var i = 0; i < tabs.length; i++) {
-      var tab = tabs[i];
-      var active = tab.getAttribute("data-tab") === tabName;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", active ? "true" : "false");
-    }
+    saveState();
 
-    var panels = {
-      kanban: document.getElementById("panel-kanban"),
-      gantt: document.getElementById("panel-gantt"),
-      analytics: document.getElementById("panel-analytics")
+    var targetMap = {
+      kanban: "kanban.html",
+      gantt: "gantt.html",
+      analytics: "analytics.html"
     };
-    Object.keys(panels).forEach(function (key) {
-      if (panels[key]) panels[key].hidden = key !== tabName;
-    });
+    var targetFile = targetMap[tabName] || "kanban.html";
+    if (getCurrentPageKind() !== tabName) {
+      window.location.href = getPageUrl(targetFile);
+      return;
+    }
 
     if (tabName === "gantt") {
       renderGantt();
@@ -685,7 +688,6 @@
     } else if (tabName === "analytics") {
       renderAnalytics();
     }
-    saveState();
   }
 
   /* =========================================================
@@ -1748,25 +1750,46 @@
   }
 
   function renderAll() {
-    if (state.activeDetailTaskId) {
-      var dt = state.tasks.find(function (t) { return t.id === state.activeDetailTaskId; });
-      if (dt) {
-        switchTab(state.activeTab);
-        renderFiltersUI();
-        openTaskDetail(dt.id);
-        return;
-      }
-      state.activeDetailTaskId = null;
-    }
-    switchPage(state.activePage);
-    switchTab(state.activeTab);
+    var pageKind = getCurrentPageKind();
     renderFiltersUI();
-    renderBoard();
-    if (state.activeTab === "gantt") {
-      renderGantt();
-    } else if (state.activeTab === "analytics") {
-      renderAnalytics();
+
+    if (pageKind === "task-details") {
+      var params = getUrlParams();
+      var requestedId = params ? params.get("id") : null;
+      var targetTask =
+        (requestedId && state.tasks.find(function (t) { return t.id === requestedId; })) ||
+        state.tasks.find(function (t) { return t.id === "CLD-1018"; }) ||
+        state.tasks[0];
+      if (targetTask) {
+        state.activeDetailTaskId = targetTask.id;
+        saveState();
+        renderTaskDetail();
+      }
+      return;
     }
+
+    if (pageKind === "gantt") {
+      state.activePage = "projects";
+      state.activeTab = "gantt";
+      renderGantt();
+      return;
+    }
+
+    if (pageKind === "analytics") {
+      state.activePage = "projects";
+      state.activeTab = "analytics";
+      renderAnalytics();
+      return;
+    }
+
+    if (pageKind === "team") {
+      state.activePage = "team";
+      return;
+    }
+
+    state.activePage = "projects";
+    state.activeTab = "kanban";
+    renderBoard();
   }
 
   /* =========================================================
@@ -2407,6 +2430,9 @@
     document.addEventListener("click", function (e) {
       var navBtn = e.target.closest("[data-nav-page]");
       if (navBtn) {
+        if (navBtn.tagName === "A" && navBtn.getAttribute("href") && navBtn.getAttribute("href").charAt(0) !== "#") {
+          return;
+        }
         if (navBtn.tagName === "A") e.preventDefault();
         switchPage(navBtn.getAttribute("data-nav-page"));
         return;
@@ -2414,6 +2440,9 @@
 
       var tabBtn = e.target.closest("[data-tab]");
       if (tabBtn) {
+        if (tabBtn.tagName === "A" && tabBtn.getAttribute("href") && tabBtn.getAttribute("href").charAt(0) !== "#") {
+          return;
+        }
         switchTab(tabBtn.getAttribute("data-tab"));
       }
     });
@@ -2625,6 +2654,16 @@
       if (card) {
         var taskId = card.getAttribute("data-task-id");
         if (taskId) openTaskDetail(taskId);
+      }
+    });
+
+    boardEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        var card = e.target.closest(".tf-kb-card");
+        if (card) {
+          var taskId = card.getAttribute("data-task-id");
+          if (taskId) openTaskDetail(taskId);
+        }
       }
     });
 
@@ -3001,7 +3040,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (state.activeTab === "gantt") {
+      if (getCurrentPageKind() === "gantt") {
         renderGantt();
       }
     });
@@ -3030,12 +3069,10 @@
         });
         saveState();
         closeModal();
-        if (state.activeDetailTaskId === taskId) {
+        if (getCurrentPageKind() === "task-details" && state.activeDetailTaskId === taskId) {
           closeTaskDetail();
         } else {
-          renderBoard();
-          if (state.activeTab === "gantt") renderGantt();
-          if (state.activeTab === "analytics") renderAnalytics();
+          renderAll();
         }
         showToast("Deleted " + taskId);
       });
@@ -3146,10 +3183,7 @@
 
         saveState();
         closeModal();
-        renderBoard();
-        if (state.activeTab === "gantt") renderGantt();
-        if (state.activeTab === "analytics") renderAnalytics();
-        if (state.activeDetailTaskId) renderTaskDetail();
+        renderAll();
       });
     }
   }
@@ -3330,6 +3364,19 @@
   function openTaskDetail(taskId) {
     var task = state.tasks.find(function (t) { return t.id === taskId; });
     if (!task) return;
+
+    var pageKind = getCurrentPageKind();
+    if (pageKind !== "task-details") {
+      var fromTab = pageKind === "gantt" ? "gantt" : "kanban";
+      state.activeDetailTaskId = taskId;
+      saveState();
+      window.location.href = getPageUrl(
+        "task-details.html",
+        "id=" + encodeURIComponent(taskId) + "&from=" + encodeURIComponent(fromTab)
+      );
+      return;
+    }
+
     ensureTaskDetails(task);
     state.activeDetailTaskId = taskId;
     detailUi.editingDesc = false;
@@ -3338,13 +3385,6 @@
     detailUi.addingTag = false;
     detailUi.addingAssignee = false;
 
-    var projectsPage = document.getElementById("page-projects");
-    var teamPage = document.getElementById("page-team");
-    var detailPage = document.getElementById("page-task-detail");
-    if (projectsPage) projectsPage.hidden = true;
-    if (teamPage) teamPage.hidden = true;
-    if (detailPage) detailPage.hidden = false;
-
     saveState();
     renderTaskDetail();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3352,13 +3392,11 @@
 
   function closeTaskDetail() {
     state.activeDetailTaskId = null;
-    var detailPage = document.getElementById("page-task-detail");
-    if (detailPage) detailPage.hidden = true;
     saveState();
-    switchPage("projects");
-    renderBoard();
-    if (state.activeTab === "gantt") renderGantt();
-    if (state.activeTab === "analytics") renderAnalytics();
+    var params = getUrlParams();
+    var from = params ? params.get("from") : null;
+    var targetFile = from === "gantt" ? "gantt.html" : "kanban.html";
+    window.location.href = getPageUrl(targetFile);
   }
 
   function renderTaskDetail() {
@@ -4023,11 +4061,11 @@
           closeModal();
           return;
         }
-        if (state.activeDetailTaskId) {
+        if (getCurrentPageKind() === "task-details") {
           closeTaskDetail();
           return;
         }
-        if (state.gantt.fullscreen) {
+        if (getCurrentPageKind() === "gantt" && state.gantt.fullscreen) {
           state.gantt.fullscreen = false;
           saveState();
           renderGantt();

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow — Kanban Board | Azure Cloud Migration Phase 2</title>
+    <meta
+      name="description"
+      content="TaskFlow Interactive Kanban Board for Azure Cloud Migration Phase 2 (PRJ-CLD-102)."
+    />
+    <meta property="og:title" content="TaskFlow — Kanban Board | Azure Cloud Migration Phase 2" />
+    <meta
+      property="og:description"
+      content="TaskFlow Interactive Kanban Board for Azure Cloud Migration Phase 2 (PRJ-CLD-102)."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/styles.css" />
+  </head>
+  <body data-tf-page="kanban">
+    <div id="tf-app" class="tf-shell">
+      <!-- Top Navigation Header -->
+      <header class="tf-topbar">
+        <div class="tf-topbar-left">
+          <a href="./kanban.html" class="tf-brand" aria-label="TaskFlow Home">
+            <span class="tf-brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="2" width="7" height="7" rx="1.2" fill="#0B0F19" />
+                <rect x="11" y="2" width="7" height="7" rx="1.2" fill="#0B0F19" />
+                <rect x="2" y="11" width="7" height="7" rx="1.2" fill="#0B0F19" />
+                <rect x="11" y="11" width="7" height="7" rx="1.2" fill="#0066CC" />
+              </svg>
+            </span>
+            <span class="tf-brand-name">TaskFlow</span>
+          </a>
+        </div>
+
+        <div class="tf-topbar-right">
+          <div class="tf-popover-anchor">
+            <button
+              type="button"
+              id="btn-notifications"
+              class="tf-icon-btn tf-notif-btn"
+              aria-label="Notifications"
+              aria-expanded="false"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+              <span class="tf-notif-dot" id="notif-dot"></span>
+            </button>
+            <div id="popover-notifications" class="tf-popover tf-popover-right" hidden>
+              <div class="tf-popover-head">
+                <span>Notifications</span>
+                <button type="button" class="tf-link-btn" id="btn-mark-read">Mark all read</button>
+              </div>
+              <div class="tf-popover-body">
+                <div class="tf-notif-item">
+                  <div class="tf-notif-title">Sarah Chen updated CLD-1018</div>
+                  <div class="tf-notif-meta">Terraform Multi-Region DNS Failover · Today</div>
+                </div>
+                <div class="tf-notif-item">
+                  <div class="tf-notif-title">CLD-1024 is marked overdue</div>
+                  <div class="tf-notif-meta">PostgreSQL Schema Migration · Yesterday</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tf-popover-anchor">
+            <button
+              type="button"
+              id="btn-user-menu"
+              class="tf-user-btn"
+              aria-expanded="false"
+            >
+              <span class="tf-user-avatar" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </span>
+              <span class="tf-user-meta">
+                <span class="tf-user-name">Alex Rivera</span>
+                <span class="tf-user-role">Admin</span>
+              </span>
+            </button>
+            <div id="popover-user" class="tf-popover tf-popover-right" hidden>
+              <div class="tf-popover-head">
+                <span>Signed in as Alex Rivera</span>
+              </div>
+              <div class="tf-popover-menu">
+                <button type="button" class="tf-menu-item" id="btn-reset-board">Reset Workspace Demo Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <div class="tf-body">
+        <!-- Left Sidebar -->
+        <aside class="tf-sidebar" aria-label="Workspace navigation">
+          <div class="tf-sidebar-section-label">WORKSPACE</div>
+          <nav class="tf-sidebar-nav">
+            <a href="./kanban.html" class="tf-nav-item is-active" aria-current="page">
+              Projects
+            </a>
+            <a href="./team.html" class="tf-nav-item">
+              Team
+            </a>
+          </nav>
+        </aside>
+
+        <!-- Main Workspace Content -->
+        <main class="tf-main">
+          <section id="page-projects" class="tf-page">
+            <!-- Project Context Header & Tabs -->
+            <div class="tf-project-header">
+              <nav class="tf-breadcrumbs" aria-label="Breadcrumb">
+                <a href="./kanban.html" class="tf-crumb-btn">Contoso Engineering</a>
+                <span class="tf-crumb-sep" aria-hidden="true">&gt;</span>
+                <a href="./kanban.html" class="tf-crumb-btn">Projects</a>
+                <span class="tf-crumb-sep" aria-hidden="true">&gt;</span>
+                <span class="tf-crumb-code">PRJ-CLD-102</span>
+              </nav>
+
+              <div class="tf-project-title-row">
+                <h1 class="tf-project-title">Azure Cloud Migration Phase 2</h1>
+                <span class="tf-project-key">PRJ-CLD-102</span>
+              </div>
+
+              <div class="tf-tabs" role="navigation" aria-label="Project views">
+                <a href="./kanban.html" id="tab-kanban" class="tf-tab is-active" aria-current="page">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <path d="M9 3v18"></path>
+                    <path d="M15 3v12"></path>
+                  </svg>
+                  <span>Kanban Board</span>
+                </a>
+                <a href="./gantt.html" id="tab-gantt" class="tf-tab">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 3v18h18"></path>
+                    <path d="M7 10h6"></path>
+                    <path d="M10 14h8"></path>
+                    <path d="M7 6h4"></path>
+                  </svg>
+                  <span>Gantt Chart</span>
+                </a>
+                <a href="./analytics.html" id="tab-analytics" class="tf-tab">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                  </svg>
+                  <span>Analytics</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Kanban Board (Image 2) -->
+            <section id="panel-kanban" class="tf-panel tf-kanban-panel">
+              <!-- Filter & Action Toolbar -->
+              <div class="tf-kb-toolbar">
+                <div class="tf-kb-filters">
+                  <div class="tf-search-box">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="4" y1="6" x2="20" y2="6"></line>
+                      <line x1="7" y1="12" x2="17" y2="12"></line>
+                      <line x1="10" y1="18" x2="14" y2="18"></line>
+                    </svg>
+                    <input
+                      type="search"
+                      id="kb-search"
+                      class="tf-search-input"
+                      placeholder="Filter tasks by keyword, tag, or owner..."
+                      aria-label="Filter tasks by keyword, tag, or owner"
+                    />
+                  </div>
+
+                  <!-- Priority Filter Dropdown -->
+                  <div class="tf-dropdown" id="kb-filter-priority">
+                    <button type="button" class="tf-filter-btn" aria-expanded="false">
+                      <span class="tf-filter-muted">Priority:</span>
+                      <span class="tf-filter-val" id="kb-priority-val">All</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <div class="tf-dropdown-menu" hidden>
+                      <button type="button" class="tf-dropdown-opt" data-filter-priority="All">All</button>
+                      <button type="button" class="tf-dropdown-opt" data-filter-priority="Critical">Critical</button>
+                      <button type="button" class="tf-dropdown-opt" data-filter-priority="High">High</button>
+                      <button type="button" class="tf-dropdown-opt" data-filter-priority="Medium">Medium</button>
+                      <button type="button" class="tf-dropdown-opt" data-filter-priority="Low">Low</button>
+                    </div>
+                  </div>
+
+                  <!-- Assignee Filter Dropdown -->
+                  <div class="tf-dropdown" id="kb-filter-assignee">
+                    <button type="button" class="tf-filter-btn" aria-expanded="false">
+                      <span class="tf-filter-muted">Assignee:</span>
+                      <span class="tf-filter-val" id="kb-assignee-val">All</span>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <div class="tf-dropdown-menu" hidden>
+                      <button type="button" class="tf-dropdown-opt" data-filter-assignee="All">All</button>
+                      <button type="button" class="tf-dropdown-opt" data-filter-assignee="AR">Alex Rivera (AR)</button>
+                      <button type="button" class="tf-dropdown-opt" data-filter-assignee="SC">Sarah Chen (SC)</button>
+                      <button type="button" class="tf-dropdown-opt" data-filter-assignee="MV">Marcus Vance (MV)</button>
+                      <button type="button" class="tf-dropdown-opt" data-filter-assignee="ER">Elena Rostova (ER)</button>
+                    </div>
+                  </div>
+
+                  <!-- Only My Tasks Toggle -->
+                  <button
+                    type="button"
+                    id="kb-only-mine"
+                    class="tf-filter-btn tf-toggle-btn"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Only My Tasks</span>
+                  </button>
+
+                  <button type="button" id="kb-clear-filters" class="tf-link-btn" hidden>
+                    Clear filters
+                  </button>
+                </div>
+
+                <button type="button" id="kb-add-task-btn" class="tf-btn-primary">
+                  <span>+ Add Task</span>
+                  <span aria-hidden="true">&gt;</span>
+                </button>
+              </div>
+
+              <!-- Sub-info Row -->
+              <div class="tf-kb-subrow">
+                <span>Group: <strong>Status</strong></span>
+                <span class="tf-kb-visible-count tabular-nums" id="kb-visible-count"></span>
+              </div>
+
+              <!-- 4-Column Board -->
+              <div class="tf-kb-board" id="kb-board"></div>
+            </section>
+          </section>
+        </main>
+      </div>
+
+      <!-- Add / Edit Task Modal -->
+      <div id="kb-modal-backdrop" class="tf-modal-backdrop" hidden>
+        <div class="tf-modal" role="dialog" aria-modal="true" aria-labelledby="kb-modal-title">
+          <div class="tf-modal-head">
+            <h2 id="kb-modal-title" class="tf-modal-title">Add Task</h2>
+            <button type="button" id="kb-modal-close" class="tf-square-btn" aria-label="Close modal">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+          <form id="kb-task-form" class="tf-modal-form">
+            <input type="hidden" id="kb-form-task-id" />
+
+            <div class="tf-form-field">
+              <label for="kb-form-title">Task Title</label>
+              <input
+                type="text"
+                id="kb-form-title"
+                class="tf-input"
+                placeholder="e.g., Configure Azure Front Door WAF policies"
+                required
+              />
+            </div>
+
+            <div class="tf-form-row-2">
+              <div class="tf-form-field">
+                <label for="kb-form-status">Status</label>
+                <select id="kb-form-status" class="tf-input">
+                  <option value="todo">To Do</option>
+                  <option value="in-progress">In Progress</option>
+                  <option value="in-review">In Review</option>
+                  <option value="done">Done</option>
+                </select>
+              </div>
+              <div class="tf-form-field">
+                <label for="kb-form-priority">Priority</label>
+                <select id="kb-form-priority" class="tf-input">
+                  <option value="Critical">Critical</option>
+                  <option value="High">High</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tf-form-row-2">
+              <div class="tf-form-field">
+                <label for="kb-form-assignee">Assignee</label>
+                <select id="kb-form-assignee" class="tf-input">
+                  <option value="AR">Alex Rivera (AR)</option>
+                  <option value="SC">Sarah Chen (SC)</option>
+                  <option value="MV">Marcus Vance (MV)</option>
+                  <option value="ER">Elena Rostova (ER)</option>
+                  <option value="DK">David Kim (DK)</option>
+                </select>
+              </div>
+              <div class="tf-form-field">
+                <label for="kb-form-phase">Timeline Phase</label>
+                <select id="kb-form-phase" class="tf-input">
+                  <option value="phase-1">Phase 1: Core Infrastructure</option>
+                  <option value="phase-2">Phase 2: Data Persistence</option>
+                  <option value="phase-3">Phase 3: Observability & Go-Live</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tf-form-row-2">
+              <div class="tf-form-field">
+                <label for="kb-form-start">Start Date</label>
+                <input type="date" id="kb-form-start" class="tf-input" value="2025-10-25" />
+              </div>
+              <div class="tf-form-field">
+                <label for="kb-form-end">Due Date</label>
+                <input type="date" id="kb-form-end" class="tf-input" value="2025-10-29" />
+              </div>
+            </div>
+
+            <div class="tf-form-row-2">
+              <div class="tf-form-field">
+                <label for="kb-form-due">Kanban Due Label</label>
+                <input
+                  type="text"
+                  id="kb-form-due"
+                  class="tf-input"
+                  placeholder="e.g., Oct 29 or Today"
+                />
+              </div>
+              <div class="tf-form-field">
+                <label for="kb-form-tags">Tags (comma separated)</label>
+                <input
+                  type="text"
+                  id="kb-form-tags"
+                  class="tf-input"
+                  placeholder="e.g., Security, Networking"
+                />
+              </div>
+            </div>
+
+            <div class="tf-form-row-2">
+              <div class="tf-form-field">
+                <label for="kb-form-subdone">Subtasks Done</label>
+                <input type="number" id="kb-form-subdone" class="tf-input" min="0" value="0" />
+              </div>
+              <div class="tf-form-field">
+                <label for="kb-form-subtotal">Total Subtasks</label>
+                <input type="number" id="kb-form-subtotal" class="tf-input" min="0" value="0" />
+              </div>
+            </div>
+
+            <label class="tf-checkbox-inline">
+              <input type="checkbox" id="kb-form-critical" />
+              <span>Mark on Critical Path</span>
+            </label>
+
+            <div class="tf-modal-actions">
+              <button type="button" id="kb-form-delete" class="tf-btn-danger" hidden>Delete Task</button>
+              <div class="tf-modal-actions-right">
+                <button type="button" id="kb-form-cancel" class="tf-btn-ghost">Cancel</button>
+                <button type="submit" class="tf-btn-primary" id="kb-form-submit">Create Task</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Shared Hover Tooltip -->
+      <div id="gantt-tooltip" class="tf-gantt-tooltip" hidden></div>
+
+      <!-- Subtle Toast Feedback -->
+      <div id="tf-toast" class="tf-toast" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <script defer src="../scripts/app.js"></script>
+  </body>
+</html>
