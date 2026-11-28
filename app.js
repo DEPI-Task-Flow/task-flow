@@ -46,7 +46,25 @@
     AR: "Alex Rivera",
     SC: "Sarah Chen",
     MV: "Marcus Vance",
-    ER: "Elena Rostova"
+    ER: "Elena Rostova",
+    DK: "David Kim"
+  };
+
+  var ANALYTICS_MEMBERS = [
+    { id: "SC", name: "Sarah Chen", role: "Cloud Platform Lead", baseDone: 7, baseProg: 3, baseBlk: 1 },
+    { id: "MV", name: "Marcus Vance", role: "Security & IAM Architect", baseDone: 6, baseProg: 2, baseBlk: 0 },
+    { id: "ER", name: "Elena Rostova", role: "Core Infrastructure SRE", baseDone: 5, baseProg: 2, baseBlk: 0 },
+    { id: "AR", name: "Alex Rivera", role: "Executive Architect & Admin", baseDone: 4, baseProg: 0, baseBlk: 0 },
+    { id: "DK", name: "David Kim", role: "Frontend & Portal Lead", baseDone: 5, baseProg: 1, baseBlk: 0 }
+  ];
+
+  var ANALYTICS_ARCHIVE_BASE = {
+    done: 37,
+    "in-progress": 16,
+    "in-review": 1,
+    todo: 0,
+    overdue: 6,
+    criticalBlockers: 1
   };
 
   var PRIORITY_RANK = {
@@ -487,6 +505,9 @@
         onlyMine: false
       },
       gantt: createDefaultGanttState(),
+      analytics: {
+        mode: "cumulative"
+      },
       tasks: createDefaultTasks()
     };
   }
@@ -529,6 +550,9 @@
       } else {
         parsed.gantt = Object.assign(createDefaultGanttState(), parsed.gantt);
       }
+      if (!parsed.analytics) {
+        parsed.analytics = { mode: "cumulative" };
+      }
       if (!parsed.filters) parsed.filters = fallback.filters;
       return parsed;
     } catch (_err) {
@@ -543,6 +567,7 @@
   var ganttGeometry = null;
   var ganttInteraction = null;
   var suppressNextGanttClick = false;
+  var analyticsHoverStatus = null;
 
   function saveState() {
     try {
@@ -643,6 +668,8 @@
       renderGantt();
     } else if (tabName === "kanban") {
       renderBoard();
+    } else if (tabName === "analytics") {
+      renderAnalytics();
     }
     saveState();
   }
@@ -1713,7 +1740,570 @@
     renderBoard();
     if (state.activeTab === "gantt") {
       renderGantt();
+    } else if (state.activeTab === "analytics") {
+      renderAnalytics();
     }
+  }
+
+  /* =========================================================
+     Analytics Dashboard (Image 4)
+     ========================================================= */
+  function computeAnalyticsData() {
+    var counts = {
+      done: ANALYTICS_ARCHIVE_BASE.done,
+      "in-progress": ANALYTICS_ARCHIVE_BASE["in-progress"],
+      "in-review": ANALYTICS_ARCHIVE_BASE["in-review"],
+      todo: ANALYTICS_ARCHIVE_BASE.todo
+    };
+    var overdueCount = ANALYTICS_ARCHIVE_BASE.overdue;
+    var criticalBlockers = ANALYTICS_ARCHIVE_BASE.criticalBlockers;
+
+    state.tasks.forEach(function (t) {
+      if (counts[t.status] !== undefined) counts[t.status] += 1;
+      if (t.overdue && t.status !== "done") {
+        overdueCount += 1;
+        if (t.priority === "Critical") criticalBlockers += 1;
+      }
+    });
+
+    var total = counts.done + counts["in-progress"] + counts["in-review"] + counts.todo;
+    var completedPct = total > 0 ? ((counts.done / total) * 100).toFixed(1) : "0.0";
+    var inProgPct = total > 0 ? ((counts["in-progress"] / total) * 100).toFixed(1) : "0.0";
+    var overduePct = total > 0 ? ((overdueCount / total) * 100).toFixed(1) : "0.0";
+
+    var members = ANALYTICS_MEMBERS.map(function (m) {
+      var done = m.baseDone;
+      var prog = m.baseProg;
+      var blk = m.baseBlk;
+      state.tasks.forEach(function (t) {
+        if (t.assigneeId !== m.id) return;
+        if (t.status === "done") done += 1;
+        else if (t.overdue) blk += 1;
+        else prog += 1;
+      });
+      var mTotal = done + prog + blk;
+      return {
+        id: m.id,
+        name: m.name,
+        role: m.role,
+        done: done,
+        prog: prog,
+        blk: blk,
+        total: mTotal
+      };
+    });
+
+    return {
+      total: total,
+      counts: counts,
+      completedPct: completedPct,
+      inProgPct: inProgPct,
+      overdueCount: overdueCount,
+      overduePct: overduePct,
+      criticalBlockers: criticalBlockers,
+      members: members
+    };
+  }
+
+  function buildDonutSvg(data) {
+    var r = 74;
+    var c = 2 * Math.PI * r;
+    var segments = [
+      { key: "done", label: "Completed", color: "#18181b", value: data.counts.done },
+      { key: "in-progress", label: "In Progress", color: "#0066cc", value: data.counts["in-progress"] },
+      { key: "in-review", label: "In Review", color: "#f59e0b", value: data.counts["in-review"] },
+      { key: "todo", label: "To Do", color: "#cbd5e1", value: data.counts.todo }
+    ];
+
+    var offset = 0;
+    var circles = segments
+      .map(function (seg) {
+        if (seg.value <= 0 || data.total <= 0) return "";
+        var segLen = (seg.value / data.total) * c;
+        var isDimmed = analyticsHoverStatus && analyticsHoverStatus !== seg.key;
+        var sw = analyticsHoverStatus === seg.key ? 26 : 23;
+        var html =
+          '<circle class="tf-an-donut-slice" cx="100" cy="100" r="' +
+          r +
+          '" fill="none" stroke="' +
+          seg.color +
+          '" stroke-width="' +
+          sw +
+          '" stroke-dasharray="' +
+          segLen.toFixed(2) +
+          " " +
+          c.toFixed(2) +
+          '" stroke-dashoffset="' +
+          (-offset).toFixed(2) +
+          '" opacity="' +
+          (isDimmed ? "0.32" : "1") +
+          '" transform="rotate(-90 100 100)" data-an-status="' +
+          seg.key +
+          '" />';
+        offset += segLen;
+        return html;
+      })
+      .join("");
+
+    var centerVal = data.total;
+    var centerLbl = "TOTAL TASKS";
+    if (analyticsHoverStatus) {
+      var found = segments.find(function (s) {
+        return s.key === analyticsHoverStatus;
+      });
+      if (found) {
+        centerVal = found.value;
+        centerLbl = found.label.toUpperCase();
+      }
+    }
+
+    return (
+      '<svg class="tf-an-donut-svg" viewBox="0 0 200 200" aria-label="Tasks by status donut chart">' +
+      '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="#f1f5f9" stroke-width="23" />' +
+      circles +
+      '<text x="100" y="96" text-anchor="middle" class="tf-an-donut-center-val tabular-nums">' +
+      centerVal +
+      "</text>" +
+      '<text x="100" y="114" text-anchor="middle" class="tf-an-donut-center-lbl">' +
+      escapeHtml(centerLbl) +
+      "</text>" +
+      "</svg>"
+    );
+  }
+
+  function buildProgressChartSvg(data, mode) {
+    var w = 860;
+    var h = 236;
+    var padL = 42;
+    var padR = 26;
+    var padT = 34;
+    var padB = 34;
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
+
+    var points = [];
+    var yMax = 75;
+    var ySteps = [0, 15, 30, 45, 60, 75];
+    var showScopeLine = false;
+    var showProjection = false;
+
+    if (mode === "weekly") {
+      var wk4Actual = Math.max(4, data.counts.done - 30);
+      yMax = Math.max(25, Math.ceil(Math.max(wk4Actual, 20) / 5) * 5);
+      ySteps = [0, Math.round(yMax * 0.25), Math.round(yMax * 0.5), Math.round(yMax * 0.75), yMax];
+      points = [
+        { label: "Wk 1 (Oct 1–7)", xRatio: 0.06, actual: 6, ideal: 15 },
+        { label: "Wk 2 (Oct 8–14)", xRatio: 0.35, actual: 11, ideal: 17 },
+        { label: "Wk 3 (Oct 15–21)", xRatio: 0.65, actual: 13, ideal: 17 },
+        { label: "Wk 4 (Oct 22–28)", xRatio: 0.94, actual: wk4Actual, ideal: 19, isToday: true }
+      ];
+    } else if (mode === "daily") {
+      yMax = 10;
+      ySteps = [0, 2, 4, 6, 8, 10];
+      var dailyVals = [2, 3, 2, 4, 3, 5, 4, 6, 4, 5, Math.max(2, data.counts.done - 38)];
+      var dailyDates = ["Oct 14", "Oct 15", "Oct 16", "Oct 17", "Oct 18", "Oct 19", "Oct 20", "Oct 21", "Oct 22", "Oct 23", "Oct 24"];
+      points = dailyDates.map(function (lbl, idx) {
+        return {
+          label: lbl,
+          xRatio: idx / (dailyDates.length - 1),
+          actual: dailyVals[idx],
+          ideal: 3.5,
+          isToday: idx === dailyDates.length - 1
+        };
+      });
+    } else {
+      showScopeLine = true;
+      showProjection = true;
+      yMax = Math.max(75, Math.ceil((data.total + 6) / 15) * 15);
+      var step = Math.round(yMax / 5);
+      ySteps = [0, step, step * 2, step * 3, step * 4, yMax];
+      var doneNow = data.counts.done;
+      var scaleFactor = doneNow / 42;
+      var forecast = Math.min(data.total, doneNow + 14);
+      points = [
+        { label: "Oct 1", xRatio: 0.0, actual: 0, ideal: 0 },
+        { label: "Oct 5", xRatio: 0.148, actual: Math.round(7 * scaleFactor), ideal: Math.round(data.total * 0.148) },
+        { label: "Oct 10", xRatio: 0.333, actual: Math.round(16 * scaleFactor), ideal: Math.round(data.total * 0.333) },
+        { label: "Oct 15", xRatio: 0.518, actual: Math.round(25 * scaleFactor), ideal: Math.round(data.total * 0.518) },
+        { label: "Oct 18", xRatio: 0.63, actual: Math.round(33 * scaleFactor), ideal: Math.round(data.total * 0.63), milestone: "Oct 18: Core VNet Gateway" },
+        { label: "Oct 20", xRatio: 0.703, actual: Math.round(36 * scaleFactor), ideal: Math.round(data.total * 0.703) },
+        { label: "Oct 24", xRatio: 0.851, actual: doneNow, ideal: Math.round(data.total * 0.851), isToday: true },
+        { label: "Oct 28", xRatio: 1.0, actual: forecast, ideal: data.total, isForecast: true }
+      ];
+    }
+
+    function xPos(ratio) {
+      return padL + ratio * plotW;
+    }
+
+    function yPos(val) {
+      return padT + plotH - (Math.min(yMax, Math.max(0, val)) / yMax) * plotH;
+    }
+
+    var gridHtml = ySteps
+      .map(function (yv) {
+        var yy = yPos(yv);
+        return (
+          '<line x1="' + padL + '" y1="' + yy + '" x2="' + (w - padR) + '" y2="' + yy + '" stroke="' + (yv === 0 ? "#cbd5e1" : "#f1f5f9") + '" stroke-width="1" />' +
+          '<text x="' + (padL - 8) + '" y="' + (yy + 4) + '" text-anchor="end" fill="#94a3b8" font-size="10.5" font-weight="500">' + yv + "</text>"
+        );
+      })
+      .join("");
+
+    var scopeHtml = "";
+    if (showScopeLine) {
+      var sy = yPos(data.total);
+      scopeHtml =
+        '<line x1="' + padL + '" y1="' + sy + '" x2="' + (w - padR) + '" y2="' + sy + '" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4" />' +
+        '<text x="' + (w - padR - 4) + '" y="' + (sy - 5) + '" text-anchor="end" fill="#64748b" font-size="10.5" font-weight="600">Total Scope: ' + data.total + "</text>";
+    }
+
+    var idealPath = points
+      .map(function (p, i) {
+        return (i === 0 ? "M " : "L ") + xPos(p.xRatio).toFixed(1) + " " + yPos(p.ideal).toFixed(1);
+      })
+      .join(" ");
+
+    var solidPts = showProjection ? points.filter(function (p) { return !p.isForecast; }) : points;
+    var forecastPt = showProjection ? points[points.length - 1] : null;
+    var todayPt = solidPts[solidPts.length - 1];
+
+    var actualPath = solidPts
+      .map(function (p, i) {
+        return (i === 0 ? "M " : "L ") + xPos(p.xRatio).toFixed(1) + " " + yPos(p.actual).toFixed(1);
+      })
+      .join(" ");
+
+    var areaPath =
+      actualPath +
+      " L " +
+      xPos(todayPt.xRatio).toFixed(1) +
+      " " +
+      yPos(0).toFixed(1) +
+      " L " +
+      xPos(solidPts[0].xRatio).toFixed(1) +
+      " " +
+      yPos(0).toFixed(1) +
+      " Z";
+
+    var projHtml = "";
+    if (forecastPt && todayPt) {
+      projHtml =
+        '<line x1="' +
+        xPos(todayPt.xRatio).toFixed(1) +
+        '" y1="' +
+        yPos(todayPt.actual).toFixed(1) +
+        '" x2="' +
+        xPos(forecastPt.xRatio).toFixed(1) +
+        '" y2="' +
+        yPos(forecastPt.actual).toFixed(1) +
+        '" stroke="#0066cc" stroke-width="2" stroke-dasharray="4 4" />';
+    }
+
+    var calloutsHtml = "";
+    points.forEach(function (p) {
+      var px = xPos(p.xRatio);
+      var py = yPos(p.actual);
+      if (p.milestone) {
+        calloutsHtml +=
+          '<line x1="' + px + '" y1="' + (padT + 14) + '" x2="' + px + '" y2="' + py + '" stroke="#94a3b8" stroke-width="1" />' +
+          '<rect x="' + (px - 76) + '" y="' + (padT - 8) + '" width="152" height="22" rx="3" fill="#18181b" />' +
+          '<text x="' + px + '" y="' + (padT + 6) + '" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="600">' + escapeHtml(p.milestone) + "</text>";
+      }
+      if (p.isToday) {
+        calloutsHtml +=
+          '<line x1="' + px + '" y1="' + (padT + 10) + '" x2="' + px + '" y2="' + yPos(0) + '" stroke="#0066cc" stroke-width="1.2" stroke-dasharray="3 3" />' +
+          '<rect x="' + (px - 48) + '" y="' + (padT - 14) + '" width="96" height="22" rx="3" fill="#0066cc" />' +
+          '<text x="' + px + '" y="' + (padT) + '" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">' +
+          (mode === "cumulative" ? "Oct 24: Today" : escapeHtml(p.label)) +
+          "</text>";
+      }
+    });
+
+    var xLabelsHtml = points
+      .filter(function (p) { return !p.milestone; })
+      .map(function (p) {
+        var px = xPos(p.xRatio);
+        return (
+          '<text x="' + px + '" y="' + (h - 10) + '" text-anchor="middle" fill="' + (p.isToday ? "#0f172a" : "#64748b") + '" font-size="10.5" font-weight="' + (p.isToday ? "700" : "500") + '">' +
+          escapeHtml(p.label) +
+          "</text>"
+        );
+      })
+      .join("");
+
+    var dotsHtml = solidPts
+      .map(function (p) {
+        var px = xPos(p.xRatio);
+        var py = yPos(p.actual);
+        return (
+          '<circle class="tf-an-chart-point" cx="' +
+          px +
+          '" cy="' +
+          py +
+          '" r="' +
+          (p.isToday ? "5" : "3.5") +
+          '" fill="#0066cc" stroke="#ffffff" stroke-width="1.8" data-an-pt-label="' +
+          escapeHtml(p.label) +
+          '" data-an-pt-actual="' +
+          p.actual +
+          '" data-an-pt-ideal="' +
+          p.ideal +
+          '" />'
+        );
+      })
+      .join("");
+
+    return (
+      '<svg class="tf-an-line-svg" viewBox="0 0 ' + w + " " + h + '" aria-label="Project progress over time chart">' +
+      "<defs>" +
+      '<linearGradient id="tf-an-area-grad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#0066cc" stop-opacity="0.18" />' +
+      '<stop offset="100%" stop-color="#0066cc" stop-opacity="0.01" />' +
+      "</linearGradient>" +
+      "</defs>" +
+      gridHtml +
+      scopeHtml +
+      '<path d="' + idealPath + '" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 4" />' +
+      '<path d="' + areaPath + '" fill="url(#tf-an-area-grad)" />' +
+      '<path d="' + actualPath + '" fill="none" stroke="#0066cc" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />' +
+      projHtml +
+      calloutsHtml +
+      dotsHtml +
+      xLabelsHtml +
+      "</svg>"
+    );
+  }
+
+  function renderAnalytics() {
+    var panel = document.getElementById("panel-analytics");
+    if (!panel) return;
+
+    var data = computeAnalyticsData();
+    var mode = (state.analytics && state.analytics.mode) || "cumulative";
+    var modeSubtitle =
+      mode === "weekly"
+        ? "Weekly completed throughput vs target velocity (Oct 1 - Oct 28)"
+        : mode === "daily"
+          ? "Daily task completion throughput vs target pace (Oct 14 - Oct 24)"
+          : "Cumulative completed tasks vs planned velocity baseline (Oct 1 - Oct 28)";
+
+    var statusTiles = [
+      { key: "done", label: "Completed", color: "#18181b", count: data.counts.done },
+      { key: "in-progress", label: "In Progress", color: "#0066cc", count: data.counts["in-progress"] },
+      { key: "in-review", label: "In Review", color: "#f59e0b", count: data.counts["in-review"] },
+      { key: "todo", label: "To Do", color: "#cbd5e1", count: data.counts.todo }
+    ];
+
+    var statusTilesHtml = statusTiles
+      .map(function (st) {
+        var pct = data.total > 0 ? Math.round((st.count / data.total) * 100) : 0;
+        return (
+          '<button type="button" class="tf-an-status-tile' +
+          (analyticsHoverStatus === st.key ? " is-highlighted" : "") +
+          '" data-an-status="' +
+          st.key +
+          '">' +
+          '<span class="tf-an-status-name">' +
+          '<span class="tf-an-dot" style="background:' + st.color + '"></span>' +
+          "<span>" + escapeHtml(st.label) + "</span>" +
+          "</span>" +
+          '<span class="tabular-nums"><span class="tf-an-status-val">' + st.count + '</span><span class="tf-an-status-pct">(' + pct + "%)</span></span>" +
+          "</button>"
+        );
+      })
+      .join("");
+
+    var workloadHtml = data.members
+      .map(function (m) {
+        var denom = Math.max(1, m.total);
+        var doneW = (m.done / denom) * 100;
+        var progW = (m.prog / denom) * 100;
+        var blkW = (m.blk / denom) * 100;
+        var summaryParts = [m.done + " done", m.prog + " prog"];
+        if (m.blk > 0) summaryParts.push(m.blk + " blk");
+
+        return (
+          '<div class="tf-an-member-row">' +
+          '<div class="tf-an-member-top">' +
+          '<div class="tf-an-member-info">' +
+          '<span class="tf-an-member-avatar is-' + m.id.toLowerCase() + '">' + escapeHtml(m.id) + "</span>" +
+          '<span class="tf-an-member-name">' + escapeHtml(m.name) + "</span>" +
+          '<span class="tf-an-member-role">' + escapeHtml(m.role) + "</span>" +
+          "</div>" +
+          '<span class="tf-an-member-stats tabular-nums">' +
+          m.total + " tasks (" + summaryParts.join(", ") + ")" +
+          "</span>" +
+          "</div>" +
+          '<div class="tf-an-stack-bar" aria-label="' + escapeHtml(m.name) + ' task allocation">' +
+          '<span class="tf-an-stack-seg is-done" style="width:' + doneW.toFixed(1) + '%"></span>' +
+          '<span class="tf-an-stack-seg is-prog" style="width:' + progW.toFixed(1) + '%"></span>' +
+          (m.blk > 0 ? '<span class="tf-an-stack-seg is-blk" style="width:' + blkW.toFixed(1) + '%"></span>' : "") +
+          "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    panel.innerHTML =
+      '<div class="tf-an-kpi-grid">' +
+      // KPI 1: Total Tasks
+      '<article class="tf-an-card tf-an-kpi-card">' +
+      '<div class="tf-an-kpi-top">' +
+      '<span class="tf-an-kpi-label">TOTAL TASKS</span>' +
+      '<span class="tf-an-kpi-badge is-neutral">100% SCOPED</span>' +
+      "</div>" +
+      '<div class="tf-an-kpi-main">' +
+      '<span class="tf-an-kpi-value tabular-nums">' + data.total + "</span>" +
+      '<svg width="46" height="20" viewBox="0 0 46 20" fill="none" aria-hidden="true">' +
+      '<polyline points="2,16 12,13 20,17 31,9 38,11 44,3" stroke="#0066cc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />' +
+      "</svg>" +
+      "</div>" +
+      '<div class="tf-an-kpi-foot is-strong">+12 this week</div>' +
+      "</article>" +
+      // KPI 2: Completed Tasks
+      '<article class="tf-an-card tf-an-kpi-card">' +
+      '<div class="tf-an-kpi-top">' +
+      '<span class="tf-an-kpi-label">COMPLETED<br />TASKS</span>' +
+      '<span class="tf-an-kpi-badge is-blue">&#8599; +8 VS LAST WK</span>' +
+      "</div>" +
+      '<div class="tf-an-kpi-main">' +
+      '<span class="tf-an-kpi-value tabular-nums">' + data.counts.done + "</span>" +
+      '<span class="tf-an-kpi-right is-blue tabular-nums">' + data.completedPct + "%</span>" +
+      "</div>" +
+      '<div class="tf-an-kpi-bar" aria-hidden="true"><div class="tf-an-kpi-bar-fill" style="width:' + data.completedPct + '%"></div></div>' +
+      "</article>" +
+      // KPI 3: In Progress
+      '<article class="tf-an-card tf-an-kpi-card">' +
+      '<div class="tf-an-kpi-top">' +
+      '<span class="tf-an-kpi-label">IN PROGRESS</span>' +
+      '<span class="tf-an-kpi-badge is-blue">ON TRACK</span>' +
+      "</div>" +
+      '<div class="tf-an-kpi-main">' +
+      '<span class="tf-an-kpi-value tabular-nums">' + data.counts["in-progress"] + "</span>" +
+      '<span class="tf-an-kpi-right is-pool tabular-nums">' + data.inProgPct + "% of pool</span>" +
+      "</div>" +
+      '<div class="tf-an-kpi-foot">' +
+      '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>' +
+      "<span>Currently active</span>" +
+      "</div>" +
+      "</article>" +
+      // KPI 4: Overdue Tasks
+      '<article class="tf-an-card tf-an-kpi-card">' +
+      '<div class="tf-an-kpi-top">' +
+      '<span class="tf-an-kpi-label">OVERDUE<br />TASKS</span>' +
+      '<span class="tf-an-kpi-badge is-red">&#9888; ' + data.criticalBlockers + " CRITICAL BLOCKERS</span>" +
+      "</div>" +
+      '<div class="tf-an-kpi-main">' +
+      '<span class="tf-an-kpi-value is-red tabular-nums">' + data.overdueCount + "</span>" +
+      '<span class="tf-an-kpi-right is-red tabular-nums">' + data.overduePct + "% risk</span>" +
+      "</div>" +
+      '<div class="tf-an-kpi-foot is-red">' +
+      "<strong>!</strong> <span>Requires technical attention</span>" +
+      "</div>" +
+      "</article>" +
+      "</div>" +
+      // Middle Row
+      '<div class="tf-an-mid-grid">' +
+      '<article class="tf-an-card">' +
+      '<div class="tf-an-card-head">' +
+      "<div>" +
+      '<h2 class="tf-an-card-title">Tasks by Status</h2>' +
+      '<p class="tf-an-card-sub">Distribution across ' + data.total + " total tracked tasks</p>" +
+      "</div>" +
+      "</div>" +
+      '<div class="tf-an-donut-wrap" id="an-donut-wrap">' +
+      buildDonutSvg(data) +
+      "</div>" +
+      '<div class="tf-an-status-grid">' +
+      statusTilesHtml +
+      "</div>" +
+      "</article>" +
+      '<article class="tf-an-card">' +
+      '<div class="tf-an-card-head">' +
+      "<div>" +
+      '<h2 class="tf-an-card-title">Team Workload &amp; Allocation</h2>' +
+      '<p class="tf-an-card-sub">Active capacity and assigned tasks per member</p>' +
+      "</div>" +
+      "</div>" +
+      '<div class="tf-an-workload-list">' +
+      workloadHtml +
+      "</div>" +
+      '<div class="tf-an-workload-legend">' +
+      '<span class="tf-an-wl-item"><span class="tf-an-wl-box" style="background:#18181b"></span><span>Completed</span></span>' +
+      '<span class="tf-an-wl-item"><span class="tf-an-wl-box" style="background:#0066cc"></span><span>In Progress</span></span>' +
+      '<span class="tf-an-wl-item"><span class="tf-an-wl-box" style="background:#dc2626"></span><span>Overdue / Blocked</span></span>' +
+      "</div>" +
+      "</article>" +
+      "</div>" +
+      // Bottom Row: Project Progress Over Time
+      '<article class="tf-an-card">' +
+      '<div class="tf-an-card-head">' +
+      "<div>" +
+      '<h2 class="tf-an-card-title">Project Progress Over Time</h2>' +
+      '<p class="tf-an-card-sub">' + escapeHtml(modeSubtitle) + "</p>" +
+      "</div>" +
+      '<div class="tf-an-progress-controls">' +
+      '<div class="tf-an-line-legend">' +
+      '<span class="tf-an-line-leg-item"><span class="tf-an-line-sample is-actual"></span><span>Actual Completed</span></span>' +
+      '<span class="tf-an-line-leg-item"><span class="tf-an-line-sample is-ideal"></span><span>Ideal Baseline</span></span>' +
+      '<span class="tf-an-line-leg-item"><span class="tf-an-line-sample is-scope"></span><span>Total Scope (' + data.total + ")</span></span>" +
+      "</div>" +
+      '<div class="tf-an-seg-group" role="group" aria-label="Progress chart granularity">' +
+      '<button type="button" class="tf-an-seg-btn' + (mode === "daily" ? " is-active" : "") + '" data-an-mode="daily">Daily</button>' +
+      '<button type="button" class="tf-an-seg-btn' + (mode === "weekly" ? " is-active" : "") + '" data-an-mode="weekly">Weekly</button>' +
+      '<button type="button" class="tf-an-seg-btn' + (mode === "cumulative" ? " is-active" : "") + '" data-an-mode="cumulative">Cumulative</button>' +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      '<div class="tf-an-chart-wrap">' +
+      buildProgressChartSvg(data, mode) +
+      "</div>" +
+      "</article>";
+  }
+
+  function bindAnalyticsInteractions() {
+    var panel = document.getElementById("panel-analytics");
+    if (!panel) return;
+
+    panel.addEventListener("click", function (e) {
+      var modeBtn = e.target.closest("[data-an-mode]");
+      if (modeBtn) {
+        if (!state.analytics) state.analytics = {};
+        state.analytics.mode = modeBtn.getAttribute("data-an-mode");
+        saveState();
+        renderAnalytics();
+        return;
+      }
+
+      var statusEl = e.target.closest("[data-an-status]");
+      if (statusEl) {
+        var key = statusEl.getAttribute("data-an-status");
+        analyticsHoverStatus = analyticsHoverStatus === key ? null : key;
+        renderAnalytics();
+      }
+    });
+
+    panel.addEventListener("mousemove", function (e) {
+      var pt = e.target.closest("[data-an-pt-label]");
+      if (pt) {
+        var lbl = pt.getAttribute("data-an-pt-label");
+        var act = pt.getAttribute("data-an-pt-actual");
+        var ideal = pt.getAttribute("data-an-pt-ideal");
+        showGanttTooltip(
+          '<div class="tf-gantt-tt-title">' + escapeHtml(lbl) + "</div>" +
+          '<div class="tf-gantt-tt-meta">Actual Completed: <strong>' + escapeHtml(act) + "</strong> · Ideal Baseline: <strong>" + escapeHtml(ideal) + "</strong></div>",
+          e.clientX,
+          e.clientY
+        );
+        return;
+      }
+      hideGanttTooltip();
+    });
+
+    panel.addEventListener("mouseleave", function () {
+      hideGanttTooltip();
+    });
   }
 
   /* =========================================================
@@ -2562,6 +3152,7 @@
     bindFiltersAndActions();
     bindBoardInteractions();
     bindGanttInteractions();
+    bindAnalyticsInteractions();
     bindModal();
     bindGlobalDismiss();
   }
@@ -2573,7 +3164,8 @@
     switchTab: switchTab,
     switchPage: switchPage,
     renderAll: renderAll,
-    renderGantt: renderGantt
+    renderGantt: renderGantt,
+    renderAnalytics: renderAnalytics
   };
 
   if (document.readyState === "loading") {
