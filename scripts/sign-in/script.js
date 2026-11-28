@@ -1,3 +1,4 @@
+
 const passwordInput = document.getElementById("password");
 const togglePasswordButton = document.getElementById("togglePassword");
 const signinAlert = document.getElementById("signinAlert");
