@@ -1,0 +1,471 @@
+/* ==========================================================================
+   Analytics Dashboard Page Styles (Image 4) — BEM Conventions
+   ========================================================================== */
+
+.analytics-panel {
+  flex: 1;
+  padding: 20px 28px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background-color: var(--tf-surface-container-low);
+  min-width: 0;
+}
+
+.analytics-card {
+  background-color: var(--tf-surface-container-lowest);
+  border: 1px solid var(--tf-outline-variant);
+  border-radius: var(--tf-radius-md);
+  padding: 18px 20px;
+}
+
+.analytics-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.analytics-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.005em;
+  color: var(--tf-on-surface);
+}
+
+.analytics-card__sub {
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--tf-outline);
+}
+
+/* KPI Grid */
+.analytics-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.analytics-kpi {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.analytics-kpi__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.analytics-kpi__label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  color: var(--tf-outline);
+  text-transform: uppercase;
+}
+
+.analytics-kpi__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 3px 7px;
+  border-radius: var(--tf-radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.analytics-kpi__badge--neutral {
+  background-color: var(--tf-surface-container);
+  color: var(--tf-on-surface-variant);
+}
+
+.analytics-kpi__badge--blue {
+  background-color: var(--tf-secondary-fixed);
+  color: var(--tf-secondary);
+}
+
+.analytics-kpi__badge--red {
+  background-color: var(--tf-error-container);
+  color: var(--tf-error);
+}
+
+.analytics-kpi__main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.analytics-kpi__value {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 44px;
+  letter-spacing: -0.02em;
+  color: var(--tf-on-surface);
+}
+
+.analytics-kpi__value--red {
+  color: var(--tf-error);
+}
+
+.analytics-kpi__right {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tf-outline);
+  white-space: nowrap;
+}
+
+.analytics-kpi__right--blue {
+  color: var(--tf-secondary);
+  font-weight: 700;
+}
+
+.analytics-kpi__right--red {
+  color: var(--tf-error);
+  font-size: 12px;
+}
+
+.analytics-kpi__right--pool {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.analytics-kpi__foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--tf-outline);
+  min-height: 18px;
+}
+
+.analytics-kpi__foot--strong {
+  color: var(--tf-on-surface-variant);
+  font-weight: 500;
+}
+
+.analytics-kpi__foot--red {
+  color: var(--tf-error);
+  font-weight: 500;
+}
+
+.analytics-kpi__bar {
+  width: 100%;
+  height: 4px;
+  border-radius: var(--tf-radius-full);
+  background-color: var(--tf-surface-container);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.analytics-kpi__bar-fill {
+  height: 100%;
+  background-color: var(--tf-secondary);
+  border-radius: var(--tf-radius-full);
+  transition: width 0.25s ease;
+}
+
+/* Middle Grid */
+.analytics-mid-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.32fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* Donut Chart */
+.analytics-donut__wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0 18px;
+}
+
+.analytics-donut__svg {
+  width: 196px;
+  height: 196px;
+  overflow: visible;
+}
+
+.analytics-donut__slice {
+  cursor: pointer;
+  transition: opacity 0.15s ease, stroke-width 0.15s ease;
+}
+
+.analytics-donut__center-val {
+  font-size: 32px;
+  font-weight: 700;
+  fill: var(--tf-on-surface);
+}
+
+.analytics-donut__center-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: var(--tf-outline);
+}
+
+.analytics-status-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.analytics-status-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: var(--tf-radius-default);
+  background-color: var(--tf-surface-container-low);
+  border: 1px solid var(--tf-surface-container-high);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.analytics-status-tile:hover,
+.analytics-status-tile--active {
+  border-color: var(--tf-outline);
+  background-color: var(--tf-surface-container);
+}
+
+.analytics-status-tile__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--tf-on-surface);
+}
+
+.analytics-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--tf-radius-full);
+  flex-shrink: 0;
+}
+
+.analytics-dot--done { background-color: var(--tf-primary-container); }
+.analytics-dot--progress { background-color: var(--tf-secondary); }
+.analytics-dot--review { background-color: var(--tf-amber); }
+.analytics-dot--todo { background-color: var(--tf-surface-dim); }
+
+.analytics-status-tile__val {
+  font-weight: 700;
+  color: var(--tf-on-surface);
+}
+
+.analytics-status-tile__pct {
+  font-weight: 500;
+  color: var(--tf-outline);
+  margin-left: 2px;
+}
+
+/* Team Workload */
+.analytics-workload__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.analytics-member {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.analytics-member__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.analytics-member__info {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.analytics-member__avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--tf-radius-full);
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.analytics-member__avatar--sc { background-color: var(--tf-primary); color: var(--tf-on-primary); }
+.analytics-member__avatar--mv { background-color: var(--tf-surface-container); color: var(--tf-on-surface); border: 1px solid var(--tf-outline-variant); }
+.analytics-member__avatar--er { background-color: var(--tf-secondary); color: var(--tf-on-secondary); }
+.analytics-member__avatar--ar { background-color: var(--tf-primary); color: var(--tf-on-primary); }
+.analytics-member__avatar--dk { background-color: var(--tf-surface-container); color: var(--tf-on-surface); border: 1px solid var(--tf-outline-variant); }
+
+.analytics-member__name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--tf-on-surface);
+}
+
+.analytics-member__role {
+  font-size: 12px;
+  color: var(--tf-outline);
+}
+
+.analytics-member__stats {
+  font-size: 11.5px;
+  color: var(--tf-outline);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.analytics-stack-bar {
+  height: 7px;
+  width: 100%;
+  border-radius: var(--tf-radius-sm);
+  background-color: var(--tf-surface-container);
+  overflow: hidden;
+  display: flex;
+  gap: 1px;
+}
+
+.analytics-stack-bar__seg {
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+.analytics-stack-bar__seg--done { background-color: var(--tf-primary-container); }
+.analytics-stack-bar__seg--prog { background-color: var(--tf-secondary); }
+.analytics-stack-bar__seg--blk { background-color: var(--tf-error); }
+
+.analytics-workload__legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--tf-surface-container);
+  font-size: 12px;
+  color: var(--tf-on-surface-variant);
+}
+
+.analytics-workload__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.analytics-workload__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--tf-radius-sm);
+  display: inline-block;
+}
+
+.analytics-workload__swatch--done { background-color: var(--tf-primary-container); }
+.analytics-workload__swatch--prog { background-color: var(--tf-secondary); }
+.analytics-workload__swatch--blk { background-color: var(--tf-error); }
+
+/* Project Progress Over Time */
+.analytics-progress__controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.analytics-progress__legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--tf-on-surface-variant);
+}
+
+.analytics-progress__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.analytics-progress__sample {
+  width: 14px;
+  height: 2px;
+  display: inline-block;
+}
+
+.analytics-progress__sample--actual { background-color: var(--tf-secondary); }
+.analytics-progress__sample--ideal { border-top: 2px dashed var(--tf-outline); height: 0; }
+.analytics-progress__sample--scope { background-color: var(--tf-outline-variant); }
+
+.analytics-seg {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--tf-outline-variant);
+  border-radius: var(--tf-radius-default);
+  background-color: var(--tf-surface-container-low);
+  padding: 2px;
+  gap: 2px;
+}
+
+.analytics-seg__btn {
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: var(--tf-radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--tf-outline);
+}
+
+.analytics-seg__btn:hover {
+  color: var(--tf-on-surface);
+}
+
+.analytics-seg__btn--active {
+  background-color: var(--tf-surface-container-lowest);
+  color: var(--tf-on-surface);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(27, 28, 28, 0.08);
+}
+
+.analytics-chart-wrap {
+  margin-top: 16px;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.analytics-line-svg {
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+  display: block;
+}
+
+.analytics-line-svg__point {
+  cursor: pointer;
+}

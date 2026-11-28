@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Gantt Chart Responsive Styles (Tablet & Mobile Phone Timeline Visibility)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .gantt-panel {
+    padding: 16px 16px 24px;
+  }
+
+  .gantt-wbs {
+    width: 248px;
+  }
+
+  .gantt-wbs__head,
+  .gantt-wbs__row {
+    grid-template-columns: minmax(0, 1fr) 44px 44px 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Make mobile view switcher visible */
+  .gantt-mobile-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background-color: var(--tf-surface-container-low);
+    border: 1px solid var(--tf-outline-variant);
+    border-radius: var(--tf-radius-default);
+  }
+
+  .gantt-mobile-switch__hint {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--tf-on-surface-variant);
+  }
+
+  /* Compact slim WBS column on small phones so the timeline graph gets ~72%+ width */
+  .gantt-wbs {
+    width: 98px;
+  }
+
+  .gantt-wbs--collapsed {
+    width: 0;
+  }
+
+  .gantt-wbs__head,
+  .gantt-wbs__row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 6px;
+  }
+
+  .gantt-wbs__head-cell,
+  .gantt-wbs__date,
+  .gantt-wbs__dur,
+  .gantt-wbs__task-title,
+  .gantt-wbs__folder-icon {
+    display: none;
+  }
+
+  .gantt-wbs__head-title span {
+    font-size: 10px;
+  }
+
+  .gantt-wbs__phase-name,
+  .gantt-wbs__ms-title {
+    font-size: 10.5px;
+  }
+
+  .gantt-wbs__ms-icon {
+    margin-left: 0;
+  }
+
+  .gantt-wbs__id-chip {
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+
+  /* Optional full-width timeline mode on phones when user toggles WBS off */
+  .gantt-panel--mobile-graph .gantt-wbs {
+    width: 0;
+    border-right: 0;
+  }
+
+  .gantt-panel--mobile-wbs .gantt-wbs {
+    width: 100%;
+    border-right: 0;
+  }
+
+  .gantt-panel--mobile-wbs .gantt-wbs__task-title,
+  .gantt-panel--mobile-wbs .gantt-wbs__date,
+  .gantt-panel--mobile-wbs .gantt-wbs__dur,
+  .gantt-panel--mobile-wbs .gantt-wbs__head-cell {
+    display: block;
+  }
+
+  .gantt-panel--mobile-wbs .gantt-wbs__head,
+  .gantt-panel--mobile-wbs .gantt-wbs__row {
+    grid-template-columns: minmax(0, 1fr) 46px 46px 32px;
+    padding: 0 10px;
+  }
+
+  .gantt-panel--mobile-wbs .gantt-timeline {
+    display: none;
+  }
+
+  .gantt-timeline {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gantt-legend {
+    gap: 12px;
+    padding: 10px 12px;
+  }
+}
