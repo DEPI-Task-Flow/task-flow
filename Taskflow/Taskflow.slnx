@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Taskflow_DataAccess/Taskflow_DataAccess.csproj" />
+  <Project Path="Taskflow_Model/Taskflow_Model.csproj" />
+  <Project Path="Taskflow_Web/Taskflow_Web.csproj" />
+</Solution>
