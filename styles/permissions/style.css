@@ -1,0 +1,142 @@
+:root {
+  --team-blue: #0874b9;
+  --team-ink: #242222;
+  --team-muted: #686363;
+  --team-line: #e7e4e4;
+  --team-sidebar: #f4f2f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--team-ink);
+  background: #fbfafa;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.taskflow-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-bottom: 1px solid var(--team-line);
+}
+
+.topbar-brand {
+  gap: 5px;
+  color: #191919;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.topbar-brand svg {
+  width: 21px;
+  height: 21px;
+}
+
+.topbar-brand-divider,
+.topbar-user-divider {
+  width: 1px;
+  height: 22px;
+  background: #e2e0e0;
+}
+
+.topbar-brand-divider {
+  margin-left: 8px;
+}
+
+.topbar-user {
+  gap: 10px;
+}
+
+.topbar-notifications {
+  position: relative;
+  display: grid;
+  width: 26px;
+  height: 32px;
+  padding: 2px;
+  place-items: center;
+  color: #333;
+  background: none;
+  border: 0;
+}
+
+.topbar-notifications svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.topbar-notifications i {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--team-blue);
+}
+
+.topbar-user-divider {
+  margin: 0 2px;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  color: #171717;
+  background: none;
+  border: 0;
+  text-align: left;
+}
+
+.user-avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: #fff;
+  background: #050505;
+  border-radius: 50%;
+}
+
+.user-avatar svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.user-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.user-copy strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.user-copy small {
+  margin-top: 2px;
+  font-size: 10px;
+}
