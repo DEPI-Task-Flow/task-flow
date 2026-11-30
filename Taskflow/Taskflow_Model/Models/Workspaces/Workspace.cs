@@ -22,5 +22,6 @@ namespace Taskflow_Model.Models.Workspaces
 
         public ApplicationUser Owner { get; set; }
         public ICollection<WorkspaceMember> Members { get; set; } = new List<WorkspaceMember>();
+        public ICollection<Team> Teams { get; set; } = new List<Team>();
     }
 }

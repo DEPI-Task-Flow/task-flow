@@ -22,6 +22,14 @@ namespace Taskflow_DataAccess.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            #region ApplicationUserRelations
+            modelBuilder.Entity<Workspace>()
+                .HasOne(w => w.Owner)
+                .WithMany(u => u.OwnedWorkspaces)
+                .HasForeignKey(w => w.OwnerId)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
             #region WorkspaceMemberFluentApis
             modelBuilder.Entity<WorkspaceMember>()
             .HasKey(wm => new { wm.WorkspaceId, wm.UserId });
@@ -37,6 +45,14 @@ namespace Taskflow_DataAccess.Data
                 .WithMany(u => u.WorkspaceMemberships)
                 .HasForeignKey(wm => wm.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region WorkspaceRelations
+            modelBuilder.Entity<Team>()
+                .HasOne(t => t.Workspace)
+                .WithMany(w => w.Teams)
+                .HasForeignKey(t => t.WorkspaceId)
+                .OnDelete(DeleteBehavior.Cascade);
             #endregion
 
             #region TeamMemberFluentApis

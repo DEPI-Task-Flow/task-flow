@@ -218,7 +218,7 @@ namespace Taskflow_DataAccess.Migrations
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Team", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Workspaces.Workspace", "Workspace")
-                        .WithMany()
+                        .WithMany("Teams")
                         .HasForeignKey("WorkspaceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -248,9 +248,9 @@ namespace Taskflow_DataAccess.Migrations
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "Owner")
-                        .WithMany()
+                        .WithMany("OwnedWorkspaces")
                         .HasForeignKey("OwnerId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Owner");
@@ -277,6 +277,8 @@ namespace Taskflow_DataAccess.Migrations
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
                 {
+                    b.Navigation("OwnedWorkspaces");
+
                     b.Navigation("TeamMemberships");
 
                     b.Navigation("WorkspaceMemberships");
@@ -290,6 +292,8 @@ namespace Taskflow_DataAccess.Migrations
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
                 {
                     b.Navigation("Members");
+
+                    b.Navigation("Teams");
                 });
 #pragma warning restore 612, 618
         }
