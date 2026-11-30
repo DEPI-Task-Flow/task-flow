@@ -131,7 +131,35 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("OwnerId");
 
-                    b.ToTable("workspaces");
+                    b.ToTable("Workspaces");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Workspaces.WorkspaceMember", b =>
+                {
+                    b.Property<int>("WorkspaceId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("InvitationStatus")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<DateTime>("JoinedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("WorkspaceId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("WorkspaceMembers");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
@@ -143,6 +171,35 @@ namespace Taskflow_DataAccess.Migrations
                         .IsRequired();
 
                     b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Workspaces.WorkspaceMember", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "User")
+                        .WithMany("WorkspaceMemberships")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Workspaces.Workspace", "Workspace")
+                        .WithMany("Members")
+                        .HasForeignKey("WorkspaceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+
+                    b.Navigation("Workspace");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
+                {
+                    b.Navigation("WorkspaceMemberships");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
+                {
+                    b.Navigation("Members");
                 });
 #pragma warning restore 612, 618
         }

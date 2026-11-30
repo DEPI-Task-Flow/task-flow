@@ -10,11 +10,33 @@ namespace Taskflow_DataAccess.Data
     {
 
         public DbSet<ApplicationUser> ApplicationUsers { get; set; }
-        public DbSet<Workspace> workspaces { get; set; }
+        public DbSet<Workspace> Workspaces { get; set; }
+
+        public DbSet<WorkspaceMember> WorkspaceMembers { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer("Server=(LocalDb)\\MSSQLLocalDB;Database=Taskflow;TrustServerCertificate=True;Trusted_Connection=True;");
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            #region WorkspaceMemberFluentApis
+            modelBuilder.Entity<WorkspaceMember>()
+            .HasKey(wm => new { wm.WorkspaceId, wm.UserId });
+
+            modelBuilder.Entity<WorkspaceMember>()
+            .HasOne(wm => wm.Workspace)
+            .WithMany(w => w.Members)
+            .HasForeignKey(wm => wm.WorkspaceId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<WorkspaceMember>()
+                .HasOne(wm => wm.User)
+                .WithMany(u => u.WorkspaceMemberships)
+                .HasForeignKey(wm => wm.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
         }
     }
 }

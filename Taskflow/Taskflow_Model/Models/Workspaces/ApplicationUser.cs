@@ -16,5 +16,7 @@ namespace Taskflow_Model.Models.Workspaces
         [MaxLength(20)]
         public string DigestFrequency { get; set; } = "Daily";
         public DateTime CreatedAt { get; set; } = DateTime.Now;
+
+        public ICollection<WorkspaceMember> WorkspaceMemberships { get; set; } = new List<WorkspaceMember>();
     }
 }
