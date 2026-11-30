@@ -63,6 +63,6 @@ namespace Taskflow_Model.Models.Tasks
         public ICollection<TaskLabel> TaskLabels { get; set; } = new List<TaskLabel>();
         public ICollection<TaskDependency> PredecessorDependencies { get; set; } = new List<TaskDependency>();
         public ICollection<TaskDependency> SuccessorDependencies { get; set; } = new List<TaskDependency>();
-        //public ICollection<TimeLog> TimeLogs { get; set; } = new List<TimeLog>();
+        public ICollection<TimeLog> TimeLogs { get; set; } = new List<TimeLog>();
     }
 }

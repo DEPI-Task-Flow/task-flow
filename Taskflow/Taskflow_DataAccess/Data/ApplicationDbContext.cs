@@ -28,6 +28,7 @@ namespace Taskflow_DataAccess.Data
         public DbSet<Subtask> Subtasks { get; set; }
         public DbSet<TaskLabel> TaskLabels { get; set; }
         public DbSet<TaskDependency> TaskDependencies { get; set; }
+        public DbSet<TimeLog> TimeLogs { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer("Server=(LocalDb)\\MSSQLLocalDB;Database=Taskflow;TrustServerCertificate=True;Trusted_Connection=True;");
@@ -254,6 +255,18 @@ namespace Taskflow_DataAccess.Data
                 .HasForeignKey(td => td.SuccessorTaskId)
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
+
+            modelBuilder.Entity<TimeLog>()
+                .HasOne(tl => tl.TaskItem)
+                .WithMany(t => t.TimeLogs)
+                .HasForeignKey(tl => tl.TaskItemId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<TimeLog>()
+                .HasOne(tl => tl.User)
+                .WithMany()
+                .HasForeignKey(tl => tl.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }

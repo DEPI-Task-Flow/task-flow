@@ -448,6 +448,49 @@ namespace Taskflow_DataAccess.Migrations
                     b.ToTable("TaskLabels");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.TimeLog", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("EndTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsTimerRunning")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("LoggedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("StartTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("TaskItemId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TaskItemId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("TimeLogs");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
@@ -840,6 +883,25 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("TaskItem");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.TimeLog", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Tasks.TaskItem", "TaskItem")
+                        .WithMany("TimeLogs")
+                        .HasForeignKey("TaskItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("TaskItem");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Team", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Workspaces.Workspace", "Workspace")
@@ -944,6 +1006,8 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("SuccessorDependencies");
 
                     b.Navigation("TaskLabels");
+
+                    b.Navigation("TimeLogs");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
