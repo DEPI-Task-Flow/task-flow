@@ -16,6 +16,7 @@ namespace Taskflow_DataAccess.Data
         public DbSet<Team> Teams { get; set; }
         public DbSet<TeamMember> TeamMemebers { get; set; }
         public DbSet<Project> Projects { get; set; }
+        public DbSet<Board> Boards { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

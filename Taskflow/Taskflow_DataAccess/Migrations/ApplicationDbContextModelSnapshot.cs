@@ -22,6 +22,36 @@ namespace Taskflow_DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.Board", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjectId");
+
+                    b.ToTable("Boards", (string)null);
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
                 {
                     b.Property<int>("Id")
@@ -78,7 +108,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("WorkspaceId");
 
-                    b.ToTable("Projects");
+                    b.ToTable("Projects", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
@@ -149,7 +179,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ApplicationUsers");
+                    b.ToTable("ApplicationUsers", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Team", b =>
@@ -179,7 +209,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("WorkspaceId");
 
-                    b.ToTable("Teams");
+                    b.ToTable("Teams", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.TeamMember", b =>
@@ -202,7 +232,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("TeamMemebers");
+                    b.ToTable("TeamMemebers", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
@@ -243,7 +273,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("OwnerId");
 
-                    b.ToTable("Workspaces");
+                    b.ToTable("Workspaces", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.WorkspaceMember", b =>
@@ -271,7 +301,18 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("WorkspaceMembers");
+                    b.ToTable("WorkspaceMembers", (string)null);
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.Board", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Projects.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
