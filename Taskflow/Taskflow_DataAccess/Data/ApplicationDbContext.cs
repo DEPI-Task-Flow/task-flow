@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Taskflow_Model.Models.Projects;
 using Taskflow_Model.Models.Workspaces;
 
 namespace Taskflow_DataAccess.Data
@@ -14,6 +15,7 @@ namespace Taskflow_DataAccess.Data
         public DbSet<WorkspaceMember> WorkspaceMembers { get; set; }
         public DbSet<Team> Teams { get; set; }
         public DbSet<TeamMember> TeamMemebers { get; set; }
+        public DbSet<Project> Projects { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
