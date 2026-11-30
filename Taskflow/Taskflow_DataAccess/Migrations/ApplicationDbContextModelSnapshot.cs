@@ -253,6 +253,30 @@ namespace Taskflow_DataAccess.Migrations
                     b.ToTable("Swimlanes");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskAssignment", b =>
+                {
+                    b.Property<int>("TaskItemId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("AssignedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("AssignedById")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("TaskItemId", "UserId");
+
+                    b.HasIndex("AssignedById");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("TaskAssignments");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskItem", b =>
                 {
                     b.Property<int>("Id")
@@ -615,6 +639,33 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Board");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskAssignment", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "AssignedBy")
+                        .WithMany()
+                        .HasForeignKey("AssignedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Tasks.TaskItem", "TaskItem")
+                        .WithMany("Assignments")
+                        .HasForeignKey("TaskItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "User")
+                        .WithMany("TaskAssignments")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AssignedBy");
+
+                    b.Navigation("TaskItem");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskItem", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Projects.BoardColumn", "BoardColumn")
@@ -737,6 +788,11 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Tasks");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskItem", b =>
+                {
+                    b.Navigation("Assignments");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
                 {
                     b.Navigation("CreatedProjects");
@@ -744,6 +800,8 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("CreatedTasks");
 
                     b.Navigation("OwnedWorkspaces");
+
+                    b.Navigation("TaskAssignments");
 
                     b.Navigation("TeamMemberships");
 

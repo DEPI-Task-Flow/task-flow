@@ -24,6 +24,7 @@ namespace Taskflow_DataAccess.Data
         public DbSet<Label> Labels { get; set; }
         public DbSet<AutomationRule> AutomationRules { get; set; }
         public DbSet<TaskItem> TaskItems { get; set; }
+        public DbSet<TaskAssignment> TaskAssignments { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -177,6 +178,29 @@ namespace Taskflow_DataAccess.Data
                 .HasOne(t => t.CreatedBy)
                 .WithMany(u => u.CreatedTasks)
                 .HasForeignKey(t => t.CreatedById)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region TaskAssignmentRelations
+            modelBuilder.Entity<TaskAssignment>()
+                .HasKey(ta => new { ta.TaskItemId, ta.UserId });
+
+            modelBuilder.Entity<TaskAssignment>()
+                .HasOne(ta => ta.TaskItem)
+                .WithMany(t => t.Assignments)
+                .HasForeignKey(ta => ta.TaskItemId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<TaskAssignment>()
+                .HasOne(ta => ta.User)
+                .WithMany(u => u.TaskAssignments)
+                .HasForeignKey(ta => ta.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<TaskAssignment>()
+                .HasOne(ta => ta.AssignedBy)
+                .WithMany()
+                .HasForeignKey(ta => ta.AssignedById)
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
         }
