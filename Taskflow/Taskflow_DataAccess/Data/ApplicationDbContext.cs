@@ -1,23 +1,33 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Taskflow_Model.Models.Projects;
-using Taskflow_Model.Models.Workspaces;
-using Taskflow_Model.Models.Tasks;
 using Taskflow_Model.Models.Collaboration;
+using Taskflow_Model.Models.Projects;
+using Taskflow_Model.Models.Tasks;
+using Taskflow_Model.Models.Workspaces;
 
 namespace Taskflow_DataAccess.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
+
+        public ApplicationDbContext()
+        {
+        }
+
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
+            : base(options)
+        {
+        }
 
         public DbSet<ApplicationUser> ApplicationUsers { get; set; }
         public DbSet<Workspace> Workspaces { get; set; }
         public DbSet<WorkspaceMember> WorkspaceMembers { get; set; }
         public DbSet<Team> Teams { get; set; }
-        public DbSet<TeamMember> TeamMemebers { get; set; }
+        public DbSet<TeamMember> TeamMembers { get; set; }
         public DbSet<Project> Projects { get; set; }
         public DbSet<Board> Boards { get; set; }
         public DbSet<BoardColumn> BoardColumns { get; set; }
@@ -41,6 +51,8 @@ namespace Taskflow_DataAccess.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
             #region ApplicationUserRelations
             modelBuilder.Entity<Workspace>()
                 .HasOne(w => w.Owner)

@@ -16,6 +16,7 @@ namespace Taskflow_Model.Models.Workspaces
         public string FullName { get; set; }
         [MaxLength(500)]
         public string AvatarUrl { get; set; }
+        public bool DarkModeEnabled { get; set; } = false;
         public bool EmailNotificationsEnabled { get; set; } = true;
         [MaxLength(20)]
         public string DigestFrequency { get; set; } = "Daily";
