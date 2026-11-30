@@ -85,6 +85,34 @@ namespace Taskflow_DataAccess.Migrations
                     b.ToTable("BoardColumns");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.Label", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ColorHex")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProjectId");
+
+                    b.ToTable("Labels");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
                 {
                     b.Property<int>("Id")
@@ -383,6 +411,17 @@ namespace Taskflow_DataAccess.Migrations
                         .IsRequired();
 
                     b.Navigation("Board");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.Label", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Projects.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Project");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>

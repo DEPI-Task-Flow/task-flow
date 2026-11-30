@@ -19,6 +19,7 @@ namespace Taskflow_DataAccess.Data
         public DbSet<Board> Boards { get; set; }
         public DbSet<BoardColumn> BoardColumns { get; set; }
         public DbSet<Swimlane> Swimlanes { get; set; }
+        public DbSet<Label> Labels { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
