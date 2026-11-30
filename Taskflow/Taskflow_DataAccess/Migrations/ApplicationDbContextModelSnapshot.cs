@@ -22,6 +22,61 @@ namespace Taskflow_DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Taskflow_Model.Models.Collaboration.Notification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ActorUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int?>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RecipientUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int?>("TaskItemId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorUserId");
+
+                    b.HasIndex("ProjectId");
+
+                    b.HasIndex("RecipientUserId");
+
+                    b.HasIndex("TaskItemId");
+
+                    b.ToTable("Notifications");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Collaboration.TaskAttachment", b =>
                 {
                     b.Property<int>("Id")
@@ -64,7 +119,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("UploadedById");
 
-                    b.ToTable("TaskAttachment");
+                    b.ToTable("TaskAttachments");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Collaboration.TaskComment", b =>
@@ -769,6 +824,38 @@ namespace Taskflow_DataAccess.Migrations
                     b.ToTable("WorkspaceMembers");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Collaboration.Notification", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "ActorUser")
+                        .WithMany()
+                        .HasForeignKey("ActorUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Taskflow_Model.Models.Projects.Project", "Project")
+                        .WithMany("Notifications")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "RecipientUser")
+                        .WithMany("ReceivedNotifications")
+                        .HasForeignKey("RecipientUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Tasks.TaskItem", "TaskItem")
+                        .WithMany("Notifications")
+                        .HasForeignKey("TaskItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("ActorUser");
+
+                    b.Navigation("Project");
+
+                    b.Navigation("RecipientUser");
+
+                    b.Navigation("TaskItem");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Collaboration.TaskAttachment", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Tasks.TaskItem", "TaskItem")
@@ -1122,6 +1209,8 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.Navigation("Labels");
 
+                    b.Navigation("Notifications");
+
                     b.Navigation("Tasks");
                 });
 
@@ -1137,6 +1226,8 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Attachments");
 
                     b.Navigation("Comments");
+
+                    b.Navigation("Notifications");
 
                     b.Navigation("PredecessorDependencies");
 
@@ -1158,6 +1249,8 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("CreatedTasks");
 
                     b.Navigation("OwnedWorkspaces");
+
+                    b.Navigation("ReceivedNotifications");
 
                     b.Navigation("TaskAssignments");
 

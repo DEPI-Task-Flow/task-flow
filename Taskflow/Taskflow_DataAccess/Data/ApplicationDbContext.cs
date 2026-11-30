@@ -31,6 +31,8 @@ namespace Taskflow_DataAccess.Data
         public DbSet<TaskDependency> TaskDependencies { get; set; }
         public DbSet<TimeLog> TimeLogs { get; set; }
         public DbSet<TaskComment> TaskComments { get; set; }
+        public DbSet<TaskAttachment> TaskAttachments { get; set; }
+        public DbSet<Notification> Notifications { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer("Server=(LocalDb)\\MSSQLLocalDB;Database=Taskflow;TrustServerCertificate=True;Trusted_Connection=True;");
@@ -303,6 +305,32 @@ namespace Taskflow_DataAccess.Data
                 .HasOne(a => a.UploadedBy)
                 .WithMany()
                 .HasForeignKey(a => a.UploadedById)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region NotificationRelations
+            modelBuilder.Entity<Notification>()
+                .HasOne(n => n.RecipientUser)
+                .WithMany(u => u.ReceivedNotifications)
+                .HasForeignKey(n => n.RecipientUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Notification>()
+                .HasOne(n => n.ActorUser)
+                .WithMany()
+                .HasForeignKey(n => n.ActorUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Notification>()
+                .HasOne(n => n.TaskItem)
+                .WithMany(t => t.Notifications)
+                .HasForeignKey(n => n.TaskItemId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Notification>()
+                .HasOne(n => n.Project)
+                .WithMany(p => p.Notifications)
+                .HasForeignKey(n => n.ProjectId)
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
         }

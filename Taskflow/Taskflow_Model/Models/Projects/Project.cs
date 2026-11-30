@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Text;
 using Taskflow_Model.Models.Workspaces;
 using Taskflow_Model.Models.Tasks;
+using Taskflow_Model.Models.Collaboration;
 
 namespace Taskflow_Model.Models.Projects
 {
@@ -45,7 +46,7 @@ namespace Taskflow_Model.Models.Projects
         public ICollection<Label> Labels { get; set; } = new List<Label>();
         public ICollection<AutomationRule> AutomationRules { get; set; } = new List<AutomationRule>();
          public ICollection<TaskItem> Tasks { get; set; } = new List<TaskItem>();
-        //public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
+        public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
         //public ICollection<ActivityLog> ActivityLogs { get; set; } = new List<ActivityLog>();
     }
 }

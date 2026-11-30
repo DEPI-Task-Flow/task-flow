@@ -68,7 +68,7 @@ namespace Taskflow_Model.Models.Tasks
 
          public ICollection<TaskComment> Comments { get; set; } = new List<TaskComment>();
          public ICollection<TaskAttachment> Attachments { get; set; } = new List<TaskAttachment>();
-        // public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
-        // public ICollection<ActivityLog> ActivityLogs { get; set; } = new List<ActivityLog>();
+         public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
+         //public ICollection<ActivityLog> ActivityLogs { get; set; } = new List<ActivityLog>();
     }
 }
