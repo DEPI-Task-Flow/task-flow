@@ -210,7 +210,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("WorkspaceId");
 
-                    b.ToTable("ActivityLogs");
+                    b.ToTable("ActivityLogs", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Collaboration.Notification", b =>
@@ -265,7 +265,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("TaskItemId");
 
-                    b.ToTable("Notifications");
+                    b.ToTable("Notifications", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Collaboration.TaskAttachment", b =>
@@ -310,7 +310,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("UploadedById");
 
-                    b.ToTable("TaskAttachments");
+                    b.ToTable("TaskAttachments", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Collaboration.TaskComment", b =>
@@ -350,7 +350,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("TaskItemId");
 
-                    b.ToTable("TaskComments");
+                    b.ToTable("TaskComments", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.AutomationRule", b =>
@@ -402,7 +402,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("AutomationRules");
+                    b.ToTable("AutomationRules", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Board", b =>
@@ -432,7 +432,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("Boards");
+                    b.ToTable("Boards", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.BoardColumn", b =>
@@ -465,7 +465,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("BoardId");
 
-                    b.ToTable("BoardColumns");
+                    b.ToTable("BoardColumns", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Label", b =>
@@ -493,7 +493,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("Labels");
+                    b.ToTable("Labels", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
@@ -555,7 +555,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("WorkspaceId");
 
-                    b.ToTable("Projects");
+                    b.ToTable("Projects", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Swimlane", b =>
@@ -581,7 +581,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("BoardId");
 
-                    b.ToTable("Swimlanes");
+                    b.ToTable("Swimlanes", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.Subtask", b =>
@@ -618,7 +618,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("TaskItemId");
 
-                    b.ToTable("Subtasks");
+                    b.ToTable("Subtasks", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskAssignment", b =>
@@ -642,7 +642,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("TaskAssignments");
+                    b.ToTable("TaskAssignments", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskDependency", b =>
@@ -674,7 +674,7 @@ namespace Taskflow_DataAccess.Migrations
                     b.HasIndex("PredecessorTaskId", "SuccessorTaskId")
                         .IsUnique();
 
-                    b.ToTable("TaskDependencies");
+                    b.ToTable("TaskDependencies", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskItem", b =>
@@ -761,7 +761,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("SwimlaneId");
 
-                    b.ToTable("TaskItems");
+                    b.ToTable("TaskItems", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskLabel", b =>
@@ -776,7 +776,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("LabelId");
 
-                    b.ToTable("TaskLabels");
+                    b.ToTable("TaskLabels", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TimeLog", b =>
@@ -819,7 +819,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("TimeLogs");
+                    b.ToTable("TimeLogs", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
@@ -936,7 +936,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("WorkspaceId");
 
-                    b.ToTable("Teams");
+                    b.ToTable("Teams", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.TeamMember", b =>
@@ -959,7 +959,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("TeamMembers");
+                    b.ToTable("TeamMembers", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
@@ -1000,7 +1000,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("OwnerId");
 
-                    b.ToTable("Workspaces");
+                    b.ToTable("Workspaces", (string)null);
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.WorkspaceMember", b =>
@@ -1028,7 +1028,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("WorkspaceMembers");
+                    b.ToTable("WorkspaceMembers", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
