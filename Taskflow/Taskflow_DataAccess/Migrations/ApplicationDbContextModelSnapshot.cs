@@ -49,7 +49,40 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("ProjectId");
 
-                    b.ToTable("Boards", (string)null);
+                    b.ToTable("Boards");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.BoardColumn", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BoardId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ColorHex")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("PositionOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("WipLimit")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BoardId");
+
+                    b.ToTable("BoardColumns");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
@@ -108,7 +141,33 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("WorkspaceId");
 
-                    b.ToTable("Projects", (string)null);
+                    b.ToTable("Projects");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.Swimlane", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BoardId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("PositionOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BoardId");
+
+                    b.ToTable("Swimlanes");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
@@ -179,7 +238,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ApplicationUsers", (string)null);
+                    b.ToTable("ApplicationUsers");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Team", b =>
@@ -209,7 +268,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("WorkspaceId");
 
-                    b.ToTable("Teams", (string)null);
+                    b.ToTable("Teams");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.TeamMember", b =>
@@ -232,7 +291,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("TeamMemebers", (string)null);
+                    b.ToTable("TeamMemebers");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
@@ -273,7 +332,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("OwnerId");
 
-                    b.ToTable("Workspaces", (string)null);
+                    b.ToTable("Workspaces");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.WorkspaceMember", b =>
@@ -301,7 +360,7 @@ namespace Taskflow_DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("WorkspaceMembers", (string)null);
+                    b.ToTable("WorkspaceMembers");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Board", b =>
@@ -313,6 +372,17 @@ namespace Taskflow_DataAccess.Migrations
                         .IsRequired();
 
                     b.Navigation("Project");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.BoardColumn", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Projects.Board", "Board")
+                        .WithMany()
+                        .HasForeignKey("BoardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Board");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
@@ -332,6 +402,17 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("CreatedBy");
 
                     b.Navigation("Workspace");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.Swimlane", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Projects.Board", "Board")
+                        .WithMany()
+                        .HasForeignKey("BoardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Board");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Team", b =>
