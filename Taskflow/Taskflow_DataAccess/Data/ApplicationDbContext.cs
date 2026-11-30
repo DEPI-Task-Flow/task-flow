@@ -13,6 +13,7 @@ namespace Taskflow_DataAccess.Data
         public DbSet<Workspace> Workspaces { get; set; }
         public DbSet<WorkspaceMember> WorkspaceMembers { get; set; }
         public DbSet<Team> Teams { get; set; }
+        public DbSet<TeamMember> TeamMemebers { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -35,6 +36,23 @@ namespace Taskflow_DataAccess.Data
                 .HasOne(wm => wm.User)
                 .WithMany(u => u.WorkspaceMemberships)
                 .HasForeignKey(wm => wm.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region TeamMemberFluentApis
+            modelBuilder.Entity<TeamMember>()
+                .HasKey(tm => new { tm.TeamId, tm.UserId });
+
+            modelBuilder.Entity<TeamMember>()
+                .HasOne(tm => tm.Team)
+                .WithMany(t => t.Members)
+                .HasForeignKey(tm => tm.TeamId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<TeamMember>()
+                .HasOne(tm => tm.User)
+                .WithMany(u => u.TeamMemberships)
+                .HasForeignKey(tm => tm.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
         }

@@ -19,5 +19,6 @@ namespace Taskflow_Model.Models.Workspaces
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public Workspace Workspace { get; set; }
+        public ICollection<TeamMember> Members { get; set; } = new List<TeamMember>();
     }
 }

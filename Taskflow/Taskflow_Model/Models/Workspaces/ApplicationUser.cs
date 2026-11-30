@@ -18,5 +18,6 @@ namespace Taskflow_Model.Models.Workspaces
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public ICollection<WorkspaceMember> WorkspaceMemberships { get; set; } = new List<WorkspaceMember>();
+        public ICollection<TeamMember> TeamMemberships { get; set; } = new List<TeamMember>();
     }
 }

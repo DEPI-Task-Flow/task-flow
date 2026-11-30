@@ -123,6 +123,29 @@ namespace Taskflow_DataAccess.Migrations
                     b.ToTable("Teams");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Workspaces.TeamMember", b =>
+                {
+                    b.Property<int>("TeamId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("JoinedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("TeamId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("TeamMemebers");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
                 {
                     b.Property<int>("Id")
@@ -203,6 +226,25 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Workspace");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Workspaces.TeamMember", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Workspaces.Team", "Team")
+                        .WithMany("Members")
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "User")
+                        .WithMany("TeamMemberships")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Team");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "Owner")
@@ -235,7 +277,14 @@ namespace Taskflow_DataAccess.Migrations
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
                 {
+                    b.Navigation("TeamMemberships");
+
                     b.Navigation("WorkspaceMemberships");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Team", b =>
+                {
+                    b.Navigation("Members");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
