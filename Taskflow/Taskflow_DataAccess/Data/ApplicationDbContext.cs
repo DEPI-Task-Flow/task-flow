@@ -10,6 +10,7 @@ namespace Taskflow_DataAccess.Data
     {
 
         public DbSet<ApplicationUser> ApplicationUsers { get; set; }
+        public DbSet<Workspace> workspaces { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

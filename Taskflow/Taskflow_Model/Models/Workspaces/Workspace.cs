@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Text;
+
+namespace Taskflow_Model.Models.Workspaces
+{
+    public class Workspace
+    {
+        public int Id { get; set; }
+        [Required, MaxLength(100)]
+        public string Name { get; set; }
+        [MaxLength(500)]
+        public string Description { get; set; }
+        [Required]
+        public string OwnerId { get; set; }
+        [Required, MaxLength(50)]
+        public string SubscriptionPlan { get; set; } = "Free";
+        [Required, MaxLength(50)]
+        public string BillingStatus { get; set; } = "Active";
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
+
+        public ApplicationUser Owner { get; set; }
+    }
+}
