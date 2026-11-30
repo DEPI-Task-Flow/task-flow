@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using Taskflow_Model.Models.Tasks;
 
 namespace Taskflow_Model.Models.Projects
 {
@@ -18,5 +19,6 @@ namespace Taskflow_Model.Models.Projects
         public string ColorHex { get; set; }
 
         public Project Project { get; set; }
+        //public ICollection<TaskLabel> TaskLabels { get; set; } = new List<TaskLabel>();
     }
 }

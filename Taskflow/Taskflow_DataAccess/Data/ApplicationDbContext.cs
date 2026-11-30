@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Text;
 using Taskflow_Model.Models.Projects;
 using Taskflow_Model.Models.Workspaces;
+using Taskflow_Model.Models.Tasks;
 
 namespace Taskflow_DataAccess.Data
 {
@@ -22,6 +23,7 @@ namespace Taskflow_DataAccess.Data
         public DbSet<Swimlane> Swimlanes { get; set; }
         public DbSet<Label> Labels { get; set; }
         public DbSet<AutomationRule> AutomationRules { get; set; }
+        public DbSet<TaskItem> TaskItems { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -141,6 +143,40 @@ namespace Taskflow_DataAccess.Data
                 .HasOne(a => a.CreatedBy)
                 .WithMany()
                 .HasForeignKey(a => a.CreatedById)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region TaskItemRelations
+            modelBuilder.Entity<TaskItem>()
+                .Property(t => t.EstimatedHours)
+                .HasPrecision(10, 2);
+
+            modelBuilder.Entity<TaskItem>()
+                .Property(t => t.ActualHours)
+                .HasPrecision(10, 2);
+
+            modelBuilder.Entity<TaskItem>()
+                .HasOne(t => t.Project)
+                .WithMany(p => p.Tasks)
+                .HasForeignKey(t => t.ProjectId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<TaskItem>()
+                .HasOne(t => t.BoardColumn)
+                .WithMany(c => c.Tasks)
+                .HasForeignKey(t => t.BoardColumnId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<TaskItem>()
+                .HasOne(t => t.Swimlane)
+                .WithMany(s => s.Tasks)
+                .HasForeignKey(t => t.SwimlaneId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<TaskItem>()
+                .HasOne(t => t.CreatedBy)
+                .WithMany(u => u.CreatedTasks)
+                .HasForeignKey(t => t.CreatedById)
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
         }

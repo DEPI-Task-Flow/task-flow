@@ -253,6 +253,93 @@ namespace Taskflow_DataAccess.Migrations
                     b.ToTable("Swimlanes");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskItem", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal?>("ActualHours")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<int>("BoardColumnId")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("ConcurrencyToken")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedById")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<DateTime?>("DueDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal?>("EstimatedHours")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsMilestone")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsTemplate")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("PositionOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Priority")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int?>("SwimlaneId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BoardColumnId");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("ProjectId");
+
+                    b.HasIndex("SwimlaneId");
+
+                    b.ToTable("TaskItems");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
@@ -528,6 +615,40 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Board");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskItem", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Projects.BoardColumn", "BoardColumn")
+                        .WithMany("Tasks")
+                        .HasForeignKey("BoardColumnId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "CreatedBy")
+                        .WithMany("CreatedTasks")
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Projects.Project", "Project")
+                        .WithMany("Tasks")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Projects.Swimlane", "Swimlane")
+                        .WithMany("Tasks")
+                        .HasForeignKey("SwimlaneId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("BoardColumn");
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Project");
+
+                    b.Navigation("Swimlane");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Team", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Workspaces.Workspace", "Workspace")
@@ -595,6 +716,11 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Swimlanes");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.BoardColumn", b =>
+                {
+                    b.Navigation("Tasks");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
                 {
                     b.Navigation("AutomationRules");
@@ -602,11 +728,20 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Boards");
 
                     b.Navigation("Labels");
+
+                    b.Navigation("Tasks");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.Swimlane", b =>
+                {
+                    b.Navigation("Tasks");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
                 {
                     b.Navigation("CreatedProjects");
+
+                    b.Navigation("CreatedTasks");
 
                     b.Navigation("OwnedWorkspaces");
 
