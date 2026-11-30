@@ -253,6 +253,43 @@ namespace Taskflow_DataAccess.Migrations
                     b.ToTable("Swimlanes");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.Subtask", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CompletedById")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("PositionOrder")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TaskItemId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompletedById");
+
+                    b.HasIndex("TaskItemId");
+
+                    b.ToTable("Subtasks");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskAssignment", b =>
                 {
                     b.Property<int>("TaskItemId")
@@ -275,6 +312,38 @@ namespace Taskflow_DataAccess.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("TaskAssignments");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskDependency", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("DependencyType")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<int>("LagDays")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PredecessorTaskId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SuccessorTaskId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SuccessorTaskId");
+
+                    b.HasIndex("PredecessorTaskId", "SuccessorTaskId")
+                        .IsUnique();
+
+                    b.ToTable("TaskDependencies");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskItem", b =>
@@ -362,6 +431,21 @@ namespace Taskflow_DataAccess.Migrations
                     b.HasIndex("SwimlaneId");
 
                     b.ToTable("TaskItems");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskLabel", b =>
+                {
+                    b.Property<int>("TaskItemId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LabelId")
+                        .HasColumnType("int");
+
+                    b.HasKey("TaskItemId", "LabelId");
+
+                    b.HasIndex("LabelId");
+
+                    b.ToTable("TaskLabels");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
@@ -639,6 +723,24 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Board");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.Subtask", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "CompletedBy")
+                        .WithMany()
+                        .HasForeignKey("CompletedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Taskflow_Model.Models.Tasks.TaskItem", "TaskItem")
+                        .WithMany("Subtasks")
+                        .HasForeignKey("TaskItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CompletedBy");
+
+                    b.Navigation("TaskItem");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskAssignment", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "AssignedBy")
@@ -664,6 +766,25 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("TaskItem");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskDependency", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Tasks.TaskItem", "PredecessorTask")
+                        .WithMany("SuccessorDependencies")
+                        .HasForeignKey("PredecessorTaskId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Tasks.TaskItem", "SuccessorTask")
+                        .WithMany("PredecessorDependencies")
+                        .HasForeignKey("SuccessorTaskId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("PredecessorTask");
+
+                    b.Navigation("SuccessorTask");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskItem", b =>
@@ -698,6 +819,25 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Project");
 
                     b.Navigation("Swimlane");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskLabel", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Projects.Label", "Label")
+                        .WithMany("TaskLabels")
+                        .HasForeignKey("LabelId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Tasks.TaskItem", "TaskItem")
+                        .WithMany("TaskLabels")
+                        .HasForeignKey("TaskItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Label");
+
+                    b.Navigation("TaskItem");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Team", b =>
@@ -772,6 +912,11 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Tasks");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.Label", b =>
+                {
+                    b.Navigation("TaskLabels");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
                 {
                     b.Navigation("AutomationRules");
@@ -791,6 +936,14 @@ namespace Taskflow_DataAccess.Migrations
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskItem", b =>
                 {
                     b.Navigation("Assignments");
+
+                    b.Navigation("PredecessorDependencies");
+
+                    b.Navigation("Subtasks");
+
+                    b.Navigation("SuccessorDependencies");
+
+                    b.Navigation("TaskLabels");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>

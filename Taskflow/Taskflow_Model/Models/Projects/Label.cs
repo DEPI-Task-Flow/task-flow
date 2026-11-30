@@ -19,6 +19,6 @@ namespace Taskflow_Model.Models.Projects
         public string ColorHex { get; set; }
 
         public Project Project { get; set; }
-        //public ICollection<TaskLabel> TaskLabels { get; set; } = new List<TaskLabel>();
+        public ICollection<TaskLabel> TaskLabels { get; set; } = new List<TaskLabel>();
     }
 }

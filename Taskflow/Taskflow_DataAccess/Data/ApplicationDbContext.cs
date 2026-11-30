@@ -25,7 +25,9 @@ namespace Taskflow_DataAccess.Data
         public DbSet<AutomationRule> AutomationRules { get; set; }
         public DbSet<TaskItem> TaskItems { get; set; }
         public DbSet<TaskAssignment> TaskAssignments { get; set; }
-
+        public DbSet<Subtask> Subtasks { get; set; }
+        public DbSet<TaskLabel> TaskLabels { get; set; }
+        public DbSet<TaskDependency> TaskDependencies { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer("Server=(LocalDb)\\MSSQLLocalDB;Database=Taskflow;TrustServerCertificate=True;Trusted_Connection=True;");
@@ -201,6 +203,55 @@ namespace Taskflow_DataAccess.Data
                 .HasOne(ta => ta.AssignedBy)
                 .WithMany()
                 .HasForeignKey(ta => ta.AssignedById)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region SubtaskRelations
+            modelBuilder.Entity<Subtask>()
+                .HasOne(s => s.TaskItem)
+                .WithMany(t => t.Subtasks)
+                .HasForeignKey(s => s.TaskItemId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Subtask>()
+                .HasOne(s => s.CompletedBy)
+                .WithMany()
+                .HasForeignKey(s => s.CompletedById)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region TaskLabelRelations
+            modelBuilder.Entity<TaskLabel>()
+                .HasKey(tl => new { tl.TaskItemId, tl.LabelId });
+
+            modelBuilder.Entity<TaskLabel>()
+                .HasOne(tl => tl.TaskItem)
+                .WithMany(t => t.TaskLabels)
+                .HasForeignKey(tl => tl.TaskItemId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<TaskLabel>()
+                .HasOne(tl => tl.Label)
+                .WithMany(l => l.TaskLabels)
+                .HasForeignKey(tl => tl.LabelId)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region TaskDependencyRelations
+            modelBuilder.Entity<TaskDependency>()
+                .HasIndex(td => new { td.PredecessorTaskId, td.SuccessorTaskId })
+                .IsUnique();
+
+            modelBuilder.Entity<TaskDependency>()
+                .HasOne(td => td.PredecessorTask)
+                .WithMany(t => t.SuccessorDependencies)
+                .HasForeignKey(td => td.PredecessorTaskId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<TaskDependency>()
+                .HasOne(td => td.SuccessorTask)
+                .WithMany(t => t.PredecessorDependencies)
+                .HasForeignKey(td => td.SuccessorTaskId)
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
         }
