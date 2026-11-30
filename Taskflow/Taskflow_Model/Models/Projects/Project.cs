@@ -47,6 +47,6 @@ namespace Taskflow_Model.Models.Projects
         public ICollection<AutomationRule> AutomationRules { get; set; } = new List<AutomationRule>();
          public ICollection<TaskItem> Tasks { get; set; } = new List<TaskItem>();
         public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
-        //public ICollection<ActivityLog> ActivityLogs { get; set; } = new List<ActivityLog>();
+        public ICollection<ActivityLog> ActivityLogs { get; set; } = new List<ActivityLog>();
     }
 }

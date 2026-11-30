@@ -22,6 +22,64 @@ namespace Taskflow_DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Taskflow_Model.Models.Collaboration.ActivityLog", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("ActionType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("ActorUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("EntityId")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("EntityName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("NewValuesJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OldValuesJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TaskItemId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("Timestamp")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("WorkspaceId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ActorUserId");
+
+                    b.HasIndex("ProjectId");
+
+                    b.HasIndex("TaskItemId");
+
+                    b.HasIndex("WorkspaceId");
+
+                    b.ToTable("ActivityLogs");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Collaboration.Notification", b =>
                 {
                     b.Property<int>("Id")
@@ -824,6 +882,39 @@ namespace Taskflow_DataAccess.Migrations
                     b.ToTable("WorkspaceMembers");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Collaboration.ActivityLog", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "ActorUser")
+                        .WithMany()
+                        .HasForeignKey("ActorUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Projects.Project", "Project")
+                        .WithMany("ActivityLogs")
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Taskflow_Model.Models.Tasks.TaskItem", "TaskItem")
+                        .WithMany("ActivityLogs")
+                        .HasForeignKey("TaskItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Taskflow_Model.Models.Workspaces.Workspace", "Workspace")
+                        .WithMany("ActivityLogs")
+                        .HasForeignKey("WorkspaceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ActorUser");
+
+                    b.Navigation("Project");
+
+                    b.Navigation("TaskItem");
+
+                    b.Navigation("Workspace");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Collaboration.Notification", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "ActorUser")
@@ -1203,6 +1294,8 @@ namespace Taskflow_DataAccess.Migrations
 
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
                 {
+                    b.Navigation("ActivityLogs");
+
                     b.Navigation("AutomationRules");
 
                     b.Navigation("Boards");
@@ -1221,6 +1314,8 @@ namespace Taskflow_DataAccess.Migrations
 
             modelBuilder.Entity("Taskflow_Model.Models.Tasks.TaskItem", b =>
                 {
+                    b.Navigation("ActivityLogs");
+
                     b.Navigation("Assignments");
 
                     b.Navigation("Attachments");
@@ -1266,6 +1361,8 @@ namespace Taskflow_DataAccess.Migrations
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
                 {
+                    b.Navigation("ActivityLogs");
+
                     b.Navigation("Members");
 
                     b.Navigation("Projects");

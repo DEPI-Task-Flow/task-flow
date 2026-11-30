@@ -33,6 +33,7 @@ namespace Taskflow_DataAccess.Data
         public DbSet<TaskComment> TaskComments { get; set; }
         public DbSet<TaskAttachment> TaskAttachments { get; set; }
         public DbSet<Notification> Notifications { get; set; }
+        public DbSet<ActivityLog> ActivityLogs { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer("Server=(LocalDb)\\MSSQLLocalDB;Database=Taskflow;TrustServerCertificate=True;Trusted_Connection=True;");
@@ -331,6 +332,32 @@ namespace Taskflow_DataAccess.Data
                 .HasOne(n => n.Project)
                 .WithMany(p => p.Notifications)
                 .HasForeignKey(n => n.ProjectId)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region ActivityLogRelations
+            modelBuilder.Entity<ActivityLog>()
+                .HasOne(al => al.Workspace)
+                .WithMany(w => w.ActivityLogs)
+                .HasForeignKey(al => al.WorkspaceId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<ActivityLog>()
+                .HasOne(al => al.Project)
+                .WithMany(p => p.ActivityLogs)
+                .HasForeignKey(al => al.ProjectId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<ActivityLog>()
+                .HasOne(al => al.TaskItem)
+                .WithMany(t => t.ActivityLogs)
+                .HasForeignKey(al => al.TaskItemId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<ActivityLog>()
+                .HasOne(al => al.ActorUser)
+                .WithMany()
+                .HasForeignKey(al => al.ActorUserId)
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
         }
