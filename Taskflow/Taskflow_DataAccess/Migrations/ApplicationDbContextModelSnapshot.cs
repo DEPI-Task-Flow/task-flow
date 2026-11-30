@@ -22,6 +22,46 @@ namespace Taskflow_DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Taskflow_Model.Models.Collaboration.TaskComment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AuthorId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ParentCommentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TaskItemId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("ParentCommentId");
+
+                    b.HasIndex("TaskItemId");
+
+                    b.ToTable("TaskComments");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Projects.AutomationRule", b =>
                 {
                     b.Property<int>("Id")
@@ -684,6 +724,32 @@ namespace Taskflow_DataAccess.Migrations
                     b.ToTable("WorkspaceMembers");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Collaboration.TaskComment", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "Author")
+                        .WithMany("Comments")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Collaboration.TaskComment", "ParentComment")
+                        .WithMany("Replies")
+                        .HasForeignKey("ParentCommentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Taskflow_Model.Models.Tasks.TaskItem", "TaskItem")
+                        .WithMany("Comments")
+                        .HasForeignKey("TaskItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("ParentComment");
+
+                    b.Navigation("TaskItem");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Projects.AutomationRule", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "CreatedBy")
@@ -962,6 +1028,11 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Workspace");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Collaboration.TaskComment", b =>
+                {
+                    b.Navigation("Replies");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Board", b =>
                 {
                     b.Navigation("Columns");
@@ -999,6 +1070,8 @@ namespace Taskflow_DataAccess.Migrations
                 {
                     b.Navigation("Assignments");
 
+                    b.Navigation("Comments");
+
                     b.Navigation("PredecessorDependencies");
 
                     b.Navigation("Subtasks");
@@ -1012,6 +1085,8 @@ namespace Taskflow_DataAccess.Migrations
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
                 {
+                    b.Navigation("Comments");
+
                     b.Navigation("CreatedProjects");
 
                     b.Navigation("CreatedTasks");

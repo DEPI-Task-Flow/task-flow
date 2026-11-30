@@ -6,6 +6,7 @@ using System.Text;
 using Taskflow_Model.Models.Projects;
 using Taskflow_Model.Models.Workspaces;
 using Taskflow_Model.Models.Tasks;
+using Taskflow_Model.Models.Collaboration;
 
 namespace Taskflow_DataAccess.Data
 {
@@ -29,6 +30,7 @@ namespace Taskflow_DataAccess.Data
         public DbSet<TaskLabel> TaskLabels { get; set; }
         public DbSet<TaskDependency> TaskDependencies { get; set; }
         public DbSet<TimeLog> TimeLogs { get; set; }
+        public DbSet<TaskComment> TaskComments { get; set; }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer("Server=(LocalDb)\\MSSQLLocalDB;Database=Taskflow;TrustServerCertificate=True;Trusted_Connection=True;");
@@ -256,6 +258,7 @@ namespace Taskflow_DataAccess.Data
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
 
+            #region TimeLogRelations
             modelBuilder.Entity<TimeLog>()
                 .HasOne(tl => tl.TaskItem)
                 .WithMany(t => t.TimeLogs)
@@ -267,6 +270,27 @@ namespace Taskflow_DataAccess.Data
                 .WithMany()
                 .HasForeignKey(tl => tl.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region TaskCommentRelations
+            modelBuilder.Entity<TaskComment>()
+                .HasOne(c => c.TaskItem)
+                .WithMany(t => t.Comments)
+                .HasForeignKey(c => c.TaskItemId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<TaskComment>()
+                .HasOne(c => c.Author)
+                .WithMany(u => u.Comments)
+                .HasForeignKey(c => c.AuthorId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<TaskComment>()
+                .HasOne(c => c.ParentComment)
+                .WithMany(c => c.Replies)
+                .HasForeignKey(c => c.ParentCommentId)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
         }
     }
 }

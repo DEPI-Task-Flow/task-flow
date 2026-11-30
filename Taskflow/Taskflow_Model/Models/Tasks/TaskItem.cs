@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Text;
 using Taskflow_Model.Models.Projects;
 using Taskflow_Model.Models.Workspaces;
+using Taskflow_Model.Models.Collaboration;
 
 namespace Taskflow_Model.Models.Tasks
 {
@@ -64,5 +65,10 @@ namespace Taskflow_Model.Models.Tasks
         public ICollection<TaskDependency> PredecessorDependencies { get; set; } = new List<TaskDependency>();
         public ICollection<TaskDependency> SuccessorDependencies { get; set; } = new List<TaskDependency>();
         public ICollection<TimeLog> TimeLogs { get; set; } = new List<TimeLog>();
+
+         public ICollection<TaskComment> Comments { get; set; } = new List<TaskComment>();
+        // public ICollection<TaskAttachment> Attachments { get; set; } = new List<TaskAttachment>();
+        // public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
+        // public ICollection<ActivityLog> ActivityLogs { get; set; } = new List<ActivityLog>();
     }
 }
