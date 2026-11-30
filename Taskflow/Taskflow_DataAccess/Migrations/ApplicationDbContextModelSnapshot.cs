@@ -22,6 +22,58 @@ namespace Taskflow_DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.AutomationRule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ActionPayloadJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ActionType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("ConditionJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CreatedById")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("ProjectId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TriggerType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("WebhookUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedById");
+
+                    b.HasIndex("ProjectId");
+
+                    b.ToTable("AutomationRules");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Board", b =>
                 {
                     b.Property<int>("Id")
@@ -166,6 +218,9 @@ namespace Taskflow_DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CreatedById");
+
+                    b.HasIndex("KeyPrefix")
+                        .IsUnique();
 
                     b.HasIndex("WorkspaceId");
 
@@ -391,10 +446,29 @@ namespace Taskflow_DataAccess.Migrations
                     b.ToTable("WorkspaceMembers");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.AutomationRule", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "CreatedBy")
+                        .WithMany()
+                        .HasForeignKey("CreatedById")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Taskflow_Model.Models.Projects.Project", "Project")
+                        .WithMany()
+                        .HasForeignKey("ProjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("CreatedBy");
+
+                    b.Navigation("Project");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Board", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Projects.Project", "Project")
-                        .WithMany()
+                        .WithMany("Boards")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -427,13 +501,13 @@ namespace Taskflow_DataAccess.Migrations
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "CreatedBy")
-                        .WithMany()
+                        .WithMany("CreatedProjects")
                         .HasForeignKey("CreatedById")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Taskflow_Model.Models.Workspaces.Workspace", "Workspace")
-                        .WithMany()
+                        .WithMany("Projects")
                         .HasForeignKey("WorkspaceId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -514,8 +588,15 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Workspace");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
+                {
+                    b.Navigation("Boards");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
                 {
+                    b.Navigation("CreatedProjects");
+
                     b.Navigation("OwnedWorkspaces");
 
                     b.Navigation("TeamMemberships");
@@ -531,6 +612,8 @@ namespace Taskflow_DataAccess.Migrations
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
                 {
                     b.Navigation("Members");
+
+                    b.Navigation("Projects");
 
                     b.Navigation("Teams");
                 });

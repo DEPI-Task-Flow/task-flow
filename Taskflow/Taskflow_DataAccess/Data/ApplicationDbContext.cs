@@ -20,6 +20,7 @@ namespace Taskflow_DataAccess.Data
         public DbSet<BoardColumn> BoardColumns { get; set; }
         public DbSet<Swimlane> Swimlanes { get; set; }
         public DbSet<Label> Labels { get; set; }
+        public DbSet<AutomationRule> AutomationRules { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -76,6 +77,31 @@ namespace Taskflow_DataAccess.Data
                 .WithMany(u => u.TeamMemberships)
                 .HasForeignKey(tm => tm.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+
+            #region ProjectsRelation
+            modelBuilder.Entity<Project>()
+                .HasIndex(p => p.KeyPrefix)
+                .IsUnique();
+
+            modelBuilder.Entity<Project>()
+                .HasOne(p => p.Workspace)
+                .WithMany(w => w.Projects)
+                .HasForeignKey(p => p.WorkspaceId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<Project>()
+                .HasOne(p => p.CreatedBy)
+                .WithMany(u => u.CreatedProjects)
+                .HasForeignKey(p => p.CreatedById)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
+            #region BoardRelation
+            modelBuilder.Entity<Board>()
+                .HasOne(b => b.Project)
+                .WithMany(p => p.Boards)
+                .HasForeignKey(b => b.ProjectId)
+                .OnDelete(DeleteBehavior.Cascade);
             #endregion
         }
     }

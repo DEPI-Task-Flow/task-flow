@@ -1,8 +1,9 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using System.ComponentModel.DataAnnotations;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
+using Taskflow_Model.Models.Projects;
 
 namespace Taskflow_Model.Models.Workspaces
 {
@@ -20,5 +21,6 @@ namespace Taskflow_Model.Models.Workspaces
         public ICollection<Workspace> OwnedWorkspaces { get; set; } = new List<Workspace>();
         public ICollection<WorkspaceMember> WorkspaceMemberships { get; set; } = new List<WorkspaceMember>();
         public ICollection<TeamMember> TeamMemberships { get; set; } = new List<TeamMember>();
+        public ICollection<Project> CreatedProjects { get; set; } = new List<Project>();
     }
 }

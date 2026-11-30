@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using Taskflow_Model.Models.Projects;
 
 namespace Taskflow_Model.Models.Workspaces
 {
@@ -23,5 +24,6 @@ namespace Taskflow_Model.Models.Workspaces
         public ApplicationUser Owner { get; set; }
         public ICollection<WorkspaceMember> Members { get; set; } = new List<WorkspaceMember>();
         public ICollection<Team> Teams { get; set; } = new List<Team>();
+        public ICollection<Project> Projects { get; set; } = new List<Project>();
     }
 }
