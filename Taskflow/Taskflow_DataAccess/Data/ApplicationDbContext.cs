@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -79,7 +80,7 @@ namespace Taskflow_DataAccess.Data
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
 
-            #region ProjectsRelation
+            #region ProjectsRelations
             modelBuilder.Entity<Project>()
                 .HasIndex(p => p.KeyPrefix)
                 .IsUnique();
@@ -96,12 +97,51 @@ namespace Taskflow_DataAccess.Data
                 .HasForeignKey(p => p.CreatedById)
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
+
             #region BoardRelation
             modelBuilder.Entity<Board>()
                 .HasOne(b => b.Project)
                 .WithMany(p => p.Boards)
                 .HasForeignKey(b => b.ProjectId)
                 .OnDelete(DeleteBehavior.Cascade);
+            #endregion
+
+            #region BoardColumnRelation
+            modelBuilder.Entity<BoardColumn>()
+                .HasOne(c => c.Board)
+                .WithMany(b => b.Columns)
+                .HasForeignKey(c => c.BoardId)
+                .OnDelete(DeleteBehavior.Cascade);
+            #endregion
+
+            #region SwimlaneRelation
+            modelBuilder.Entity<Swimlane>()
+                .HasOne(s => s.Board)
+                .WithMany(b => b.Swimlanes)
+                .HasForeignKey(s => s.BoardId)
+                .OnDelete(DeleteBehavior.Cascade);
+            #endregion
+
+            #region LabelRelation
+            modelBuilder.Entity<Label>()
+                .HasOne(l => l.Project)
+                .WithMany(p => p.Labels)
+                .HasForeignKey(l => l.ProjectId)
+                .OnDelete(DeleteBehavior.Cascade);
+            #endregion
+
+            #region AutomationRuleRelation
+            modelBuilder.Entity<AutomationRule>()
+                .HasOne(a => a.Project)
+                .WithMany(p => p.AutomationRules)
+                .HasForeignKey(a => a.ProjectId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<AutomationRule>()
+                .HasOne(a => a.CreatedBy)
+                .WithMany()
+                .HasForeignKey(a => a.CreatedById)
+                .OnDelete(DeleteBehavior.Restrict);
             #endregion
         }
     }

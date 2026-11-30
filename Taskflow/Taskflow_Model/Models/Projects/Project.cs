@@ -41,5 +41,7 @@ namespace Taskflow_Model.Models.Projects
         public Workspace Workspace { get; set; }
         public ApplicationUser CreatedBy { get; set; }
         public ICollection<Board> Boards { get; set; } = new List<Board>();
+        public ICollection<Label> Labels { get; set; } = new List<Label>();
+        public ICollection<AutomationRule> AutomationRules { get; set; } = new List<AutomationRule>();
     }
 }

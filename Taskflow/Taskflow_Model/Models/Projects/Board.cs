@@ -20,5 +20,7 @@ namespace Taskflow_Model.Models.Projects
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public Project Project { get; set; }
+        public ICollection<BoardColumn> Columns { get; set; } = new List<BoardColumn>();
+        public ICollection<Swimlane> Swimlanes { get; set; } = new List<Swimlane>();
     }
 }

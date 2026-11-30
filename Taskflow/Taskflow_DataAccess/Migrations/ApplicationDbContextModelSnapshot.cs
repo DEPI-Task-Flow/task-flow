@@ -451,11 +451,11 @@ namespace Taskflow_DataAccess.Migrations
                     b.HasOne("Taskflow_Model.Models.Workspaces.ApplicationUser", "CreatedBy")
                         .WithMany()
                         .HasForeignKey("CreatedById")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Taskflow_Model.Models.Projects.Project", "Project")
-                        .WithMany()
+                        .WithMany("AutomationRules")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -479,7 +479,7 @@ namespace Taskflow_DataAccess.Migrations
             modelBuilder.Entity("Taskflow_Model.Models.Projects.BoardColumn", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Projects.Board", "Board")
-                        .WithMany()
+                        .WithMany("Columns")
                         .HasForeignKey("BoardId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -490,7 +490,7 @@ namespace Taskflow_DataAccess.Migrations
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Label", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Projects.Project", "Project")
-                        .WithMany()
+                        .WithMany("Labels")
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -520,7 +520,7 @@ namespace Taskflow_DataAccess.Migrations
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Swimlane", b =>
                 {
                     b.HasOne("Taskflow_Model.Models.Projects.Board", "Board")
-                        .WithMany()
+                        .WithMany("Swimlanes")
                         .HasForeignKey("BoardId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -588,9 +588,20 @@ namespace Taskflow_DataAccess.Migrations
                     b.Navigation("Workspace");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Projects.Board", b =>
+                {
+                    b.Navigation("Columns");
+
+                    b.Navigation("Swimlanes");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Projects.Project", b =>
                 {
+                    b.Navigation("AutomationRules");
+
                     b.Navigation("Boards");
+
+                    b.Navigation("Labels");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.ApplicationUser", b =>
