@@ -93,6 +93,36 @@ namespace Taskflow_DataAccess.Migrations
                     b.ToTable("ApplicationUsers");
                 });
 
+            modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Team", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("WorkspaceId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("WorkspaceId");
+
+                    b.ToTable("Teams");
+                });
+
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>
                 {
                     b.Property<int>("Id")
@@ -160,6 +190,17 @@ namespace Taskflow_DataAccess.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("WorkspaceMembers");
+                });
+
+            modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Team", b =>
+                {
+                    b.HasOne("Taskflow_Model.Models.Workspaces.Workspace", "Workspace")
+                        .WithMany()
+                        .HasForeignKey("WorkspaceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Workspace");
                 });
 
             modelBuilder.Entity("Taskflow_Model.Models.Workspaces.Workspace", b =>

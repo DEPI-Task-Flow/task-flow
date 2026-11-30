@@ -11,8 +11,8 @@ namespace Taskflow_DataAccess.Data
 
         public DbSet<ApplicationUser> ApplicationUsers { get; set; }
         public DbSet<Workspace> Workspaces { get; set; }
-
         public DbSet<WorkspaceMember> WorkspaceMembers { get; set; }
+        public DbSet<Team> Teams { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
