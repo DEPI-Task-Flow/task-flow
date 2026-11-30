@@ -291,6 +291,20 @@ namespace Taskflow_DataAccess.Data
                 .HasForeignKey(c => c.ParentCommentId)
                 .OnDelete(DeleteBehavior.Restrict);
             #endregion
+
+            #region TaskAttachmentRelations
+            modelBuilder.Entity<TaskAttachment>()
+                .HasOne(a => a.TaskItem)
+                .WithMany(t => t.Attachments)
+                .HasForeignKey(a => a.TaskItemId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<TaskAttachment>()
+                .HasOne(a => a.UploadedBy)
+                .WithMany()
+                .HasForeignKey(a => a.UploadedById)
+                .OnDelete(DeleteBehavior.Restrict);
+            #endregion
         }
     }
 }
