@@ -1,0 +1,31 @@
+/* ==========================================================================
+   Task Details Responsive Styles
+   ========================================================================== */
+
+@media (max-width: 1020px) {
+  .task-detail-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .task-detail-header,
+  .task-detail-body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .task-detail-header__right {
+    align-items: flex-start;
+  }
+
+  .task-detail-main {
+    padding: 18px 16px;
+  }
+
+  .task-detail-main__title {
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.01em;
+  }
+}

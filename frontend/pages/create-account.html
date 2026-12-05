@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TaskFlow | create-account</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="../styles/create-account/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="taskflow-header bg-white">
+      <nav
+        class="container-fluid d-flex align-items-center justify-content-between h-100 px-3 px-sm-4"
+        aria-label="TaskFlow"
+      >
+        <a
+          class="taskflow-brand d-inline-flex align-items-center text-decoration-none"
+          href="#"
+          aria-label="TaskFlow home"
+        >
+          <svg class="taskflow-logo" viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="1" y="1" width="15" height="15" rx="1.5" fill="#1686c9" />
+            <rect x="19" y="1" width="16" height="15" rx="1.5" fill="#111111" />
+            <rect x="1" y="19" width="15" height="16" rx="1.5" fill="#111111" />
+            <rect
+              x="19"
+              y="19"
+              width="16"
+              height="16"
+              rx="1.5"
+              fill="#1686c9"
+            />
+          </svg>
+          <span class="taskflow-brand-name">TaskFlow</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-3 gap-sm-4">
+          <span class="taskflow-section-name">
+            Corporate Privacy &amp; Compliance
+          </span>
+          <button class="taskflow-profile" type="button" aria-label="Profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.1" fill="currentColor" />
+              <path
+                d="M5.8 19c.35-3.15 2.75-5.1 6.2-5.1s5.85 1.95 6.2 5.1H5.8Z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main
+      class="account-page container-fluid d-flex justify-content-center align-items-center"
+    >
+      <section class="account-card" aria-labelledby="create-account-title">
+        <a
+          class="account-brand"
+          href="#"
+          aria-label="TaskFlow Enterprise Portal"
+        >
+          <svg class="account-logo" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="1" y="1" width="13" height="13" rx="1.5" fill="#0874b9" />
+            <rect x="18" y="1" width="13" height="13" rx="1.5" fill="#050505" />
+            <rect x="1" y="18" width="13" height="13" rx="1.5" fill="#050505" />
+            <rect
+              x="18"
+              y="18"
+              width="13"
+              height="13"
+              rx="1.5"
+              fill="#0874b9"
+            />
+          </svg>
+          <span class="account-brand-name">TASKFLOW</span>
+          <span class="account-brand-divider" aria-hidden="true"></span>
+          <span class="account-brand-portal">ENTERPRISE PORTAL</span>
+        </a>
+
+        <h1 id="create-account-title">
+          Create your TaskFlow<br class="title-break" />
+          account
+        </h1>
+        <p class="account-intro">
+          Set up your corporate profile to collaborate and manage projects
+          across your organization.
+        </p>
+
+        <form id="createAccountForm">
+          <div class="account-field">
+            <label class="form-label" for="fullName">FULL NAME</label>
+            <input
+              class="form-control account-input"
+              id="fullName"
+              name="fullName"
+              type="text"
+              placeholder="E.g., Alex Vance"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="account-field">
+            <div
+              class="field-label-row d-flex justify-content-between align-items-center"
+            >
+              <label class="form-label" for="workEmail"
+                >WORK EMAIL ADDRESS</label
+              >
+              <span class="sso-note">▣ Compatible</span>
+            </div>
+            <input
+              class="form-control account-input"
+              id="workEmail"
+              name="workEmail"
+              type="email"
+              placeholder="name@company.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="account-field">
+            <div
+              class="field-label-row d-flex justify-content-between align-items-center"
+            >
+              <label class="form-label" for="password">PASSWORD</label>
+              <button
+                class="text-action"
+                id="togglePassword"
+                type="button"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+            <input
+              class="form-control account-input"
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Create a strong password"
+              autocomplete="new-password"
+              required
+            />
+            <div class="password-meter" aria-label="Password strength">
+              <span id="strengthFill"></span>
+            </div>
+            <p class="password-hint" id="passwordHint">
+              Must contain at least 8 characters, 1 uppercase, and 1 symbol.
+            </p>
+          </div>
+
+          <div class="account-field confirm-field">
+            <label class="form-label" for="confirmPassword"
+              >CONFIRM PASSWORD</label
+            >
+            <input
+              class="form-control account-input"
+              id="confirmPassword"
+              name="confirmPassword"
+              type="password"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+            />
+          </div>
+
+          <div class="agreement-row form-check">
+            <input
+              class="form-check-input"
+              id="agreeTerms"
+              type="checkbox"
+              required
+            />
+            <label class="form-check-label" for="agreeTerms">
+              I agree to the
+              <a href="#enterprise-services-agreement"
+                >Enterprise Services Agreement</a
+              >
+              and <a href="#privacy-statement">Privacy Statement</a>.
+            </label>
+          </div>
+
+          <button class="btn create-account-button w-100" type="submit">
+            Create Account <span aria-hidden="true">›</span>
+          </button>
+        </form>
+
+        <p class="signin-prompt">
+          Already have an account? <a href="#sign-in">Sign in›</a>
+        </p>
+      </section>
+    </main>
+    <footer
+      class="taskflow-footer d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2"
+    >
+      <small class="taskflow-copyright">
+        © 2025 TaskFlow Technologies Inc. All rights reserved.
+      </small>
+
+      <nav
+        class="taskflow-footer-links d-flex align-items-center flex-wrap gap-3"
+        aria-label="Footer links"
+      >
+        <a href="#terms">Terms of Use</a>
+        <a href="#privacy">Privacy &amp; Cookies</a>
+        <a
+          class="taskflow-language d-inline-flex align-items-center gap-1"
+          href="#language"
+          aria-label="Language: English (US)"
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.2" />
+            <path
+              d="M2.9 10h14.2M10 2.8c2 2 3 4.4 3 7.2s-1 5.2-3 7.2c-2-2-3-4.4-3-7.2s1-5.2 3-7.2Z"
+            />
+          </svg>
+          <span>English (US)</span>
+        </a>
+      </nav>
+    </footer>
+    <script src="../scripts/create-account/script.js"></script>
+  </body>
+</html>

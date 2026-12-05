@@ -17,4 +17,8 @@
     <ProjectReference Include="..\Taskflow_Model\Taskflow_Model.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Views\Account\" />
+  </ItemGroup>
+
 </Project>

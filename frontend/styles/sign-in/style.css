@@ -1,0 +1,405 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-top: 56px;
+  background: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
+  height: 100dvh;
+  display: grid;
+  place-content: center;
+}
+
+.taskflow-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  z-index: 1030;
+  border: 1px solid #e7e7e7;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.taskflow-brand {
+  gap: 10px;
+  color: #292929;
+}
+
+.taskflow-logo {
+  display: block;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+}
+
+.taskflow-brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.taskflow-section-name {
+  color: #555;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.taskflow-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: #29a9ff;
+}
+
+.taskflow-profile {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  place-items: center;
+  color: #fff;
+  background: #050505;
+  border: 1px solid #222;
+  border-radius: 4px;
+  flex: 0 0 auto;
+}
+
+.taskflow-profile svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 575.98px) {
+  .taskflow-section-name {
+    max-width: 38vw;
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+  }
+
+  .taskflow-profile {
+    width: 32px;
+    height: 32px;
+  }
+}
+:root {
+  --taskflow-blue: #006ab6;
+  --text-main: #090909;
+  --text-muted: #5b5555;
+}
+
+.signin-page {
+  padding: 8px 16px;
+}
+
+.signin-card {
+  width: 100%;
+  max-width: 389px;
+  min-height: 590px;
+  padding: 36px 37px 30px;
+  background: #fff;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.brand-subtitle {
+  margin-top: 3px;
+  color: #484242;
+  font-size: 10px;
+  letter-spacing: 0.65px;
+}
+
+h1 {
+  margin: 17px 0 4px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.65px;
+  line-height: 1.2;
+}
+
+.intro-copy {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.signin-alert {
+  min-height: 47px;
+  margin: 33px 0 34px;
+  padding: 8px 11px;
+  gap: 8px;
+  color: #a80000;
+  background: #fff3f3;
+  border: 0;
+  border-radius: 0;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.alert-symbol {
+  display: inline-grid;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #fff;
+  background: #bd1717;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.alert-copy {
+  flex: 1;
+}
+
+.alert-close {
+  padding: 0 1px 2px 8px;
+  color: #a80000;
+  background: none;
+  border: 0;
+  font-size: 19px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.field-heading {
+  margin-bottom: 6px;
+}
+
+.field-heading .form-label {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+}
+
+.federated-id {
+  color: #514b4b;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12px;
+}
+
+.signin-input {
+  height: 41px;
+  padding: 8px 12px;
+  color: #292929;
+  border-color: #d4d4d4;
+  border-radius: 2px;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.signin-input::placeholder {
+  color: #999;
+  opacity: 1;
+}
+
+.signin-input:focus {
+  border-color: #82b8df;
+  box-shadow: 0 0 0 2px rgb(0 106 182 / 10%);
+}
+
+.password-heading {
+  margin-top: 13px;
+}
+
+.text-link {
+  color: var(--taskflow-blue);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap .signin-input {
+  padding-right: 54px;
+}
+
+.show-password {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 41px;
+  padding: 0 12px;
+  color: var(--taskflow-blue);
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+}
+
+.remember-row {
+  margin: 15px 0 20px;
+}
+
+.remember-label {
+  gap: 9px;
+  color: #222;
+  font-size: 14px;
+}
+
+.remember-label .form-check-input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.remember-label .form-check-input:checked {
+  background-color: #0874b9;
+  border-color: #0874b9;
+}
+
+.trusted-device {
+  color: #625c5c;
+  font-size: 11px;
+  letter-spacing: 0.35px;
+}
+
+.signin-button {
+  height: 41px;
+  color: #fff;
+  background: #000;
+  border: 1px solid #000;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.signin-button:hover,
+.signin-button:focus-visible {
+  color: #fff;
+  background: #222;
+}
+
+.signin-button span {
+  margin-left: 2px;
+  font-size: 19px;
+  font-weight: 300;
+  vertical-align: -1px;
+}
+
+.account-links {
+  margin-top: 17px;
+  color: #5b5555;
+  font-size: 12px;
+}
+
+.account-links p {
+  margin: 0 0 4px;
+  white-space: nowrap;
+}
+
+.account-links .text-link {
+  margin-left: 3px;
+  font-size: 13px;
+}
+
+.help-link {
+  display: inline-block;
+}
+
+@media (max-width: 420px) {
+  .signin-page {
+    padding: 0;
+    align-items: stretch !important;
+    padding-inline: 16px;
+  }
+
+  .signin-card {
+    max-width: none;
+    padding: 30px clamp(22px, 8vw, 37px);
+  }
+
+  .account-links p {
+    white-space: normal;
+  }
+}
+.taskflow-footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 20px;
+  color: #4a4a4a;
+  background: #f7f7f7;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.taskflow-copyright,
+.taskflow-footer-links a {
+  color: #4a4a4a;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.25px;
+  line-height: 1.2;
+}
+
+.taskflow-footer-links a {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.taskflow-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.taskflow-language svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+@media (max-width: 575.98px) {
+  .taskflow-footer {
+    padding: 9px 16px;
+  }
+
+  .taskflow-footer-links {
+    column-gap: 14px !important;
+    row-gap: 8px !important;
+  }
+}

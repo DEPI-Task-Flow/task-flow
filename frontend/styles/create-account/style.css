@@ -1,0 +1,384 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding-top: 56px;
+  background: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
+  height: 100dvh;
+  display: grid;
+  place-content: center;
+}
+
+.taskflow-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  z-index: 1030;
+  border: 1px solid #e7e7e7;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.taskflow-brand {
+  gap: 10px;
+  color: #292929;
+}
+
+.taskflow-logo {
+  display: block;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+}
+
+.taskflow-brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.taskflow-section-name {
+  color: #555;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.taskflow-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: #29a9ff;
+}
+
+.taskflow-profile {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  place-items: center;
+  color: #fff;
+  background: #050505;
+  border: 1px solid #222;
+  border-radius: 4px;
+  flex: 0 0 auto;
+}
+
+.taskflow-profile svg {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 575.98px) {
+  .taskflow-section-name {
+    max-width: 38vw;
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+  }
+
+  .taskflow-profile {
+    width: 32px;
+    height: 32px;
+  }
+}
+:root {
+  --account-blue: #0874b9;
+  --account-text: #0b0b0b;
+  --account-muted: #625e5e;
+}
+.account-page {
+  padding: 16px;
+}
+
+.account-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 36px 24px;
+  background: #fff;
+}
+
+.account-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #282828;
+  text-decoration: none;
+}
+
+.account-logo {
+  width: 30px;
+  height: 30px;
+  margin-right: 1px;
+  flex: 0 0 auto;
+}
+
+.account-brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.15px;
+}
+
+.account-brand-divider {
+  width: 2px;
+  height: 15px;
+  margin: 0 2px;
+  background: #d5d5d5;
+}
+
+.account-brand-portal {
+  color: #5c5757;
+  font-size: 12px;
+  letter-spacing: 0.55px;
+  white-space: nowrap;
+}
+
+.account-card h1 {
+  margin: 18px 0 4px;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.55px;
+  line-height: 1.12;
+}
+
+.title-break {
+  display: none;
+}
+
+.account-intro {
+  margin: 0 0 20px;
+  color: var(--account-muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.account-field {
+  margin-bottom: 11px;
+}
+
+.field-label-row {
+  min-height: 14px;
+}
+
+.account-field .form-label {
+  display: block;
+  margin: 0 0 5px;
+  color: #252323;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+}
+
+.sso-note,
+.text-action {
+  margin-bottom: 5px;
+  color: var(--account-blue);
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.account-input {
+  height: 28px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-color: #ddd;
+  border-radius: 2px;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.account-input::placeholder {
+  color: #aaa;
+  opacity: 1;
+}
+
+.account-input:focus {
+  border-color: #8dbbda;
+  box-shadow: 0 0 0 2px rgb(8 116 185 / 10%);
+}
+
+.text-action {
+  padding: 0;
+  background: none;
+  border: 0;
+  line-height: 1;
+}
+
+.password-meter {
+  height: 3px;
+  margin-top: 6px;
+  background: #e6e6e6;
+}
+
+.password-meter span {
+  display: block;
+  width: 75%;
+  height: 100%;
+  background: var(--account-blue);
+  transition: width 160ms ease;
+}
+
+.password-hint {
+  min-height: 19px;
+  margin: 4px 0 0;
+  color: #6a6666;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.confirm-field {
+  margin-top: 1px;
+}
+
+.agreement-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 2px 0 14px;
+  padding-left: 0;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.agreement-row .form-check-input {
+  width: 10px;
+  height: 10px;
+  margin: 1px 0 0;
+  flex: 0 0 auto;
+  border-color: #aaa;
+  border-radius: 2px;
+}
+
+.agreement-row .form-check-input:checked {
+  background-color: var(--account-blue);
+  border-color: var(--account-blue);
+}
+
+.agreement-row a,
+.signin-prompt a {
+  color: var(--account-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.agreement-row a:hover,
+.signin-prompt a:hover {
+  text-decoration: underline;
+}
+
+.create-account-button {
+  padding-block: 10px;
+  color: #fff;
+  background: #000;
+  border: 1px solid #000;
+  border-radius: 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.create-account-button:hover,
+.create-account-button:focus-visible {
+  color: #fff;
+  background: #242424;
+}
+
+.create-account-button span {
+  margin-left: 2px;
+  font-size: 14px;
+  font-weight: 400;
+  vertical-align: -1px;
+}
+
+.signin-prompt {
+  margin: 17px 0 0;
+  color: #696363;
+  font-size: 15px;
+  text-align: center;
+}
+
+.signin-prompt a {
+  margin-left: 2px;
+  font-size: 15px;
+}
+
+@media (max-width: 480px) {
+  .account-page {
+    min-height: 100svh;
+    padding: 10px;
+  }
+
+  .account-card {
+    max-width: 360px;
+    padding: 25px clamp(22px, 7vw, 36px) 22px;
+  }
+}
+
+@media (max-width: 350px) {
+  .account-card h1 {
+    font-size: 23px;
+  }
+
+  .account-brand-portal {
+    font-size: 7px;
+  }
+}
+
+.taskflow-footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 20px;
+  color: #4a4a4a;
+  background: #f7f7f7;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.taskflow-copyright,
+.taskflow-footer-links a {
+  color: #4a4a4a;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.25px;
+  line-height: 1.2;
+}
+
+.taskflow-footer-links a {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.taskflow-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.taskflow-language svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+@media (max-width: 575.98px) {
+  .taskflow-footer {
+    padding: 9px 16px;
+  }
+
+  .taskflow-footer-links {
+    column-gap: 14px !important;
+    row-gap: 8px !important;
+  }
+}

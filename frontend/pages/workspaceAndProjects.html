@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspaces Projects | TaskFlow</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+  <link href="..//styles/workspaceAndprojects/style.css" rel="stylesheet">
+</head>
+<body>
+  <header class="taskflow-topbar navbar bg-white">
+    <div class="container-fluid h-100 px-2 px-sm-3 d-flex align-items-center">
+      <button
+        class="btn btn-light btn-sm sidebar-toggle d-md-none me-2"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#workspaceSidebar"
+        aria-label="Open workspace menu"
+      >
+        ☰
+      </button>
+
+      <a
+        href="#"
+        class="topbar-brand d-flex align-items-center text-decoration-none"
+        aria-label="TaskFlow home"
+      >
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="1" width="13" height="13" rx="1" fill="#0874b9"/>
+          <rect x="18" y="1" width="13" height="13" rx="1" fill="#050505"/>
+          <rect x="1" y="18" width="13" height="13" rx="1" fill="#050505"/>
+          <rect x="18" y="18" width="13" height="13" rx="1" fill="#0874b9"/>
+        </svg>
+        <span>TaskFlow</span>
+      </a>
+
+      <span class="topbar-brand-divider" aria-hidden="true"></span>
+
+      <div class="ms-auto d-flex align-items-center topbar-user">
+        <button
+          class="topbar-notifications"
+          type="button"
+          aria-label="Notifications, unread"
+          id="notificationButton"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+          </svg>
+          <i id="notificationDot"></i>
+        </button>
+
+        <span class="topbar-user-divider" aria-hidden="true"></span>
+
+        <button class="user-profile" type="button" aria-label="Alex Rivera, Admin">
+          <span class="user-avatar">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.2"/>
+              <path d="M5.5 19c.35-3.2 2.8-5.2 6.5-5.2s6.15 2 6.5 5.2h-13Z"/>
+            </svg>
+          </span>
+          <span class="user-copy">
+            <strong>Alex Rivera</strong>
+            <small>Admin</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside
+      class="offcanvas-md offcanvas-start workspace-sidebar"
+      tabindex="-1"
+      id="workspaceSidebar"
+      aria-label="Workspace navigation"
+    >
+      <div class="offcanvas-header d-md-none">
+        <h2 class="offcanvas-title fs-6">Workspace</h2>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <div class="offcanvas-body p-0">
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav class="nav flex-column sidebar-nav">
+          <a class="nav-link active" href="#projects" aria-current="page">Projects</a>
+          <a class="nav-link" href="#team">Team</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="projects-main" id="projects">
+      <div class="breadcrumb-line">
+        <span id="breadcrumbWorkspace">Contoso Engineering</span>
+        <span>›</span>
+        Projects Directory
+      </div>
+
+      <section class="projects-content" aria-labelledby="pageTitle">
+        <div class="page-head">
+          <h1 id="pageTitle">Workspaces &amp; Projects</h1>
+
+          <div class="filter-controls">
+            <label class="search-control">
+              <span aria-hidden="true">⌕</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Filter by project name or key..."
+                aria-label="Filter by project name or key"
+              >
+            </label>
+
+            <select
+              class="form-select form-select-sm"
+              id="statusFilter"
+              aria-label="Filter by status"
+            >
+              <option value="All">All Statuses</option>
+              <option>Active</option>
+              <option>In Review</option>
+              <option>Completed</option>
+              <option>Planning</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="workspace-controls">
+            <select
+              class="form-select form-select-sm workspace-select"
+              id="workspaceSelect"
+              aria-label="Select workspace"
+            >
+              <option value="contoso-engineering">Contoso Engineering (Default)</option>
+              <option value="product-design">Product Design</option>
+              <option value="operations">Operations</option>
+            </select>
+
+            <span class="active-projects-chip">
+              <i></i>
+              <span id="activeProjectLabel">12 Active Projects</span>
+            </span>
+          </div>
+
+          <div class="toolbar-actions">
+            <select
+              class="form-select form-select-sm sort-select"
+              id="sortSelect"
+              aria-label="Sort projects"
+            >
+              <option value="updated">Sort by: Last Updated</option>
+              <option value="name">Sort by: Name</option>
+              <option value="progress">Sort by: Progress</option>
+            </select>
+
+            <button
+              class="btn btn-dark btn-sm new-project-button"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#newProjectModal"
+            >
+              <span aria-hidden="true">＋</span> New Project
+            </button>
+          </div>
+        </div>
+
+        <section class="summary-grid" aria-label="Workspace summary">
+          <article class="summary-item">
+            <span class="summary-icon blue">◇</span>
+            <div>
+              <span class="summary-label">ACTIVE PROJECTS</span>
+              <strong id="activeCount">12</strong>
+            </div>
+          </article>
+
+          <article class="summary-item">
+            <span class="summary-icon">▣</span>
+            <div>
+              <span class="summary-label">IN REVIEW</span>
+              <strong>4</strong>
+            </div>
+          </article>
+
+          <article class="summary-item">
+            <span class="summary-icon">◉</span>
+            <div>
+              <span class="summary-label">COMPLETED</span>
+              <strong>18</strong>
+            </div>
+          </article>
+
+          <article class="summary-item">
+            <span class="summary-icon">♧</span>
+            <div>
+              <span class="summary-label">TOTAL MEMBERS</span>
+              <strong>148</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="project-grid" id="projectGrid" aria-label="Projects"></section>
+
+        <p class="no-projects d-none" id="noProjects">
+          No projects match your search or status filter.
+        </p>
+
+        <div class="projects-pagination">
+          <span id="paginationSummary">
+            Showing 1–8 of 12 projects in Contoso Engineering
+          </span>
+
+          <nav aria-label="Project pages">
+            <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div
+    class="modal fade"
+    id="newProjectModal"
+    tabindex="-1"
+    aria-labelledby="newProjectTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="newProjectForm">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="newProjectTitle">New Project</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <label class="form-label" for="projectNameInput">Project name</label>
+            <input
+              class="form-control mb-3"
+              id="projectNameInput"
+              required
+              maxlength="70"
+            >
+
+            <label class="form-label" for="projectKeyInput">Project key</label>
+            <input
+              class="form-control mb-3"
+              id="projectKeyInput"
+              placeholder="PRJ-NEW"
+              required
+              maxlength="16"
+            >
+
+            <label class="form-label" for="projectStatusInput">Status</label>
+            <select class="form-select" id="projectStatusInput">
+              <option>Active</option>
+              <option>In Review</option>
+              <option>Planning</option>
+            </select>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-light" type="button" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <button class="btn btn-primary" type="submit">Create Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="..//scripts/workspaceAndproject/script.js"></script>
+</body>
+</html>
