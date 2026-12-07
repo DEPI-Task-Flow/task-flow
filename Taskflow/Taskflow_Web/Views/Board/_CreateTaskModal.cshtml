@@ -1,0 +1,88 @@
+﻿@model Taskflow_Model.ViewModels.Boards.KanbanBoardVM
+
+<div class="modal fade" id="createTaskModal" tabindex="-1" aria-labelledby="createTaskTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-1">
+      <form asp-controller="Board" asp-action="CreateTask" method="post">
+        <input type="hidden" name="ProjectId" value="@Model.Project.Id" />
+
+        <div class="modal-header py-3 px-4">
+          <h2 class="modal-title fs-6 fw-bold" id="createTaskTitle">Add Task</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="mb-3">
+            <label for="taskTitleInput" class="form-label fw-semibold">Task Title</label>
+            <input id="taskTitleInput" name="Title" type="text" class="form-control rounded-1"
+                   placeholder="e.g., Configure Azure Front Door WAF policies" required maxlength="200" />
+          </div>
+
+          <div class="mb-3">
+            <label for="taskDescriptionInput" class="form-label fw-semibold">Description</label>
+            <textarea id="taskDescriptionInput" name="Description" class="form-control rounded-1" rows="2"
+                      placeholder="Optional acceptance criteria or context..."></textarea>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label for="taskColumnInput" class="form-label fw-semibold">Column / Status</label>
+              <select id="taskColumnInput" name="BoardColumnId" class="form-select rounded-1">
+                @foreach (var col in Model.Columns)
+                {
+                  <option value="@col.Id">@col.Name</option>
+                }
+              </select>
+            </div>
+
+            <div class="col-6">
+              <label for="taskPriorityInput" class="form-label fw-semibold">Priority</label>
+              <select id="taskPriorityInput" name="Priority" class="form-select rounded-1">
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label for="taskAssigneeInput" class="form-label fw-semibold">Assignee</label>
+              <select id="taskAssigneeInput" name="AssigneeUserId" class="form-select rounded-1">
+                <option value="">Unassigned</option>
+                @foreach (var member in Model.WorkspaceMembers)
+                {
+                  <option value="@member.Id">@member.FullName</option>
+                }
+              </select>
+            </div>
+
+            <div class="col-6">
+              <label for="taskTagsInput" class="form-label fw-semibold">Tags</label>
+              <input id="taskTagsInput" name="Tags" type="text" class="form-control rounded-1"
+                     placeholder="Security, Networking" />
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-6">
+              <label for="taskStartDateInput" class="form-label fw-semibold">Start Date</label>
+              <input id="taskStartDateInput" name="StartDate" type="date" class="form-control rounded-1" />
+            </div>
+
+            <div class="col-6">
+              <label for="taskDueDateInput" class="form-label fw-semibold">Due Date</label>
+              <input id="taskDueDateInput" name="DueDate" type="date" class="form-control rounded-1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer py-2 px-4">
+          <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-dark btn-sm fw-semibold">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,95 @@
+﻿@model Taskflow_Model.ViewModels.Gantt.GanttChartVM
+@{
+  var defaultStart = DateTime.UtcNow.ToString("yyyy-MM-dd");
+  var defaultDue = DateTime.UtcNow.AddDays(4).ToString("yyyy-MM-dd");
+}
+
+<div class="modal fade" id="ganttAddTaskModal" tabindex="-1" aria-labelledby="ganttAddTaskTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-1">
+      <form asp-controller="Gantt" asp-action="CreateTask" method="post">
+        <input type="hidden" name="ProjectId" value="@Model.Project.Id" />
+
+        <div class="modal-header py-3 px-4">
+          <h2 class="modal-title fs-6 fw-bold" id="ganttAddTaskTitle">Schedule New Task</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="mb-3">
+            <label for="ganttTaskTitle" class="form-label fw-semibold">Task Title</label>
+            <input id="ganttTaskTitle" name="Title" type="text" class="form-control rounded-1"
+                   placeholder="e.g., Terraform Multi-Region DNS Failover" required maxlength="200" />
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label for="ganttTaskColumn" class="form-label fw-semibold">Status</label>
+              <select id="ganttTaskColumn" name="BoardColumnId" class="form-select rounded-1">
+                @foreach (var col in Model.Columns)
+                {
+                  <option value="@col.Id">@col.Name</option>
+                }
+              </select>
+            </div>
+
+            <div class="col-6">
+              <label for="ganttTaskPriority" class="form-label fw-semibold">Priority</label>
+              <select id="ganttTaskPriority" name="Priority" class="form-select rounded-1">
+                <option value="Critical">Critical (Critical Path)</option>
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          @if (Model.CanManageAssignees || Model.CanManageTags)
+          {
+            <div class="row g-3 mb-3">
+              @if (Model.CanManageAssignees)
+              {
+                <div class="@(Model.CanManageTags ? "col-6" : "col-12")">
+                  <label for="ganttTaskAssignee" class="form-label fw-semibold">Assignee</label>
+                  <select id="ganttTaskAssignee" name="AssigneeUserId" class="form-select rounded-1">
+                    <option value="">Unassigned</option>
+                    @foreach (var member in Model.WorkspaceMembers)
+                    {
+                      <option value="@member.Id">@member.FullName</option>
+                    }
+                  </select>
+                </div>
+              }
+
+              @if (Model.CanManageTags)
+              {
+                <div class="@(Model.CanManageAssignees ? "col-6" : "col-12")">
+                  <label for="ganttTaskPhase" class="form-label fw-semibold">Phase / Tag</label>
+                  <input id="ganttTaskPhase" name="Tags" type="text" class="form-control rounded-1"
+                         placeholder="e.g., Core Infrastructure" />
+                </div>
+              }
+            </div>
+          }
+
+          <div class="row g-3">
+            <div class="col-6">
+              <label for="ganttTaskStart" class="form-label fw-semibold">Start Date</label>
+              <input id="ganttTaskStart" name="StartDate" type="date" class="form-control rounded-1" value="@defaultStart" required />
+            </div>
+
+            <div class="col-6">
+              <label for="ganttTaskDue" class="form-label fw-semibold">Due Date</label>
+              <input id="ganttTaskDue" name="DueDate" type="date" class="form-control rounded-1" value="@defaultDue" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer py-2 px-4">
+          <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-dark btn-sm fw-semibold">Add to Timeline</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

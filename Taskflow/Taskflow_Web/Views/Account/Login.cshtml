@@ -1,0 +1,96 @@
+﻿@model Taskflow_Model.ViewModels.Account.LoginVM
+@{
+  Layout = "_AuthLayout";
+  ViewData["Title"] = "Sign In";
+  var hasModelErrors = ViewData.ModelState.TryGetValue(string.Empty, out var modelErrors) && modelErrors.Errors.Count > 0;
+}
+
+<section class="auth-card bg-white w-100" aria-labelledby="signin-title">
+  <div class="d-inline-flex align-items-center gap-2 mb-4">
+    <svg class="auth-card__logo flex-shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="0" y="0" width="14" height="14" rx="2" fill="#0067B8" />
+      <rect x="18" y="0" width="14" height="14" rx="2" fill="#111111" />
+      <rect x="0" y="18" width="14" height="14" rx="2" fill="#111111" />
+      <rect x="18" y="18" width="14" height="14" rx="2" fill="#0067B8" />
+    </svg>
+    <div class="d-flex flex-column lh-sm">
+      <span class="auth-card__brand-title fw-bold">TaskFlow</span>
+      <span class="auth-card__brand-subtitle fw-semibold text-uppercase">Enterprise Portal</span>
+    </div>
+  </div>
+
+  <h1 id="signin-title" class="auth-card__title fw-bold mb-2">Sign in to TaskFlow</h1>
+  <p class="auth-card__intro mb-4">Enter your organization credentials to access your secure workspace.</p>
+
+  @if (hasModelErrors)
+  {
+    <div class="auth-alert d-flex align-items-start gap-2 rounded-1 mb-4" id="authAlert" role="alert">
+      <span class="auth-alert__icon d-inline-flex align-items-center justify-content-center rounded-circle fw-bold flex-shrink-0" aria-hidden="true">!</span>
+      <div class="flex-grow-1">
+        @foreach (var error in modelErrors.Errors)
+        {
+          <div>@error.ErrorMessage</div>
+        }
+      </div>
+      <button class="auth-alert__close bg-transparent border-0 p-0 lh-1" type="button" id="dismissAlert" aria-label="Dismiss error">×</button>
+    </div>
+  }
+
+  <form class="auth-form" asp-controller="Account" asp-action="Login" method="post" novalidate>
+    <input type="hidden" asp-for="ReturnUrl" />
+
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <label asp-for="Email" class="auth-form__label fw-bold text-uppercase mb-0">Work Email Address</label>
+        <span class="auth-form__meta auth-form__meta--mono">Federated ID</span>
+      </div>
+      <input asp-for="Email"
+             class="form-control auth-form__input"
+             type="email"
+             placeholder="name@company.com"
+             autocomplete="username" />
+      <span asp-validation-for="Email" class="auth-form__error d-block mt-1"></span>
+    </div>
+
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <label asp-for="Password" class="auth-form__label fw-bold text-uppercase mb-0">Password</label>
+        <a class="auth-form__link fw-semibold text-decoration-none" href="#forgot-password">Forgot password?›</a>
+      </div>
+      <div class="position-relative">
+        <input asp-for="Password"
+               class="form-control auth-form__input auth-form__input--with-toggle"
+               type="password"
+               placeholder="Enter secure corporate password"
+               autocomplete="current-password" />
+        <button class="auth-form__toggle auth-form__toggle--inline bg-transparent border-0 p-1 fw-semibold"
+                type="button"
+                data-password-toggle="#Password"
+                aria-pressed="false">
+          Show
+        </button>
+      </div>
+      <span asp-validation-for="Password" class="auth-form__error d-block mt-1"></span>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between mt-3 mb-4">
+      <label class="auth-form__check-label d-inline-flex align-items-center gap-2 mb-0" asp-for="RememberMe">
+        <input asp-for="RememberMe" class="form-check-input auth-form__checkbox m-0" type="checkbox" />
+        <span>Keep me signed in</span>
+      </label>
+      <span class="auth-form__meta">Trusted device</span>
+    </div>
+
+    <button class="btn auth-form__submit w-100 fw-semibold border-0" type="submit">
+      Sign In <span aria-hidden="true">›</span>
+    </button>
+  </form>
+
+  <div class="auth-card__footer text-center mt-4">
+    <p class="mb-2">
+      Don't have an enterprise account?
+      <a class="auth-form__link fw-semibold text-decoration-none" asp-controller="Account" asp-action="Register">Create an account›</a>
+    </p>
+    <a class="auth-form__link fw-semibold text-decoration-none" href="#sign-in-help">Need help signing in?›</a>
+  </div>
+</section>

@@ -1,0 +1,377 @@
+﻿@model Taskflow_Model.ViewModels.Workspaces.WorkspaceDirectoryVM
+@using Taskflow_Model.ViewModels.Projects
+@using Taskflow_Model.ViewModels.Workspaces
+@{
+  ViewData["Title"] = "Workspaces & Projects";
+  ViewData["WorkspaceRole"] = Model.CurrentUserRole ?? "Member";
+  ViewData["ActiveWorkspaceId"] = Model.ActiveWorkspace?.Id;
+}
+
+@section Styles {
+  <link rel="stylesheet" href="~/css/workspace.css" asp-append-version="true" />
+}
+
+<div class="directory-breadcrumb border-bottom px-3 px-md-4 py-2">
+  <span class="directory-breadcrumb__workspace fw-semibold">@(Model.ActiveWorkspace?.Name ?? "No Workspace")</span>
+  <span class="mx-1" aria-hidden="true">›</span>
+  <span>Projects Directory</span>
+</div>
+
+<section class="directory px-3 px-md-4 py-3 py-md-4" aria-labelledby="directoryTitle">
+
+  @if (TempData["Success"] is string successMsg)
+  {
+    <div class="alert alert-success fade show d-flex align-items-center justify-content-between gap-2 py-2 px-3 mb-3 rounded-1 kanban-panel__alert" role="alert">
+      <span>@successMsg</span>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  }
+
+  @if (TempData["Error"] is string errorMsg)
+  {
+    <div class="alert alert-danger fade show d-flex align-items-center justify-content-between gap-2 py-2 px-3 mb-3 rounded-1 kanban-panel__alert" role="alert">
+      <span>@errorMsg</span>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  }
+
+  <form id="directoryFilterForm" asp-controller="Workspace" asp-action="Index" method="get">
+    <input type="hidden" name="page" value="1" />
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2 mb-2">
+      <h1 id="directoryTitle" class="directory__title fw-bold mb-0">Workspaces &amp; Projects</h1>
+
+      <div class="d-flex flex-wrap align-items-center gap-2 directory__filters">
+        <label class="directory__search d-inline-flex align-items-center gap-2 bg-white border px-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input class="directory__search-input border-0 w-100"
+                 type="search"
+                 name="search"
+                 value="@Model.SearchQuery"
+                 placeholder="Filter by project name or key..."
+                 aria-label="Filter by project name or key" />
+        </label>
+
+        <select class="form-select form-select-sm directory__select directory__select--status"
+                name="status"
+                data-auto-submit
+                aria-label="Filter by status">
+          <option value="All" selected="@(Model.StatusFilter == "All")">All Statuses</option>
+          <option value="Active" selected="@(Model.StatusFilter == "Active")">Active</option>
+          <option value="In Review" selected="@(Model.StatusFilter == "In Review")">In Review</option>
+          <option value="Completed" selected="@(Model.StatusFilter == "Completed")">Completed</option>
+          <option value="Planning" selected="@(Model.StatusFilter == "Planning")">Planning</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2 pb-3 border-bottom">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        @if (Model.Workspaces.Any())
+        {
+          <select class="form-select form-select-sm directory__select directory__select--workspace"
+                  name="workspaceId"
+                  data-auto-submit
+                  aria-label="Select workspace">
+            @foreach (var ws in Model.Workspaces)
+            {
+              <option value="@ws.Id" selected="@(Model.ActiveWorkspace?.Id == ws.Id)">@ws.Name</option>
+            }
+          </select>
+
+          <span class="directory__chip d-inline-flex align-items-center gap-2 border px-2">
+            <span class="directory__chip-dot rounded-circle"></span>
+            <span>@Model.ActiveProjectsCount Active Projects</span>
+          </span>
+        }
+
+        <button class="btn btn-outline-secondary btn-sm directory__btn-secondary"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#createWorkspaceModal">
+          + New Workspace
+        </button>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <select class="form-select form-select-sm directory__select directory__select--sort"
+                name="sort"
+                data-auto-submit
+                aria-label="Sort projects">
+          <option value="updated" selected="@(Model.SortBy == "updated")">Sort by: Last Updated</option>
+          <option value="name" selected="@(Model.SortBy == "name")">Sort by: Name</option>
+          <option value="progress" selected="@(Model.SortBy == "progress")">Sort by: Progress</option>
+        </select>
+
+        @if (Model.ActiveWorkspace != null && Model.CanManageWorkspace)
+        {
+          <button class="btn btn-dark btn-sm directory__btn-primary fw-semibold"
+                  type="button"
+                  data-bs-toggle="modal"
+                  data-bs-target="#createProjectModal">
+            + New Project
+          </button>
+        }
+      </div>
+    </div>
+  </form>
+
+  @if (Model.ActiveWorkspace == null)
+  {
+    <div class="directory__empty bg-white border text-center p-5 mt-4">
+      <h2 class="directory__empty-title fw-bold mb-2">Welcome to TaskFlow</h2>
+      <p class="directory__empty-copy mb-3">Create your first workspace to organize projects, boards, and teams.</p>
+      <button class="btn btn-dark btn-sm directory__btn-primary fw-semibold"
+              type="button"
+              data-bs-toggle="modal"
+              data-bs-target="#createWorkspaceModal">
+        + Create Workspace
+      </button>
+    </div>
+  }
+  else
+  {
+    <section class="kpi-strip row row-cols-2 row-cols-md-4 g-0 bg-white border my-4" aria-label="Workspace summary">
+      <article class="kpi-strip__item col d-flex align-items-center gap-3 p-3">
+        <svg class="kpi-strip__icon kpi-strip__icon--accent flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+          <path d="m2 12 10 5 10-5" />
+          <path d="m2 17 10 5 10-5" />
+        </svg>
+        <div class="d-flex flex-column lh-sm">
+          <span class="kpi-strip__label text-uppercase">Active Projects</span>
+          <strong class="kpi-strip__value fw-bold">@Model.ActiveProjectsCount</strong>
+        </div>
+      </article>
+
+      <article class="kpi-strip__item col d-flex align-items-center gap-3 p-3 border-start">
+        <svg class="kpi-strip__icon flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="d-flex flex-column lh-sm">
+          <span class="kpi-strip__label text-uppercase">In Review</span>
+          <strong class="kpi-strip__value fw-bold">@Model.InReviewProjectsCount</strong>
+        </div>
+      </article>
+
+      <article class="kpi-strip__item kpi-strip__item--row2 col d-flex align-items-center gap-3 p-3 border-md-start">
+        <svg class="kpi-strip__icon flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="d-flex flex-column lh-sm">
+          <span class="kpi-strip__label text-uppercase">Completed</span>
+          <strong class="kpi-strip__value fw-bold">@Model.CompletedProjectsCount</strong>
+        </div>
+      </article>
+
+      <article class="kpi-strip__item kpi-strip__item--row2 col d-flex align-items-center gap-3 p-3 border-start">
+        <svg class="kpi-strip__icon flex-shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <div class="d-flex flex-column lh-sm">
+          <span class="kpi-strip__label text-uppercase">Total Members</span>
+          <strong class="kpi-strip__value fw-bold">@Model.TotalMembersCount</strong>
+        </div>
+      </article>
+    </section>
+
+    @if (!Model.Projects.Any())
+    {
+      <div class="directory__empty bg-white border text-center p-5">
+        <p class="directory__empty-copy mb-0">No projects match your current search or status filter.</p>
+      </div>
+    }
+    else
+    {
+      <section class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3" aria-label="Projects">
+        @foreach (var project in Model.Projects)
+        {
+          var statusSlug = project.Status.ToLowerInvariant().Replace(" ", "-");
+          var isCompleted = project.Status == "Completed" || project.IsArchived;
+
+          <div class="col">
+            <article class="project-card @(isCompleted ? "project-card--completed" : "") h-100 d-flex flex-column bg-white border">
+              <div class="p-3 flex-grow-1 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                  <span class="project-card__key text-truncate">@project.KeyPrefix</span>
+                  <span class="status-badge status-badge--@statusSlug d-inline-flex align-items-center gap-1 px-2 py-1 flex-shrink-0">
+                    @project.Status
+                  </span>
+                </div>
+
+                <h2 class="project-card__title fw-bold mb-1">@project.Name</h2>
+                <p class="project-card__description mb-3">@project.Description</p>
+
+                <div class="mt-auto">
+                  <div class="project-card__progress-row d-flex justify-content-between mb-1">
+                    <span>Progress</span>
+                    <span class="fw-semibold">@project.ProgressPercent%</span>
+                  </div>
+
+                  <div class="progress project-card__progress rounded-0"
+                       role="progressbar"
+                       aria-label="@project.Name progress"
+                       aria-valuenow="@project.ProgressPercent"
+                       aria-valuemin="0"
+                       aria-valuemax="100">
+                    <div class="progress-bar project-card__progress-bar" style="width: @project.ProgressPercent%"></div>
+                  </div>
+
+                  <div class="project-card__tasks mt-1 mb-3">
+                    @project.CompletedTasksCount / @project.TotalTasksCount Tasks Completed
+                  </div>
+
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <div class="avatar-stack d-inline-flex align-items-center">
+                      @for (var i = 0; i < project.MemberInitials.Count; i++)
+                      {
+                        <span class="avatar-stack__item @(i == 0 ? "avatar-stack__item--primary" : "") d-inline-flex align-items-center justify-content-center rounded-circle fw-bold">
+                          @project.MemberInitials[i]
+                        </span>
+                      }
+                      @if (project.ExtraMembersCount > 0)
+                      {
+                        <span class="avatar-stack__more ms-1">+@project.ExtraMembersCount</span>
+                      }
+                    </div>
+                    <span class="project-card__due text-truncate">@project.DueLabel</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-card__footer d-flex justify-content-between align-items-center border-top px-3 py-2">
+                <a class="project-card__link fw-semibold text-decoration-none"
+                   asp-controller="Board" asp-action="Index" asp-route-projectId="@project.Id">
+                  Open Board ›
+                </a>
+
+                @if (Model.CanManageWorkspace)
+                {
+                  <div class="d-inline-flex align-items-center gap-2">
+                    <button class="project-card__action bg-transparent border-0 p-0"
+                            type="button"
+                            title="Edit project"
+                            aria-label="Edit @project.Name"
+                            data-bs-toggle="modal"
+                            data-bs-target="#editProjectModal"
+                            data-project-id="@project.Id"
+                            data-project-workspace="@project.WorkspaceId"
+                            data-project-name="@project.Name"
+                            data-project-key="@project.KeyPrefix"
+                            data-project-description="@project.Description"
+                            data-project-status="@project.Status"
+                            data-project-enddate="@(project.EndDate?.ToString("yyyy-MM-dd") ?? "")">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6" stroke-linecap="round" />
+                      </svg>
+                    </button>
+
+                    <div class="dropdown">
+                      <button class="project-card__action bg-transparent border-0 p-0"
+                              type="button"
+                              data-bs-toggle="dropdown"
+                              aria-expanded="false"
+                              aria-label="More options for @project.Name">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <circle cx="5" cy="12" r="1.8" />
+                          <circle cx="12" cy="12" r="1.8" />
+                          <circle cx="19" cy="12" r="1.8" />
+                        </svg>
+                      </button>
+
+                      <ul class="dropdown-menu dropdown-menu-end shadow-sm rounded-1">
+                        <li>
+                          <form asp-controller="Project" asp-action="ToggleArchive" asp-route-id="@project.Id" method="post">
+                            <button type="submit" class="dropdown-item">
+                              @(project.IsArchived ? "Restore Project" : "Archive Project")
+                            </button>
+                          </form>
+                        </li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li>
+                          <form asp-controller="Project" asp-action="Delete" asp-route-id="@project.Id" method="post"
+                                onsubmit="return confirm('Delete project @project.Name?');">
+                            <button type="submit" class="dropdown-item text-danger">Delete Project</button>
+                          </form>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                }
+              </div>
+            </article>
+          </div>
+        }
+      </section>
+
+      <div class="directory-pagination d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mt-4">
+        <span>
+          Showing <strong>@Model.ShowingFrom–@Model.ShowingTo</strong> of <strong>@Model.TotalFilteredCount</strong> projects in @Model.ActiveWorkspace.Name
+        </span>
+
+        <nav aria-label="Project pages">
+          <ul class="pagination pagination-sm mb-0 gap-1">
+            <li class="page-item @(Model.CurrentPage <= 1 ? "disabled" : "")">
+              <a class="page-link directory-pagination__link rounded-0"
+                 asp-controller="Workspace" asp-action="Index"
+                 asp-route-workspaceId="@Model.ActiveWorkspace.Id"
+                 asp-route-search="@Model.SearchQuery"
+                 asp-route-status="@Model.StatusFilter"
+                 asp-route-sort="@Model.SortBy"
+                 asp-route-page="@(Model.CurrentPage - 1)">
+                Previous
+              </a>
+            </li>
+
+            @for (var p = 1; p <= Model.TotalPages; p++)
+            {
+              <li class="page-item @(p == Model.CurrentPage ? "active" : "")">
+                <a class="page-link directory-pagination__link rounded-0"
+                   asp-controller="Workspace" asp-action="Index"
+                   asp-route-workspaceId="@Model.ActiveWorkspace.Id"
+                   asp-route-search="@Model.SearchQuery"
+                   asp-route-status="@Model.StatusFilter"
+                   asp-route-sort="@Model.SortBy"
+                   asp-route-page="@p">
+                  @p
+                </a>
+              </li>
+            }
+
+            <li class="page-item @(Model.CurrentPage >= Model.TotalPages ? "disabled" : "")">
+              <a class="page-link directory-pagination__link rounded-0"
+                 asp-controller="Workspace" asp-action="Index"
+                 asp-route-workspaceId="@Model.ActiveWorkspace.Id"
+                 asp-route-search="@Model.SearchQuery"
+                 asp-route-status="@Model.StatusFilter"
+                 asp-route-sort="@Model.SortBy"
+                 asp-route-page="@(Model.CurrentPage + 1)">
+                Next
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    }
+  }
+</section>
+
+<partial name="_CreateWorkspaceModal" model="new CreateWorkspaceVM()" />
+
+@if (Model.ActiveWorkspace != null && Model.CanManageWorkspace)
+{
+  <partial name="_CreateProjectModal" model="new CreateProjectVM { WorkspaceId = Model.ActiveWorkspace.Id }" />
+  <partial name="_EditProjectModal" model="new EditProjectVM { WorkspaceId = Model.ActiveWorkspace.Id }" />
+}
+
+@section Scripts {
+  <script src="~/js/workspace.js" asp-append-version="true"></script>
+}

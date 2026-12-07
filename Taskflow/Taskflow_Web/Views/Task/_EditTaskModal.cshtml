@@ -1,0 +1,78 @@
+﻿@model Taskflow_Model.ViewModels.Tasks.TaskDetailVM
+
+<div class="modal fade" id="editTaskModal" tabindex="-1" aria-labelledby="editTaskModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-1">
+      <form asp-controller="Task" asp-action="EditModal" method="post">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        @if (!Model.CanChangeStatus)
+        {
+          <input type="hidden" name="BoardColumnId" value="@Model.BoardColumnId" />
+          <input type="hidden" name="Priority" value="@Model.Priority" />
+        }
+
+        <div class="modal-header py-3 px-4">
+          <h2 class="modal-title fs-6 fw-bold" id="editTaskModalTitle">Edit Task — @Model.TaskKey</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="mb-3">
+            <label for="editTaskTitle" class="form-label fw-semibold">Task Title</label>
+            <input id="editTaskTitle" name="Title" type="text" class="form-control rounded-1"
+                   value="@Model.Title" required maxlength="200" />
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label for="editTaskColumn" class="form-label fw-semibold">Status</label>
+              <select id="editTaskColumn" name="BoardColumnId" class="form-select rounded-1"
+                      disabled="@(!Model.CanChangeStatus)">
+                @foreach (var col in Model.Columns)
+                {
+                  <option value="@col.Id" selected="@(Model.BoardColumnId == col.Id)">@col.Name</option>
+                }
+              </select>
+            </div>
+
+            <div class="col-6">
+              <label for="editTaskPriority" class="form-label fw-semibold">Priority</label>
+              <select id="editTaskPriority" name="Priority" class="form-select rounded-1"
+                      disabled="@(!Model.CanChangeStatus)">
+                <option value="Critical" selected="@(Model.Priority == "Critical")">Critical</option>
+                <option value="High" selected="@(Model.Priority == "High")">High</option>
+                <option value="Medium" selected="@(Model.Priority == "Medium")">Medium</option>
+                <option value="Low" selected="@(Model.Priority == "Low")">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label for="editTaskStart" class="form-label fw-semibold">Start Date</label>
+              <input id="editTaskStart" name="StartDate" type="date" class="form-control rounded-1"
+                     value="@(Model.StartDate?.ToString("yyyy-MM-dd") ?? "")" />
+            </div>
+
+            <div class="col-6">
+              <label for="editTaskDue" class="form-label fw-semibold">Due Date</label>
+              <input id="editTaskDue" name="DueDate" type="date" class="form-control rounded-1"
+                     value="@(Model.DueDate?.ToString("yyyy-MM-dd") ?? "")" />
+            </div>
+          </div>
+
+          <div class="mb-0">
+            <label for="editTaskHours" class="form-label fw-semibold">Estimated Hours</label>
+            <input id="editTaskHours" name="EstimatedHours" type="number" class="form-control rounded-1"
+                   min="0" max="200" step="1" value="@((int)Model.EstimatedHours)" />
+          </div>
+        </div>
+
+        <div class="modal-footer py-2 px-4">
+          <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-dark btn-sm fw-semibold">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

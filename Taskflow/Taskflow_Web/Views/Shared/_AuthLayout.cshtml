@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@ViewData["Title"] - TaskFlow</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+</head>
+<body class="auth-page d-flex flex-column min-vh-100">
+
+  <header class="auth-header bg-white border-bottom">
+    <nav class="container-fluid d-flex align-items-center justify-content-between h-100 px-3 px-sm-4" aria-label="TaskFlow">
+      <a class="auth-header__brand d-inline-flex align-items-center gap-2 text-decoration-none fw-bold"
+         asp-controller="Home" asp-action="Index" aria-label="TaskFlow home">
+        <svg class="auth-header__logo flex-shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="0" y="0" width="14" height="14" rx="2" fill="#0067B8" />
+          <rect x="18" y="0" width="14" height="14" rx="2" fill="#111111" />
+          <rect x="0" y="18" width="14" height="14" rx="2" fill="#111111" />
+          <rect x="18" y="18" width="14" height="14" rx="2" fill="#0067B8" />
+        </svg>
+        <span>TaskFlow</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="auth-header__compliance d-none d-sm-inline">Corporate Privacy &amp; Compliance</span>
+        <a class="auth-header__profile d-inline-flex align-items-center justify-content-center rounded-1 text-white text-decoration-none"
+           asp-controller="Account" asp-action="Login" aria-label="Account">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1 d-flex justify-content-center align-items-center px-3 py-4 py-sm-5">
+    @RenderBody()
+  </main>
+
+  <footer class="auth-footer bg-white border-top d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2 px-3 px-sm-4 py-3">
+    <small class="auth-footer__text">© 2025 TaskFlow Technologies Inc. All rights reserved.</small>
+
+    <nav class="d-flex align-items-center flex-wrap gap-4" aria-label="Footer links">
+      <a class="auth-footer__link text-decoration-none" href="#terms">Terms of Use</a>
+      <a class="auth-footer__link text-decoration-none" href="#privacy">Privacy &amp; Cookies</a>
+      <a class="auth-footer__link d-inline-flex align-items-center gap-1 text-decoration-none" href="#language" aria-label="Language: English (US)">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5" />
+          <path d="M2.5 10h15M10 2.5c2.2 2 3.3 4.5 3.3 7.5s-1.1 5.5-3.3 7.5c-2.2-2-3.3-4.5-3.3-7.5s1.1-5.5 3.3-7.5Z" />
+        </svg>
+        <span>English (US)</span>
+      </a>
+    </nav>
+  </footer>
+
+  <script src="~/lib/jquery/dist/jquery.min.js"></script>
+  <partial name="_ValidationScriptsPartial" />
+  <script src="~/js/auth.js" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

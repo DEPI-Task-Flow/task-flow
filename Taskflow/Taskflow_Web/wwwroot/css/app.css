@@ -1,0 +1,122 @@
+﻿:root {
+    --fs-10: 10px;
+    --fs-12: 12px;
+    --fs-14: 14px;
+    --fs-16: 16px;
+    --fs-20: 20px;
+    --sp-2: 2px;
+    --sp-4: 4px;
+    --sp-8: 8px;
+    --sp-12: 12px;
+    --sp-16: 16px;
+    --sp-24: 24px;
+    --sp-32: 32px;
+    --sp-48: 48px;
+    --color-bg: #FAFAFA;
+    --color-sidebar: #F4F2F2;
+    --color-text: #111111;
+    --color-text-secondary: #525252;
+    --color-text-muted: #737373;
+    --color-border: #E5E5E5;
+    --color-accent: #0067B8;
+    --color-accent-hover: #005A9E;
+    --color-black: #000000;
+}
+
+.app-body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: var(--fs-14);
+}
+
+.app-topbar {
+    height: var(--sp-48);
+}
+
+.app-topbar__brand {
+    font-size: var(--fs-16);
+    color: var(--color-text);
+    letter-spacing: -0.01em;
+}
+
+.app-topbar__logo {
+    width: var(--sp-24);
+    height: var(--sp-24);
+}
+
+.app-topbar__divider {
+    width: 1px;
+    height: var(--sp-24);
+    background-color: var(--color-border);
+}
+
+.app-topbar__bell {
+    width: var(--sp-32);
+    height: var(--sp-32);
+    color: var(--color-text-secondary);
+}
+
+    .app-topbar__bell:hover {
+        color: var(--color-text);
+    }
+
+.app-topbar__bell-dot {
+    top: var(--sp-4);
+    right: var(--sp-4);
+    width: var(--sp-8);
+    height: var(--sp-8);
+    background-color: var(--color-accent);
+}
+
+.app-topbar__avatar {
+    width: var(--sp-32);
+    height: var(--sp-32);
+    background-color: var(--color-black);
+}
+
+.app-topbar__user-name {
+    font-size: var(--fs-12);
+    color: var(--color-text);
+}
+
+.app-topbar__user-role {
+    font-size: var(--fs-10);
+    color: var(--color-text-muted);
+}
+
+.app-shell {
+    min-height: calc(100vh - var(--sp-48));
+}
+
+.app-sidebar {
+    width: 192px;
+    --bs-offcanvas-width: 192px;
+    background-color: var(--color-sidebar);
+}
+
+.app-sidebar__heading {
+    font-size: var(--fs-10);
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+}
+
+.app-sidebar__link {
+    font-size: var(--fs-14);
+    color: var(--color-text-secondary);
+    border-left: var(--sp-2) solid transparent;
+}
+
+    .app-sidebar__link:hover {
+        color: var(--color-text);
+        background-color: #FFFFFF;
+    }
+
+.app-sidebar__link--active {
+    color: var(--color-text);
+    border-left-color: var(--color-accent);
+}
+
+.app-main {
+    min-width: 0;
+}

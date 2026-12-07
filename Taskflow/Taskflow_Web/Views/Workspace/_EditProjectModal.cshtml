@@ -1,0 +1,55 @@
+﻿@model Taskflow_Model.ViewModels.Projects.EditProjectVM
+
+<div class="modal fade" id="editProjectModal" tabindex="-1" aria-labelledby="editProjectTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-1">
+      <form asp-controller="Project" asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" id="editProjectId" />
+        <input type="hidden" asp-for="WorkspaceId" id="editProjectWorkspaceId" />
+
+        <div class="modal-header py-3 px-4">
+          <h2 class="modal-title fs-6 fw-bold" id="editProjectTitle">Edit Project</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="mb-3">
+            <label asp-for="Name" class="form-label fw-semibold">Project Name</label>
+            <input asp-for="Name" id="editProjectName" class="form-control rounded-1" required />
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label asp-for="KeyPrefix" class="form-label fw-semibold">Project Key</label>
+              <input asp-for="KeyPrefix" id="editProjectKey" class="form-control rounded-1 text-uppercase" required />
+            </div>
+            <div class="col-6">
+              <label asp-for="Status" class="form-label fw-semibold">Status</label>
+              <select asp-for="Status" id="editProjectStatus" class="form-select rounded-1">
+                <option value="Active">Active</option>
+                <option value="In Review">In Review</option>
+                <option value="Completed">Completed</option>
+                <option value="Planning">Planning</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label asp-for="Description" class="form-label fw-semibold">Description</label>
+            <textarea asp-for="Description" id="editProjectDescription" class="form-control rounded-1" rows="2"></textarea>
+          </div>
+
+          <div class="mb-0">
+            <label asp-for="EndDate" class="form-label fw-semibold">Target Due Date</label>
+            <input asp-for="EndDate" id="editProjectEndDate" class="form-control rounded-1" type="date" />
+          </div>
+        </div>
+
+        <div class="modal-footer py-2 px-4">
+          <button class="btn btn-light btn-sm" type="button" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-dark btn-sm fw-semibold" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

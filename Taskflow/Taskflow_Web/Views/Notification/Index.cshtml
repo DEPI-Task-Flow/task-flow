@@ -1,0 +1,388 @@
+﻿@model Taskflow_Model.ViewModels.Notifications.NotificationsIndexVM
+@{
+  ViewData["Title"] = "Notifications";
+  ViewData["WorkspaceRole"] = Model.CurrentUserRole ?? "Member";
+  ViewData["ActiveWorkspaceId"] = Model.ActiveWorkspace?.Id;
+}
+
+@section Styles {
+  <link rel="stylesheet" href="~/css/notifications.css" asp-append-version="true" />
+}
+
+<section id="notificationsPage"
+         class="notif-page"
+         data-toggle-read-url="@Url.Action("ToggleRead", "Notification")"
+         data-active-tab="@Model.ActiveTab">
+
+  <form id="notifAntiForgeryForm" class="d-none">
+    @Html.AntiForgeryToken()
+  </form>
+
+  <!-- Breadcrumb Bar -->
+  <nav class="notif-breadcrumbs bg-white border-bottom px-3 px-md-4 py-2" aria-label="Breadcrumb">
+    @if (Model.ActiveWorkspace != null)
+    {
+      <a class="notif-breadcrumbs__link text-decoration-none"
+         asp-controller="Workspace" asp-action="Index" asp-route-workspaceId="@Model.ActiveWorkspace.Id">
+        @Model.ActiveWorkspace.Name
+      </a>
+    }
+    else
+    {
+      <span>Workspace</span>
+    }
+    <span class="mx-1" aria-hidden="true">›</span>
+    <span class="notif-breadcrumbs__current fw-semibold">Notifications</span>
+  </nav>
+
+  <div class="notif-content px-3 px-md-4 py-3 py-md-4">
+
+    @if (TempData["Success"] is string successMsg)
+    {
+      <div class="alert alert-success fade show d-flex align-items-center justify-content-between gap-2 py-2 px-3 mb-3 rounded-1 notif-page__alert" role="alert">
+        <span>@successMsg</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    }
+
+    <!-- Title Row -->
+    <div class="notif-header d-flex flex-wrap align-items-end justify-content-between gap-3 pb-3 border-bottom">
+      <div>
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <h1 class="notif-header__title fw-bold mb-0">Notifications</h1>
+          <span id="notifUnreadBadge"
+                class="notif-header__badge px-2 py-1 fw-bold text-uppercase @(Model.UnreadCount == 0 ? "d-none" : "")">
+            @Model.UnreadCount UNREAD
+          </span>
+        </div>
+        <p class="notif-header__desc mb-0">
+          Stay updated on task assignments, team mentions, and approaching project milestones.
+        </p>
+      </div>
+
+      <form asp-controller="Notification" asp-action="MarkAllRead" method="post">
+        <input type="hidden" name="workspaceId" value="@Model.ActiveWorkspace?.Id" />
+        <input type="hidden" name="tab" value="@Model.ActiveTab" />
+        <input type="hidden" name="type" value="@Model.TypeFilter" />
+        <input type="hidden" name="days" value="@Model.HistoryDays" />
+        <button type="submit"
+                id="markAllReadBtn"
+                class="notif-link-btn bg-transparent border-0 p-0 fw-semibold"
+                disabled="@(Model.UnreadCount == 0)">
+          Mark all as read <span aria-hidden="true">›</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Filter Toolbar -->
+    <div class="notif-toolbar d-flex flex-wrap align-items-center justify-content-between gap-2 py-3 border-bottom">
+      <div class="notif-tabs d-inline-flex" role="tablist" aria-label="Notification status">
+        <a class="notif-tabs__btn d-inline-flex align-items-center gap-1 px-3 text-decoration-none @(Model.ActiveTab == "all" ? "notif-tabs__btn--active fw-semibold" : "")"
+           asp-controller="Notification" asp-action="Index"
+           asp-route-workspaceId="@Model.ActiveWorkspace?.Id"
+           asp-route-tab="all"
+           asp-route-type="@Model.TypeFilter"
+           asp-route-days="@Model.HistoryDays"
+           role="tab"
+           aria-selected="@(Model.ActiveTab == "all" ? "true" : "false")">
+          <span>All</span>
+          <span class="notif-tabs__count">(@Model.AllCount)</span>
+        </a>
+
+        <a class="notif-tabs__btn d-inline-flex align-items-center gap-1 px-3 text-decoration-none @(Model.ActiveTab == "unread" ? "notif-tabs__btn--active fw-semibold" : "")"
+           asp-controller="Notification" asp-action="Index"
+           asp-route-workspaceId="@Model.ActiveWorkspace?.Id"
+           asp-route-tab="unread"
+           asp-route-type="@Model.TypeFilter"
+           asp-route-days="@Model.HistoryDays"
+           role="tab"
+           aria-selected="@(Model.ActiveTab == "unread" ? "true" : "false")">
+          <span>Unread</span>
+          <span id="notifUnreadTabCount" class="notif-tabs__count">(@Model.UnreadCount)</span>
+        </a>
+      </div>
+
+      <div class="notif-toolbar__right d-flex align-items-center gap-2">
+        <form id="notifFilterForm" asp-controller="Notification" asp-action="Index" method="get">
+          <input type="hidden" name="workspaceId" value="@Model.ActiveWorkspace?.Id" />
+          <input type="hidden" name="tab" value="@Model.ActiveTab" />
+          <input type="hidden" name="days" value="@Model.HistoryDays" />
+
+          <select name="type"
+                  class="form-select form-select-sm notif-toolbar__select"
+                  data-auto-submit
+                  aria-label="Filter by notification type">
+            <option value="all" selected="@(Model.TypeFilter == "all")">Filter by: All notification types</option>
+            <option value="assignment" selected="@(Model.TypeFilter == "assignment")">Assignments</option>
+            <option value="mention" selected="@(Model.TypeFilter == "mention")">Mentions</option>
+            <option value="deadline" selected="@(Model.TypeFilter == "deadline")">Deadlines</option>
+            <option value="status" selected="@(Model.TypeFilter == "status")">Status changes</option>
+            <option value="comment" selected="@(Model.TypeFilter == "comment")">Comments</option>
+            <option value="milestone" selected="@(Model.TypeFilter == "milestone")">Milestones</option>
+          </select>
+        </form>
+
+        <button type="button"
+                id="compactModeToggle"
+                class="btn btn-sm notif-compact-btn d-inline-flex align-items-center gap-2"
+                aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="7" y1="12" x2="17" y2="12" />
+            <line x1="10" y1="18" x2="14" y2="18" />
+          </svg>
+          <span>Compact</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Pending Workspace Invitations -->
+    @if (Model.PendingInvites.Any())
+    {
+      <section class="pt-3 d-flex flex-column gap-2" aria-label="Pending workspace invitations">
+        <div class="notif-group__head d-flex align-items-center justify-content-between px-1">
+          <strong class="notif-group__title text-uppercase">Pending Workspace Invitations</strong>
+          <span class="notif-group__count">@Model.PendingInvites.Count pending</span>
+        </div>
+
+        <div class="notif-group__list bg-white border">
+          @foreach (var invite in Model.PendingInvites)
+          {
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-3 border-bottom">
+              <div>
+                <p class="notif-row__message mb-0">
+                  You were invited to join <strong>@invite.WorkspaceName</strong> as <strong>@invite.Role</strong>.
+                </p>
+                <div class="notif-row__meta mt-1">
+                  Accept to unlock projects, boards, and team access.
+                </div>
+              </div>
+
+              <div class="d-inline-flex align-items-center gap-2">
+                <form asp-controller="Notification" asp-action="DeclineWorkspaceInvite" method="post">
+                  <input type="hidden" name="workspaceId" value="@invite.WorkspaceId" />
+                  <button type="submit" class="btn btn-light btn-sm border">Decline</button>
+                </form>
+                <form asp-controller="Notification" asp-action="AcceptWorkspaceInvite" method="post">
+                  <input type="hidden" name="workspaceId" value="@invite.WorkspaceId" />
+                  <button type="submit" class="btn btn-dark btn-sm fw-semibold">Accept Invite</button>
+                </form>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Grouped Activity Feed -->
+    <div id="notifGroupsContainer" class="pt-3 d-flex flex-column gap-3" aria-live="polite">
+      @if (!Model.Groups.Any())
+      {
+        <div class="notif-empty bg-white border p-4 text-center">
+          <p class="fw-semibold mb-1">You're all caught up</p>
+          <p class="notif-empty__sub mb-0">
+            No notifications match the selected filters in the last @Model.HistoryDays days.
+          </p>
+        </div>
+      }
+      else
+      {
+        foreach (var group in Model.Groups)
+        {
+          <section class="notif-group" data-group-key="@group.Key" aria-label="@group.Title">
+            <div class="notif-group__head d-flex align-items-center justify-content-between px-1 pb-2">
+              <div class="d-inline-flex align-items-center gap-2">
+                <strong class="notif-group__title text-uppercase">@group.Title</strong>
+                @if (group.HasUnread)
+                {
+                  <span class="notif-group__dot rounded-circle" aria-hidden="true"></span>
+                }
+                <span class="notif-group__count">@group.TotalCount @(group.TotalCount == 1 ? "update" : "updates")</span>
+              </div>
+
+              <form asp-controller="Notification" asp-action="MarkGroupRead" method="post">
+                <input type="hidden" name="groupKey" value="@group.Key" />
+                <input type="hidden" name="workspaceId" value="@Model.ActiveWorkspace?.Id" />
+                <input type="hidden" name="tab" value="@Model.ActiveTab" />
+                <input type="hidden" name="type" value="@Model.TypeFilter" />
+                <input type="hidden" name="days" value="@Model.HistoryDays" />
+                <button type="submit"
+                        class="notif-group__mark-btn bg-transparent border-0 p-0"
+                        disabled="@(!group.HasUnread)">
+                  Mark group read
+                </button>
+              </form>
+            </div>
+
+            <div class="notif-group__list bg-white border">
+              @foreach (var item in group.Items)
+              {
+                <article class="notif-row @(item.IsRead ? "notif-row--read" : "")" data-notif-id="@item.Id">
+                  <span class="notif-row__dot rounded-circle" aria-hidden="true"></span>
+
+                  <span class="notif-row__icon notif-row__icon--@item.TypeSlug d-inline-flex align-items-center justify-content-center" aria-hidden="true">
+                    @switch (item.TypeSlug)
+                    {
+                      case "assignment":
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                          <circle cx="8.5" cy="7" r="4" />
+                          <line x1="20" y1="8" x2="20" y2="14" />
+                          <line x1="23" y1="11" x2="17" y2="11" />
+                        </svg>
+                        break;
+                      case "mention":
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="12" r="4" />
+                          <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94" />
+                        </svg>
+                        break;
+                      case "deadline":
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="12" cy="13" r="8" />
+                          <path d="M12 9v4l2 2" />
+                          <path d="M5 3 2 6M22 6l-3-3" />
+                        </svg>
+                        break;
+                      case "resolved":
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                          <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                        break;
+                      case "comment":
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        </svg>
+                        break;
+                      case "milestone":
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                          <line x1="4" y1="22" x2="4" y2="15" />
+                        </svg>
+                        break;
+                      default:
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                          <polyline points="9 12 11 14 15 10" />
+                        </svg>
+                        break;
+                    }
+                  </span>
+
+                  <div class="notif-row__copy">
+                    <p class="notif-row__message mb-0">
+                      @if (!string.IsNullOrWhiteSpace(item.Title))
+                      {
+                        <strong class="@(item.IsUrgent ? "notif-row__urgent" : "")">@item.Title</strong>
+                        <span> @item.Message</span>
+                      }
+                      else
+                      {
+                        @item.Message
+                      }
+                    </p>
+
+                    @if (!string.IsNullOrWhiteSpace(item.Quote))
+                    {
+                      <blockquote class="notif-row__quote mb-0 mt-2 py-1 px-2">
+                        @item.Quote
+                      </blockquote>
+                    }
+
+                    <div class="notif-row__meta d-flex flex-wrap align-items-center gap-2 mt-2">
+                      @if (!string.IsNullOrEmpty(item.ReferenceKey))
+                      {
+                        <span class="notif-row__tag border px-2 py-1">@item.ReferenceKey</span>
+                        <span class="notif-row__sep" aria-hidden="true">•</span>
+                      }
+
+                      @if (!string.IsNullOrEmpty(item.ContextLabel))
+                      {
+                        <span class="notif-row__context @(item.IsUrgent ? "notif-row__urgent fw-semibold" : "")">
+                          @item.ContextLabel
+                        </span>
+                        <span class="notif-row__sep" aria-hidden="true">•</span>
+                      }
+
+                      <span>@item.RelativeTime</span>
+                    </div>
+                  </div>
+
+                  <div class="notif-row__actions d-inline-flex align-items-center gap-2">
+                    @if (item.TaskId.HasValue)
+                    {
+                      <a class="notif-row__view-link text-decoration-none fw-semibold text-nowrap"
+                         asp-controller="Task" asp-action="Details" asp-route-id="@item.TaskId.Value">
+                        View Task <span aria-hidden="true">›</span>
+                      </a>
+                    }
+
+                    <button type="button"
+                            class="notif-row__toggle-btn bg-transparent border-0 p-1 d-inline-flex align-items-center justify-content-center"
+                            data-toggle-read="@item.Id"
+                            title="@(item.IsRead ? "Mark as unread" : "Mark as read")"
+                            aria-label="@(item.IsRead ? "Mark as unread" : "Mark as read")">
+                      @if (item.IsRead)
+                      {
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                          <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                      }
+                      else
+                      {
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      }
+                    </button>
+                  </div>
+                </article>
+              }
+            </div>
+          </section>
+        }
+      }
+    </div>
+
+    <!-- Bottom Summary & History Footer -->
+    <footer class="notif-footer d-flex flex-wrap align-items-center justify-content-between gap-2 border px-3 py-2 mt-4">
+      <span class="notif-footer__summary d-inline-flex align-items-center gap-2">
+        <svg class="notif-footer__icon flex-shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+        </svg>
+        <span>
+          Showing <strong>@Model.VisibleCount</strong> active @(Model.VisibleCount == 1 ? "notification" : "notifications")
+          across <strong>@Model.ActiveProjectsCount</strong> @(Model.ActiveProjectsCount == 1 ? "project" : "projects")
+        </span>
+      </span>
+
+      @if (Model.HistoryDays < 30)
+      {
+        <a class="btn btn-sm notif-footer__btn d-inline-flex align-items-center gap-2 text-decoration-none"
+           asp-controller="Notification" asp-action="Index"
+           asp-route-workspaceId="@Model.ActiveWorkspace?.Id"
+           asp-route-tab="@Model.ActiveTab"
+           asp-route-type="@Model.TypeFilter"
+           asp-route-days="30">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          <span>Load older history (30 days)</span>
+        </a>
+      }
+      else
+      {
+        <span class="notif-footer__loaded">Showing last 30 days</span>
+      }
+    </footer>
+  </div>
+</section>
+
+@section Scripts {
+  <script src="~/js/notifications.js" asp-append-version="true"></script>
+}

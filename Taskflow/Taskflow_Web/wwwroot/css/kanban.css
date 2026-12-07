@@ -1,0 +1,365 @@
+﻿/* =========================================================
+   Shared Project Header & Tabs (Kanban / Gantt / Analytics)
+   ========================================================= */
+.project-header__breadcrumbs {
+    font-size: var(--fs-12);
+    color: var(--color-text-muted);
+}
+
+.project-header__crumb-link {
+    color: var(--color-text-secondary);
+}
+
+    .project-header__crumb-link:hover {
+        color: var(--color-text);
+        text-decoration: underline !important;
+    }
+
+.project-header__crumb-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: var(--color-text);
+}
+
+.project-header__title {
+    font-size: var(--fs-20);
+    letter-spacing: -0.01em;
+}
+
+.project-header__key {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: var(--fs-10);
+    color: var(--color-text-secondary);
+    background-color: #F3F3F3;
+    border-radius: var(--sp-2);
+}
+
+.project-tabs__link {
+    font-size: var(--fs-12);
+    color: var(--color-text-secondary);
+    border-bottom: var(--sp-2) solid transparent;
+    margin-bottom: -1px;
+}
+
+    .project-tabs__link:hover {
+        color: var(--color-text);
+    }
+
+.project-tabs__link--active {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+}
+
+/* =========================================================
+   Kanban Toolbar & Subrow
+   ========================================================= */
+.kanban-panel {
+    min-height: calc(100vh - 160px);
+}
+
+.kanban-panel__alert {
+    font-size: var(--fs-12);
+}
+
+.kanban-toolbar__search {
+    width: 248px;
+    height: var(--sp-32);
+    border-radius: var(--sp-2);
+    color: var(--color-text-muted);
+}
+
+    .kanban-toolbar__search:focus-within {
+        border-color: var(--color-accent) !important;
+    }
+
+.kanban-toolbar__search-input {
+    font-size: var(--fs-12);
+    outline: 0;
+}
+
+.kanban-toolbar__select {
+    height: var(--sp-32);
+    font-size: var(--fs-12);
+    border-radius: var(--sp-2);
+    border-color: var(--color-border);
+}
+
+.kanban-toolbar__select--priority {
+    width: 144px;
+}
+
+.kanban-toolbar__select--assignee {
+    width: 168px;
+}
+
+.kanban-toolbar__toggle {
+    height: var(--sp-32);
+    font-size: var(--fs-12);
+    color: var(--color-text-secondary);
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: var(--sp-2);
+    padding: 0 var(--sp-12);
+}
+
+    .kanban-toolbar__toggle:hover {
+        border-color: var(--color-text-muted);
+        color: var(--color-text);
+    }
+
+.kanban-toolbar__toggle--active {
+    background-color: #EFF6FF;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.kanban-toolbar__clear {
+    font-size: var(--fs-12);
+    color: var(--color-accent);
+}
+
+.kanban-toolbar__add-btn {
+    height: var(--sp-32);
+    font-size: var(--fs-12);
+    border-radius: var(--sp-2);
+    padding: 0 var(--sp-16);
+    background-color: var(--color-black);
+    border-color: var(--color-black);
+}
+
+.kanban-subrow {
+    font-size: var(--fs-12);
+    color: var(--color-text-muted);
+}
+
+.kanban-subrow__strong {
+    color: var(--color-text);
+}
+
+/* =========================================================
+   4-Column Kanban Board
+   ========================================================= */
+.kanban-board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(240px, 1fr));
+    gap: var(--sp-16);
+    align-items: start;
+    overflow-x: auto;
+    padding-bottom: var(--sp-8);
+}
+
+.kanban-column {
+    background-color: #F5F5F5;
+    border-color: #EBEBEB !important;
+    border-radius: var(--sp-2);
+    min-width: 240px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.kanban-column--drag-over {
+    border-color: var(--color-accent) !important;
+    background-color: #EFF6FF;
+}
+
+.kanban-column__title {
+    font-size: var(--fs-14);
+}
+
+.kanban-column__count {
+    min-width: var(--sp-24);
+    height: var(--sp-24);
+    padding: 0 var(--sp-4);
+    border-radius: var(--sp-2);
+    color: var(--color-text-secondary);
+    font-size: var(--fs-10);
+}
+
+.kanban-column__icon-btn {
+    width: var(--sp-24);
+    height: var(--sp-24);
+    border-radius: var(--sp-2);
+    color: var(--color-text-secondary);
+    font-size: var(--fs-16);
+    line-height: 1;
+}
+
+    .kanban-column__icon-btn:hover {
+        background-color: #E5E5E5;
+        color: var(--color-text);
+    }
+
+.kanban-column__cards {
+    min-height: var(--sp-32);
+}
+
+.kanban-column__empty {
+    font-size: var(--fs-12);
+    color: var(--color-text-muted);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--sp-2);
+}
+
+.kanban-column__add-btn {
+    border-radius: var(--sp-2);
+    color: var(--color-text-secondary);
+    font-size: var(--fs-12);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+    .kanban-column__add-btn:hover {
+        background-color: #EBEBEB;
+        color: var(--color-text);
+    }
+
+.kanban-quick-form {
+    border-color: var(--color-accent) !important;
+    border-radius: var(--sp-2);
+}
+
+/* =========================================================
+   Task Card, Priority Badges & Avatar Palette
+   ========================================================= */
+.task-card {
+    position: relative;
+    border-color: #E6E6E6 !important;
+    border-radius: var(--sp-2);
+    cursor: grab;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+    .task-card:hover {
+        border-color: #BDBDBD !important;
+        box-shadow: 0 var(--sp-2) var(--sp-8) rgba(0, 0, 0, 0.05);
+    }
+
+.task-card--dragging {
+    opacity: 0.45;
+    cursor: grabbing;
+}
+
+.task-card__key {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: var(--fs-10);
+    color: var(--color-text-muted);
+}
+
+.task-card__title {
+    font-size: var(--fs-12);
+    line-height: 1.45;
+}
+
+.task-card__link {
+    color: var(--color-text);
+}
+
+    .task-card__link:hover {
+        color: var(--color-accent);
+    }
+
+/* Completed card strikethrough matching Figma */
+.task-card--done .task-card__link {
+    color: var(--color-text-muted);
+    text-decoration: line-through !important;
+}
+
+.priority-badge {
+    font-size: var(--fs-10);
+    line-height: 1;
+    border-radius: var(--sp-2);
+}
+
+.priority-badge--critical {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+.priority-badge--high {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.priority-badge--medium {
+    background-color: #EBF5FF;
+    color: var(--color-accent);
+}
+
+.priority-badge--low {
+    background-color: #F3F4F6;
+    color: var(--color-text-secondary);
+}
+
+.task-card__tag {
+    font-size: var(--fs-10);
+    color: var(--color-text-secondary);
+    background-color: #F3F4F6;
+    border-radius: var(--sp-2);
+}
+
+.task-card__progress {
+    height: var(--sp-4);
+    background-color: #E5E5E5;
+}
+
+.task-card__progress-bar {
+    background-color: var(--color-accent);
+}
+
+.task-card__subtasks,
+.task-card__meta {
+    font-size: var(--fs-10);
+    color: var(--color-text-muted);
+}
+
+.task-card__footer {
+    border-top: 1px solid #F2F2F2;
+}
+
+.task-card__stat--overdue {
+    color: #B91C1C;
+}
+
+.task-card__stat--done {
+    color: #15803D;
+}
+
+.task-card__avatar {
+    width: var(--sp-24);
+    height: var(--sp-24);
+    color: #FFFFFF;
+    font-size: var(--fs-10);
+}
+
+.task-card__avatar--black {
+    background-color: #111111;
+}
+
+.task-card__avatar--blue {
+    background-color: var(--color-accent);
+}
+
+.task-card__avatar--gray {
+    background-color: #6B7280;
+}
+
+.task-card__avatar--slate {
+    background-color: #334155;
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+@media (max-width: 1120px) {
+    .kanban-board {
+        grid-template-columns: repeat(2, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+
+    .kanban-toolbar,
+    .kanban-toolbar__search {
+        width: 100%;
+    }
+}

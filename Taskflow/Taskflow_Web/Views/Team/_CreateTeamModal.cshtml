@@ -1,0 +1,35 @@
+﻿@model Taskflow_Model.ViewModels.Teams.CreateTeamVM
+
+<div class="modal fade" id="createTeamModal" tabindex="-1" aria-labelledby="createTeamTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-1">
+      <form asp-controller="Team" asp-action="CreateTeam" method="post">
+        <input type="hidden" asp-for="WorkspaceId" />
+
+        <div class="modal-header py-3 px-4">
+          <h2 class="modal-title fs-6 fw-bold" id="createTeamTitle">New Functional Team</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="mb-3">
+            <label asp-for="Name" class="form-label fw-semibold">Team Name</label>
+            <input asp-for="Name" class="form-control rounded-1" placeholder="e.g., Cloud Platform" required />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+          </div>
+
+          <div class="mb-0">
+            <label asp-for="Description" class="form-label fw-semibold">Description / Focus</label>
+            <input asp-for="Description" class="form-control rounded-1" placeholder="e.g., Infrastructure & Reliability" />
+            <span asp-validation-for="Description" class="text-danger small"></span>
+          </div>
+        </div>
+
+        <div class="modal-footer py-2 px-4">
+          <button class="btn btn-light btn-sm" type="button" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-dark btn-sm fw-semibold" type="submit">Create Team</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

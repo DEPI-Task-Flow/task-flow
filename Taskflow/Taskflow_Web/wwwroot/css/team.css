@@ -1,0 +1,387 @@
+﻿:root {
+    --fs-24: 24px;
+    --color-success: #15803D;
+    --color-warning: #D97706;
+    --color-warning-text: #B45309;
+    --color-admin-bg: #EFF6FF;
+    --color-admin-border: #BFDBFE;
+    --color-danger: #B91C1C;
+}
+
+/* Breadcrumb & Header */
+.team-breadcrumb {
+    font-size: var(--fs-12);
+    color: var(--color-text-muted);
+}
+
+.team-breadcrumb__link {
+    color: var(--color-text-secondary);
+}
+
+    .team-breadcrumb__link:hover {
+        color: var(--color-text);
+        text-decoration: underline !important;
+    }
+
+.team-breadcrumb__current {
+    color: var(--color-text);
+}
+
+.team-page__alert {
+    font-size: var(--fs-12);
+}
+
+.team-header__title {
+    font-size: var(--fs-24);
+    letter-spacing: -0.02em;
+}
+
+.team-header__icon {
+    color: var(--color-accent);
+}
+
+.team-header__subtitle {
+    font-size: var(--fs-12);
+    color: var(--color-text-muted);
+}
+
+.team-header__btn-primary,
+.team-header__btn-secondary {
+    height: var(--sp-32);
+    font-size: var(--fs-12);
+    border-radius: var(--sp-2);
+    padding: 0 var(--sp-16);
+}
+
+.team-header__btn-primary {
+    background-color: var(--color-black);
+    border-color: var(--color-black);
+}
+
+/* KPI Cards */
+.team-kpi {
+    border-radius: var(--sp-2);
+}
+
+.team-kpi__label {
+    font-size: var(--fs-10);
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+}
+
+.team-kpi__icon {
+    color: var(--color-text-secondary);
+}
+
+.team-kpi__icon--accent {
+    color: var(--color-accent);
+}
+
+.team-kpi__icon--warning {
+    color: var(--color-warning);
+}
+
+.team-kpi__value {
+    font-size: var(--fs-24);
+}
+
+.team-kpi__delta {
+    font-size: var(--fs-12);
+    color: var(--color-text-muted);
+}
+
+.team-kpi__delta--accent {
+    color: var(--color-accent);
+}
+
+.team-kpi__delta--warning {
+    color: var(--color-warning-text);
+}
+
+.team-kpi__bar {
+    height: var(--sp-4);
+    background-color: var(--color-border);
+}
+
+.team-kpi__bar-fill--dark {
+    background-color: var(--color-black);
+}
+
+.team-kpi__bar-fill--accent {
+    background-color: var(--color-accent);
+}
+
+.team-kpi__bar-fill--warning {
+    background-color: var(--color-warning);
+}
+
+/* Filter Toolbar */
+.team-toolbar {
+    border-radius: var(--sp-2);
+}
+
+.team-toolbar__search {
+    min-width: 240px;
+    height: var(--sp-32);
+    border-radius: var(--sp-2);
+    color: var(--color-text-muted);
+}
+
+.team-toolbar__search-input {
+    font-size: var(--fs-12);
+    outline: 0;
+}
+
+.team-toolbar__select {
+    height: var(--sp-32);
+    font-size: var(--fs-12);
+    border-radius: var(--sp-2);
+    border-color: var(--color-border);
+}
+
+.team-toolbar__select--role {
+    width: 120px;
+}
+
+.team-toolbar__select--status {
+    width: 192px;
+}
+
+.team-toolbar__select--sort {
+    width: 144px;
+}
+
+.team-toolbar__sort-label {
+    font-size: var(--fs-12);
+    color: var(--color-text-muted);
+}
+
+.team-toolbar__reset {
+    width: var(--sp-32);
+    height: var(--sp-32);
+    border-radius: var(--sp-2);
+    color: var(--color-text-secondary);
+}
+
+/* Members Table */
+.team-table-card {
+    border-radius: var(--sp-2);
+}
+
+.team-table__th {
+    background-color: #FAFAFA;
+    font-size: var(--fs-10);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    padding-top: var(--sp-12);
+    padding-bottom: var(--sp-12);
+}
+
+.team-table__empty {
+    font-size: var(--fs-14);
+    color: var(--color-text-muted);
+}
+
+.team-avatar {
+    width: var(--sp-32);
+    height: var(--sp-32);
+    font-size: var(--fs-12);
+}
+
+.team-avatar--owner {
+    background-color: var(--color-black);
+    color: #FFFFFF;
+}
+
+.team-avatar--admin {
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+}
+
+.team-avatar--member {
+    background-color: #E5E5E5;
+    color: var(--color-text);
+}
+
+.team-avatar--pending {
+    background-color: #FFFFFF;
+    color: var(--color-warning);
+    border: 1px dashed var(--color-warning);
+}
+
+.team-table__name {
+    font-size: var(--fs-14);
+    color: var(--color-text);
+}
+
+.team-table__you-badge {
+    font-size: var(--fs-10);
+    color: var(--color-text-secondary);
+    background-color: #F0F0F0;
+    border-radius: var(--sp-2);
+}
+
+.team-table__email,
+.team-table__team-sub {
+    font-size: var(--fs-12);
+    color: var(--color-text-muted);
+}
+
+.team-table__team-name {
+    font-size: var(--fs-12);
+    color: var(--color-text);
+}
+
+.team-table__date {
+    font-size: var(--fs-12);
+    color: var(--color-text-secondary);
+}
+
+.team-table__date--pending {
+    color: var(--color-warning-text);
+}
+
+/* Role Badges & Inline Role Selector */
+.role-pill {
+    font-size: var(--fs-12);
+    border-radius: var(--sp-2);
+}
+
+.role-pill--owner {
+    background-color: var(--color-black);
+    color: #FFFFFF;
+}
+
+.role-pill--admin {
+    background-color: var(--color-admin-bg);
+    color: var(--color-accent);
+    border: 1px solid var(--color-admin-border);
+}
+
+.role-pill--standard {
+    background-color: #FFFFFF;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.role-select {
+    width: auto;
+    min-width: 96px;
+    font-size: var(--fs-12);
+    border-radius: var(--sp-2);
+    border-color: var(--color-border);
+    padding: var(--sp-4) var(--sp-24) var(--sp-4) var(--sp-8);
+}
+
+.role-select--admin {
+    background-color: var(--color-admin-bg);
+    border-color: var(--color-admin-border);
+    color: var(--color-accent);
+}
+
+/* Status Indicators */
+.status-indicator {
+    font-size: var(--fs-12);
+}
+
+.status-indicator__dot {
+    width: var(--sp-8);
+    height: var(--sp-8);
+}
+
+.status-indicator--active {
+    color: var(--color-text);
+}
+
+    .status-indicator--active .status-indicator__dot {
+        background-color: var(--color-success);
+    }
+
+.status-indicator--pending {
+    color: var(--color-warning-text);
+}
+
+    .status-indicator--pending .status-indicator__dot {
+        background-color: var(--color-warning);
+    }
+
+.team-table__inline-link {
+    font-size: var(--fs-12);
+    color: var(--color-accent);
+}
+
+    .team-table__inline-link:hover {
+        color: var(--color-accent-hover);
+        text-decoration: underline;
+    }
+
+/* Action Icons */
+.team-table__action {
+    color: var(--color-text-secondary);
+}
+
+    .team-table__action:hover {
+        color: var(--color-text);
+    }
+
+.team-table__action--danger:hover {
+    color: var(--color-danger);
+}
+
+.team-table__action--disabled {
+    color: #D4D4D4;
+    cursor: not-allowed;
+}
+
+/* Pagination */
+.team-pagination {
+    font-size: var(--fs-12);
+    color: var(--color-text-muted);
+}
+
+.team-pagination__link {
+    font-size: var(--fs-12);
+    color: var(--color-text);
+    border-color: var(--color-border);
+    padding: var(--sp-4) var(--sp-12);
+}
+
+.team-pagination .active .team-pagination__link {
+    background-color: var(--color-black);
+    border-color: var(--color-black);
+    color: #FFFFFF;
+}
+
+/* Bottom Role Legend Cards */
+.role-card {
+    border-radius: var(--sp-2);
+}
+
+.role-card__title {
+    font-size: var(--fs-16);
+}
+
+.role-card__dot {
+    width: var(--sp-8);
+    height: var(--sp-8);
+}
+
+.role-card__dot--owner {
+    background-color: var(--color-black);
+}
+
+.role-card__dot--admin {
+    background-color: var(--color-accent);
+}
+
+.role-card__dot--standard {
+    background-color: var(--color-text-muted);
+}
+
+.role-card__copy,
+.role-card__footer {
+    font-size: var(--fs-12);
+    color: var(--color-text-secondary);
+}

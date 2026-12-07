@@ -1,50 +1,227 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Identity
+@using Taskflow_DataAccess.Repository.IRepository
+@using Taskflow_Model.Models.Workspaces
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@inject IUnitOfWork UnitOfWork
+
+@{
+  var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+  var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+  var isAuthPage = string.Equals(currentController, "Account", StringComparison.OrdinalIgnoreCase);
+
+  string displayName = "Alex Rivera";
+  string displayRole = ViewData["WorkspaceRole"]?.ToString() ?? "Member";
+  int? activeWorkspaceId = ViewData["ActiveWorkspaceId"] as int?;
+  int unreadNotificationsCount = 0;
+
+  if (!isAuthPage && User?.Identity?.IsAuthenticated == true)
+  {
+    var currentUser = await UserManager.GetUserAsync(User);
+    if (currentUser != null)
+    {
+      displayName = string.IsNullOrWhiteSpace(currentUser.FullName)
+          ? (currentUser.UserName ?? "Member")
+          : currentUser.FullName;
+
+      unreadNotificationsCount = await UnitOfWork.Notifications.CountAsync(
+          n => n.RecipientUserId == currentUser.Id && !n.IsRead);
+
+      if (!activeWorkspaceId.HasValue)
+      {
+        var firstMembership = await UnitOfWork.WorkspaceMembers.GetAsync(
+            wm => wm.UserId == currentUser.Id && wm.InvitationStatus == "Active");
+
+        if (firstMembership != null)
+        {
+          activeWorkspaceId = firstMembership.WorkspaceId;
+          if (ViewData["WorkspaceRole"] == null)
+          {
+            displayRole = firstMembership.Role ?? "Member";
+          }
+        }
+      }
+    }
+  }
+
+  var isProjectsActive = !isAuthPage &&
+                         (string.Equals(currentController, "Workspace", StringComparison.OrdinalIgnoreCase) ||
+                          string.Equals(currentController, "Board", StringComparison.OrdinalIgnoreCase) ||
+                          string.Equals(currentController, "Gantt", StringComparison.OrdinalIgnoreCase) ||
+                          string.Equals(currentController, "Analytics", StringComparison.OrdinalIgnoreCase) ||
+                          string.Equals(currentController, "Task", StringComparison.OrdinalIgnoreCase));
+
+  var isTeamActive = !isAuthPage &&
+                     string.Equals(currentController, "Team", StringComparison.OrdinalIgnoreCase);
+}
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Taskflow_Web</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Taskflow_Web.styles.css" asp-append-version="true" />
-</head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Taskflow_Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@(ViewData["Title"] != null ? $"{ViewData["Title"]} — TaskFlow" : "TaskFlow")</title>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Taskflow_Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+  <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+
+  @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="app-body @(isAuthPage ? "app-body--auth" : "")">
+  @if (isAuthPage)
+  {
+    <main class="auth-shell" role="main">
+      @RenderBody()
+    </main>
+  }
+  else
+  {
+    <!-- Global Topbar -->
+    <header class="app-topbar bg-white border-bottom px-3 d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <button type="button"
+                class="btn btn-light btn-sm d-md-none app-topbar__menu-btn"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#workspaceSidebar"
+                aria-controls="workspaceSidebar"
+                aria-label="Toggle workspace navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <a class="app-topbar__brand d-inline-flex align-items-center gap-2 text-decoration-none"
+           asp-controller="Workspace"
+           asp-action="Index"
+           asp-route-workspaceId="@activeWorkspaceId"
+           aria-label="TaskFlow Home">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="7" height="7" rx="1.2" fill="#0067B8" />
+            <rect x="11.5" y="1.5" width="7" height="7" rx="1.2" fill="#111111" />
+            <rect x="1.5" y="11.5" width="7" height="7" rx="1.2" fill="#111111" />
+            <rect x="11.5" y="11.5" width="7" height="7" rx="1.2" fill="#0067B8" />
+          </svg>
+          <span class="app-topbar__brand-text fw-bold">TaskFlow</span>
+        </a>
+
+        <span class="app-topbar__divider mx-2 d-none d-sm-inline-block" aria-hidden="true"></span>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a class="app-topbar__icon-link position-relative d-inline-flex align-items-center justify-content-center text-decoration-none"
+           asp-controller="Notification"
+           asp-action="Index"
+           asp-route-workspaceId="@activeWorkspaceId"
+           aria-label="@(unreadNotificationsCount > 0 ? $"Notifications ({unreadNotificationsCount} unread)" : "Notifications")"
+           title="@(unreadNotificationsCount > 0 ? $"{unreadNotificationsCount} unread notifications" : "Notifications")">
+          @if (unreadNotificationsCount > 0)
+          {
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none" />
+            </svg>
+            <span class="app-topbar__notif-dot position-absolute rounded-circle border border-white"
+                  style="top: 2px; right: 2px; width: 8px; height: 8px; background-color: #0067B8;"
+                  aria-hidden="true"></span>
+          }
+          else
+          {
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+          }
+        </a>
+
+        <span class="app-topbar__divider mx-1" aria-hidden="true"></span>
+
+        <div class="dropdown">
+          <button type="button"
+                  class="app-topbar__user-btn bg-transparent border-0 d-inline-flex align-items-center gap-2 p-0 text-start"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false">
+            <span class="app-topbar__avatar d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 19.5c.4-3.2 3-5.2 7-5.2s6.6 2 7 5.2H5Z" />
+              </svg>
+            </span>
+            <span class="d-flex flex-column lh-1">
+              <span class="app-topbar__user-name fw-medium">@displayName</span>
+              <span class="app-topbar__user-role">@displayRole</span>
+            </span>
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm rounded-1">
+            <li>
+              <a class="dropdown-item"
+                 asp-controller="Notification"
+                 asp-action="Index"
+                 asp-route-workspaceId="@activeWorkspaceId">
+                Notifications @(unreadNotificationsCount > 0 ? $"({unreadNotificationsCount})" : "")
+              </a>
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                <button type="submit" class="dropdown-item text-danger">Sign out</button>
+              </form>
+            </li>
+          </ul>
         </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+      </div>
+    </header>
+
+    <!-- Workspace Shell -->
+    <div class="app-shell d-flex">
+      <aside class="offcanvas-md offcanvas-start app-sidebar border-end"
+             tabindex="-1"
+             id="workspaceSidebar"
+             aria-labelledby="workspaceSidebarLabel">
+        <div class="offcanvas-header d-md-none border-bottom py-2 px-3">
+          <h2 id="workspaceSidebarLabel" class="offcanvas-title fs-6 fw-bold mb-0">Workspace</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+
+        <div class="offcanvas-body p-0 d-flex flex-column">
+          <div class="app-sidebar__label fw-semibold text-uppercase px-3 pt-3 pb-2">
+            Workspace
+          </div>
+
+          <nav class="nav flex-column app-sidebar__nav" aria-label="Workspace navigation">
+            <a class="nav-link app-sidebar__link px-3 py-2 @(isProjectsActive ? "app-sidebar__link--active fw-bold bg-white" : "")"
+               asp-controller="Workspace"
+               asp-action="Index"
+               asp-route-workspaceId="@activeWorkspaceId"
+               aria-current="@(isProjectsActive ? "page" : null)">
+              Projects
+            </a>
+
+            <a class="nav-link app-sidebar__link px-3 py-2 @(isTeamActive ? "app-sidebar__link--active fw-bold bg-white" : "")"
+               asp-controller="Team"
+               asp-action="Index"
+               asp-route-workspaceId="@activeWorkspaceId"
+               aria-current="@(isTeamActive ? "page" : null)">
+              Team
+            </a>
+          </nav>
+        </div>
+      </aside>
+
+      <main class="app-main flex-grow-1" role="main">
+        @RenderBody()
+      </main>
+    </div>
+  }
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="~/js/app.js" asp-append-version="true"></script>
+
+  @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

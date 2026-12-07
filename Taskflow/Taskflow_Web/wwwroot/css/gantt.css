@@ -1,0 +1,818 @@
+﻿/* =========================================================
+   Gantt Chart Panel & Toolbar
+   ========================================================= */
+.gantt-panel {
+    min-height: calc(100vh - 160px);
+    min-width: 0;
+}
+
+.gantt-panel--fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    overflow: auto;
+    padding: var(--sp-16) var(--sp-24);
+}
+
+.gantt-panel__alert {
+    font-size: var(--fs-12);
+}
+
+.gantt-scale {
+    height: var(--sp-32);
+    border-radius: var(--sp-2);
+}
+
+.gantt-scale__btn {
+    height: 100%;
+    font-size: var(--fs-12);
+    color: var(--color-text-secondary);
+    border-right: 1px solid var(--color-border) !important;
+}
+
+    .gantt-scale__btn:last-child {
+        border-right: 0 !important;
+    }
+
+    .gantt-scale__btn:hover {
+        background-color: #F5F5F5 !important;
+        color: var(--color-text);
+    }
+
+.gantt-scale__btn--active {
+    background-color: var(--color-black) !important;
+    color: #FFFFFF !important;
+}
+
+.gantt-control-btn {
+    height: var(--sp-32);
+    font-size: var(--fs-12);
+    color: var(--color-text);
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: var(--sp-2);
+    padding: 0 var(--sp-12);
+}
+
+    .gantt-control-btn:hover {
+        background-color: #F5F5F5;
+        border-color: #BDBDBD;
+    }
+
+.gantt-range {
+    height: var(--sp-32);
+    border-radius: var(--sp-2);
+}
+
+.gantt-range__arrow {
+    width: var(--sp-24);
+    height: 100%;
+    color: var(--color-text-secondary);
+}
+
+    .gantt-range__arrow:hover {
+        background-color: #F5F5F5 !important;
+        color: var(--color-text);
+    }
+
+.gantt-range__label {
+    font-size: var(--fs-12);
+    color: var(--color-text);
+    white-space: nowrap;
+}
+
+.gantt-assignee-select {
+    width: 156px;
+    height: var(--sp-32);
+    font-size: var(--fs-12);
+    border-radius: var(--sp-2);
+    border-color: var(--color-border);
+}
+
+.gantt-critical-btn__check {
+    width: var(--sp-16);
+    height: var(--sp-16);
+    border-radius: var(--sp-2);
+    border: 1px solid #BDBDBD;
+    background-color: #FFFFFF;
+    color: transparent;
+}
+
+.gantt-critical-btn--active .gantt-critical-btn__check {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #FFFFFF;
+}
+
+.gantt-critical-btn__pill {
+    font-size: var(--fs-10);
+    border-radius: var(--sp-2);
+    background-color: #F3F3F3;
+    color: var(--color-text-muted);
+}
+
+.gantt-critical-btn--active .gantt-critical-btn__pill {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+.gantt-tool-btn {
+    width: var(--sp-32);
+    height: var(--sp-32);
+    padding: 0;
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-border);
+    border-radius: var(--sp-2);
+    color: var(--color-text-secondary);
+}
+
+    .gantt-tool-btn:hover {
+        background-color: #F5F5F5;
+        color: var(--color-text);
+    }
+
+.gantt-tool-btn--active {
+    background-color: #EBF5FF;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.gantt-add-btn {
+    height: var(--sp-32);
+    font-size: var(--fs-12);
+    border-radius: var(--sp-2);
+    padding: 0 var(--sp-16);
+    background-color: var(--color-black);
+    border-color: var(--color-black);
+}
+
+/* Mobile View Switcher */
+.gantt-mobile-switch {
+    display: none;
+    background-color: #FAFAFA;
+    border-radius: var(--sp-2);
+}
+
+.gantt-mobile-switch__hint {
+    font-size: var(--fs-10);
+    color: var(--color-text-secondary);
+}
+
+/* =========================================================
+   Unified Gantt Split Frame
+   ========================================================= */
+.gantt-frame {
+    border-radius: var(--sp-4);
+}
+
+.gantt-split {
+    min-width: 0;
+}
+
+/* Left WBS Table */
+.gantt-wbs {
+    width: 368px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--color-border);
+    background-color: #FFFFFF;
+    transition: width 0.18s ease;
+    overflow: hidden;
+}
+
+.gantt-wbs--collapsed {
+    width: 0;
+    border-right: 0;
+}
+
+.gantt-wbs__head {
+    height: 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 56px 56px 40px;
+    align-items: center;
+    padding: 0 var(--sp-12);
+    border-bottom: 1px solid var(--color-border);
+    background-color: #FAFAFA;
+    font-size: var(--fs-10);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+}
+
+.gantt-wbs__row {
+    height: 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 56px 56px 40px;
+    align-items: center;
+    padding: 0 var(--sp-12);
+    border-bottom: 1px solid #F0F0F0;
+    font-size: var(--fs-12);
+    background-color: #FFFFFF;
+}
+
+    .gantt-wbs__row:last-child {
+        border-bottom: 0;
+    }
+
+.gantt-wbs__row--phase {
+    background-color: #FAFAFA;
+    cursor: pointer;
+}
+
+    .gantt-wbs__row--phase:hover {
+        background-color: #F3F3F3;
+    }
+
+.gantt-wbs__row--task {
+    cursor: pointer;
+}
+
+    .gantt-wbs__row--task:hover {
+        background-color: #FAFAFA;
+    }
+
+.gantt-wbs__row--critical {
+    background-color: #F4F8FF;
+}
+
+    .gantt-wbs__row--critical:hover {
+        background-color: #EBF5FF;
+    }
+
+.gantt-wbs__main {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    min-width: 0;
+    padding-right: var(--sp-4);
+}
+
+.gantt-wbs__chevron {
+    width: var(--sp-16);
+    height: var(--sp-16);
+    color: var(--color-text-muted);
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+}
+
+.gantt-wbs__row--collapsed .gantt-wbs__chevron {
+    transform: rotate(-90deg);
+}
+
+.gantt-wbs__folder {
+    color: var(--color-accent);
+    flex-shrink: 0;
+}
+
+.gantt-wbs__phase-name,
+.gantt-wbs__task-title,
+.gantt-wbs__ms-title {
+    font-size: var(--fs-12);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gantt-wbs__row--critical .gantt-wbs__task-title {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.gantt-wbs__id-chip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: var(--fs-10);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background-color: #F3F3F3;
+    padding: var(--sp-2) var(--sp-4);
+    border-radius: var(--sp-2);
+    flex-shrink: 0;
+}
+
+.gantt-wbs__row--critical .gantt-wbs__id-chip {
+    background-color: #EBF5FF;
+    color: var(--color-accent);
+}
+
+.gantt-wbs__ms-icon {
+    color: var(--color-accent);
+    margin-left: var(--sp-8);
+    flex-shrink: 0;
+}
+
+.gantt-wbs__date {
+    font-size: var(--fs-10);
+    color: var(--color-text-muted);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.gantt-wbs__dur {
+    font-size: var(--fs-10);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.gantt-wbs__dur--blue {
+    color: var(--color-accent);
+}
+
+/* =========================================================
+   Right Timeline Canvas
+   ========================================================= */
+.gantt-timeline {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background-color: #FFFFFF;
+    position: relative;
+}
+
+.gantt-timeline__inner {
+    position: relative;
+    min-width: 100%;
+}
+
+.gantt-timeline__head {
+    height: 56px;
+    border-bottom: 1px solid var(--color-border);
+    background-color: #FAFAFA;
+}
+
+.gantt-timeline__months {
+    height: 28px;
+    display: flex;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.gantt-timeline__month-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--sp-8);
+    font-size: var(--fs-12);
+    font-weight: 700;
+    color: var(--color-text);
+    border-right: 1px solid var(--color-border);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+    .gantt-timeline__month-cell:last-child {
+        border-right: 0;
+    }
+
+.gantt-timeline__month-meta {
+    font-size: var(--fs-10);
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.gantt-timeline__ticks {
+    height: 28px;
+    display: flex;
+    position: relative;
+}
+
+.gantt-timeline__tick {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fs-10);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    border-right: 1px solid #F0F0F0;
+    user-select: none;
+    position: relative;
+}
+
+.gantt-timeline__tick--weekend {
+    background-color: #F5F5F5;
+}
+
+.gantt-timeline__tick--today {
+    color: #B91C1C;
+    font-weight: 700;
+}
+
+.gantt-timeline__today-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #DC2626;
+    color: #FFFFFF;
+    font-size: var(--fs-10);
+    font-weight: 700;
+    padding: 0 var(--sp-4);
+    border-radius: var(--sp-2);
+    line-height: 1.3;
+    white-space: nowrap;
+    z-index: 6;
+}
+
+.gantt-timeline__today-dot {
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--sp-8);
+    height: var(--sp-8);
+    border-radius: 50%;
+    background-color: #DC2626;
+    z-index: 6;
+}
+
+.gantt-timeline__body {
+    position: relative;
+}
+
+.gantt-timeline__grid {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gantt-timeline__grid-col {
+    height: 100%;
+    border-right: 1px solid #F0F0F0;
+}
+
+.gantt-timeline__grid-col--weekend {
+    background-color: rgba(245, 245, 245, 0.7);
+}
+
+.gantt-timeline__today-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--sp-2);
+    background-color: #DC2626;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.gantt-timeline__svg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.gantt-timeline__rows {
+    position: relative;
+    z-index: 4;
+}
+
+.gantt-timeline__empty {
+    padding: var(--sp-32);
+    text-align: center;
+    font-size: var(--fs-12);
+    color: var(--color-text-muted);
+}
+
+.gantt-timeline__row {
+    height: 44px;
+    position: relative;
+    border-bottom: 1px solid #F0F0F0;
+}
+
+    .gantt-timeline__row:last-child {
+        border-bottom: 0;
+    }
+
+.gantt-timeline__row--phase {
+    background-color: rgba(250, 250, 250, 0.8);
+}
+
+.gantt-timeline__row--critical {
+    background-color: rgba(235, 245, 255, 0.45);
+}
+
+/* Phase Summary Bar */
+.gantt-phase-bar {
+    position: absolute;
+    top: 16px;
+    height: var(--sp-12);
+    border-radius: var(--sp-2);
+    background-color: #262626;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 var(--sp-2);
+}
+
+.gantt-phase-bar__fill {
+    height: var(--sp-4);
+    border-radius: var(--sp-2);
+    background-color: #737373;
+}
+
+/* Task Bar */
+.gantt-bar {
+    position: absolute;
+    top: 10px;
+    height: var(--sp-24);
+    border-radius: var(--sp-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--sp-4) 0 var(--sp-8);
+    gap: var(--sp-4);
+    font-size: var(--fs-10);
+    font-weight: 600;
+    cursor: grab;
+    user-select: none;
+    overflow: hidden;
+    transition: box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.gantt-bar--readonly {
+    cursor: pointer;
+}
+
+.gantt-bar:hover {
+    filter: brightness(0.97);
+    box-shadow: 0 var(--sp-2) var(--sp-8) rgba(0, 0, 0, 0.16);
+}
+
+.gantt-bar--dragging {
+    cursor: grabbing;
+    opacity: 0.9;
+    box-shadow: 0 var(--sp-4) var(--sp-12) rgba(0, 0, 0, 0.24);
+}
+
+.gantt-bar--done {
+    background-color: #262626;
+    color: #FFFFFF;
+}
+
+.gantt-bar--progress {
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+}
+
+.gantt-bar--planned {
+    background-color: #E5E5E5;
+    color: var(--color-text-secondary);
+    border: 1px solid #D4D4D4;
+}
+
+.gantt-bar--critical {
+    box-shadow: inset 0 0 0 var(--sp-2) #DC2626;
+}
+
+.gantt-bar__progress-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.22);
+    pointer-events: none;
+}
+
+.gantt-bar__content {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gantt-bar__avatar {
+    position: relative;
+    z-index: 2;
+    width: var(--sp-16);
+    height: var(--sp-16);
+    border-radius: 50%;
+    font-size: var(--fs-10);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gantt-bar--done .gantt-bar__avatar,
+.gantt-bar--progress .gantt-bar__avatar {
+    background-color: #FFFFFF;
+    color: var(--color-text);
+}
+
+.gantt-bar--planned .gantt-bar__avatar {
+    background-color: #FFFFFF;
+    color: var(--color-text-secondary);
+    border: 1px solid #D4D4D4;
+}
+
+.gantt-bar__resize {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--sp-8);
+    cursor: ew-resize;
+    z-index: 3;
+}
+
+    .gantt-bar__resize:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+    }
+
+/* Milestone Diamond */
+.gantt-milestone {
+    position: absolute;
+    top: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    transform: translateX(-8px);
+    z-index: 5;
+}
+
+.gantt-milestone__diamond {
+    width: var(--sp-16);
+    height: var(--sp-16);
+    background-color: var(--color-accent);
+    border-radius: var(--sp-2);
+    transform: rotate(45deg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gantt-milestone__diamond-inner {
+    width: var(--sp-4);
+    height: var(--sp-4);
+    background-color: #FFFFFF;
+}
+
+.gantt-milestone__label {
+    font-size: var(--fs-10);
+    font-weight: 700;
+    color: var(--color-accent);
+    background-color: rgba(255, 255, 255, 0.92);
+    padding: 0 var(--sp-4);
+    white-space: nowrap;
+}
+
+/* Legend Bar */
+.gantt-legend {
+    background-color: #FAFAFA;
+    font-size: var(--fs-12);
+    color: var(--color-text-secondary);
+}
+
+.gantt-legend__heading {
+    font-size: var(--fs-10);
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+}
+
+.gantt-legend__item--critical {
+    color: #B91C1C;
+}
+
+.gantt-legend__swatch {
+    width: var(--sp-12);
+    height: var(--sp-12);
+    border-radius: var(--sp-2);
+    display: inline-block;
+}
+
+.gantt-legend__swatch--completed {
+    background-color: #262626;
+}
+
+.gantt-legend__swatch--progress {
+    background-color: var(--color-accent);
+}
+
+.gantt-legend__swatch--critical {
+    background-color: var(--color-accent);
+    border: var(--sp-2) solid #DC2626;
+}
+
+.gantt-legend__swatch--planned {
+    background-color: #E5E5E5;
+    border: 1px solid #D4D4D4;
+}
+
+.gantt-legend__diamond {
+    width: var(--sp-8);
+    height: var(--sp-8);
+    background-color: var(--color-accent);
+    border-radius: var(--sp-2);
+    transform: rotate(45deg);
+    display: inline-block;
+}
+
+/* Tooltip & Toast */
+.gantt-tooltip {
+    position: fixed;
+    z-index: 1080;
+    pointer-events: none;
+    background-color: #171717;
+    color: #FFFFFF;
+    padding: var(--sp-8) var(--sp-12);
+    border-radius: var(--sp-4);
+    font-size: var(--fs-12);
+    max-width: 280px;
+}
+
+.gantt-tooltip__meta {
+    font-size: var(--fs-10);
+    color: #D4D4D4;
+    margin-top: var(--sp-2);
+}
+
+.gantt-toast {
+    position: fixed;
+    right: var(--sp-24);
+    bottom: var(--sp-24);
+    z-index: 1090;
+    background-color: #171717;
+    color: #FFFFFF;
+    padding: var(--sp-8) var(--sp-16);
+    border-radius: var(--sp-4);
+    font-size: var(--fs-12);
+}
+
+/* =========================================================
+   Responsive Breakpoints (Merged from gantt-responsive.css)
+   ========================================================= */
+@media (max-width: 991.98px) {
+    .gantt-wbs {
+        width: 248px;
+    }
+
+    .gantt-wbs__head,
+    .gantt-wbs__row {
+        grid-template-columns: minmax(0, 1fr) 44px 44px 32px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .gantt-mobile-switch {
+        display: flex;
+    }
+
+    .gantt-wbs {
+        width: 96px;
+    }
+
+    .gantt-wbs--collapsed {
+        width: 0;
+    }
+
+    .gantt-wbs__head,
+    .gantt-wbs__row {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 var(--sp-8);
+    }
+
+    .gantt-wbs__head-cell,
+    .gantt-wbs__date,
+    .gantt-wbs__dur,
+    .gantt-wbs__task-title,
+    .gantt-wbs__folder {
+        display: none;
+    }
+
+    .gantt-panel--mobile-graph .gantt-wbs {
+        width: 0;
+        border-right: 0;
+    }
+
+    .gantt-panel--mobile-wbs .gantt-wbs {
+        width: 100%;
+        border-right: 0;
+    }
+
+    .gantt-panel--mobile-wbs .gantt-wbs__head,
+    .gantt-panel--mobile-wbs .gantt-wbs__row {
+        grid-template-columns: minmax(0, 1fr) 48px 48px 32px;
+        padding: 0 var(--sp-12);
+    }
+
+    .gantt-panel--mobile-wbs .gantt-wbs__head-cell,
+    .gantt-panel--mobile-wbs .gantt-wbs__date,
+    .gantt-panel--mobile-wbs .gantt-wbs__dur,
+    .gantt-panel--mobile-wbs .gantt-wbs__task-title {
+        display: block;
+    }
+
+    .gantt-panel--mobile-wbs .gantt-timeline {
+        display: none;
+    }
+}

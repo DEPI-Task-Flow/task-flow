@@ -1,0 +1,55 @@
+﻿@model Taskflow_Model.ViewModels.Teams.InviteMemberVM
+@using Taskflow_Model.Models.Workspaces
+@{
+  var teams = ViewData["WorkspaceTeams"] as List<Team> ?? new List<Team>();
+}
+
+<div class="modal fade" id="inviteMemberModal" tabindex="-1" aria-labelledby="inviteMemberTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-1">
+      <form asp-controller="Team" asp-action="Invite" method="post">
+        <input type="hidden" asp-for="WorkspaceId" />
+
+        <div class="modal-header py-3 px-4">
+          <h2 class="modal-title fs-6 fw-bold" id="inviteMemberTitle">Invite Member</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="mb-3">
+            <label asp-for="Email" class="form-label fw-semibold">Work Email Address</label>
+            <input asp-for="Email" class="form-control rounded-1" type="email" placeholder="colleague@company.com" required />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-6">
+              <label asp-for="Role" class="form-label fw-semibold">Role</label>
+              <select asp-for="Role" class="form-select rounded-1">
+                <option value="Admin">Admin</option>
+                <option value="Member" selected>Member</option>
+                <option value="Viewer">Viewer</option>
+              </select>
+            </div>
+
+            <div class="col-6">
+              <label asp-for="TeamId" class="form-label fw-semibold">Functional Team</label>
+              <select asp-for="TeamId" class="form-select rounded-1">
+                <option value="">Unassigned</option>
+                @foreach (var team in teams)
+                {
+                  <option value="@team.Id">@team.Name</option>
+                }
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer py-2 px-4">
+          <button class="btn btn-light btn-sm" type="button" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-dark btn-sm fw-semibold" type="submit">Send Invite</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

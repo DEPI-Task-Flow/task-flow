@@ -1,0 +1,55 @@
+﻿@model Taskflow_Model.Models.Projects.Project
+@{
+  var activeTab = ViewData["ActiveProjectTab"]?.ToString() ?? "Kanban";
+}
+
+<div class="project-header bg-white border-bottom px-3 px-md-4 pt-2">
+  <nav class="project-header__breadcrumbs mb-2" aria-label="Breadcrumb">
+    <a class="project-header__crumb-link text-decoration-none"
+       asp-controller="Workspace" asp-action="Index" asp-route-workspaceId="@Model.WorkspaceId">
+      @(Model.Workspace?.Name ?? "Workspace")
+    </a>
+    <span class="mx-1" aria-hidden="true">›</span>
+    <a class="project-header__crumb-link text-decoration-none"
+       asp-controller="Workspace" asp-action="Index" asp-route-workspaceId="@Model.WorkspaceId">
+      Projects
+    </a>
+    <span class="mx-1" aria-hidden="true">›</span>
+    <span class="project-header__crumb-code fw-semibold">@Model.KeyPrefix</span>
+  </nav>
+
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <h1 class="project-header__title fw-bold mb-0">@Model.Name</h1>
+    <span class="project-header__key px-2 py-1">@Model.KeyPrefix</span>
+  </div>
+
+  <nav class="project-tabs d-flex align-items-center gap-4" aria-label="Project views">
+    <a class="project-tabs__link d-inline-flex align-items-center gap-2 pb-2 text-decoration-none @(activeTab == "Kanban" ? "project-tabs__link--active fw-semibold" : "")"
+       asp-controller="Board" asp-action="Index" asp-route-projectId="@Model.Id"
+       aria-current="@(activeTab == "Kanban" ? "page" : null)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M9 3v18M15 3v12" />
+      </svg>
+      <span>Kanban Board</span>
+    </a>
+
+    <a class="project-tabs__link d-inline-flex align-items-center gap-2 pb-2 text-decoration-none @(activeTab == "Gantt" ? "project-tabs__link--active fw-semibold" : "")"
+       asp-controller="Gantt" asp-action="Index" asp-route-projectId="@Model.Id"
+       aria-current="@(activeTab == "Gantt" ? "page" : null)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 3v18h18M7 10h6M10 14h8M7 6h4" />
+      </svg>
+      <span>Gantt Chart</span>
+    </a>
+
+    <a class="project-tabs__link d-inline-flex align-items-center gap-2 pb-2 text-decoration-none @(activeTab == "Analytics" ? "project-tabs__link--active fw-semibold" : "")"
+       asp-controller="Analytics" asp-action="Index" asp-route-projectId="@Model.Id"
+       aria-current="@(activeTab == "Analytics" ? "page" : null)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+      </svg>
+      <span>Analytics</span>
+    </a>
+  </nav>
+</div>

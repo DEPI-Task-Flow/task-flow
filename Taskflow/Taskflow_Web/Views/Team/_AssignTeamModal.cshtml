@@ -1,0 +1,37 @@
+﻿@model Taskflow_Model.ViewModels.Teams.TeamPermissionsVM
+
+<div class="modal fade" id="assignTeamModal" tabindex="-1" aria-labelledby="assignTeamTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-1">
+      <form asp-controller="Team" asp-action="AssignTeam" method="post">
+        <input type="hidden" name="workspaceId" value="@Model.ActiveWorkspace.Id" />
+        <input type="hidden" name="userId" id="assignMemberUserId" />
+
+        <div class="modal-header py-3 px-4">
+          <h2 class="modal-title fs-6 fw-bold" id="assignTeamTitle">Assign Team</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <p class="small text-muted mb-3">
+            Select a functional team for <strong id="assignMemberName"></strong>.
+          </p>
+
+          <label class="form-label fw-semibold" for="assignTeamSelect">Functional Team</label>
+          <select class="form-select rounded-1" name="teamId" id="assignTeamSelect">
+            <option value="">Unassigned</option>
+            @foreach (var team in Model.Teams)
+            {
+              <option value="@team.Id">@team.Name</option>
+            }
+          </select>
+        </div>
+
+        <div class="modal-footer py-2 px-4">
+          <button class="btn btn-light btn-sm" type="button" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-dark btn-sm fw-semibold" type="submit">Save Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

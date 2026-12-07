@@ -21,7 +21,7 @@ namespace Taskflow_DataAccess.Repository
             string includeProperties = null,
             bool tracked = false)
         {
-            IQueryable<T> query = tracked ? _dbSet : _dbSet.AsNoTracking();
+            IQueryable<T> query = tracked ? _dbSet : _dbSet.AsNoTrackingWithIdentityResolution();;
 
             if (filter != null)
             {
@@ -44,7 +44,7 @@ namespace Taskflow_DataAccess.Repository
             string includeProperties = null,
             bool tracked = false)
         {
-            IQueryable<T> query = tracked ? _dbSet : _dbSet.AsNoTracking();
+            IQueryable<T> query = tracked ? _dbSet : _dbSet.AsNoTrackingWithIdentityResolution();;
 
             query = query.Where(filter);
 

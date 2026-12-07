@@ -1,0 +1,267 @@
+﻿@model Taskflow_Model.ViewModels.Analytics.AnalyticsDashboardVM
+@{
+  ViewData["Title"] = $"{Model.Project.Name} — Analytics";
+  ViewData["WorkspaceRole"] = Model.CurrentUserRole ?? "Member";
+  ViewData["ActiveWorkspaceId"] = Model.Workspace.Id;
+  ViewData["ActiveProjectTab"] = "Analytics";
+}
+
+@section Styles {
+  <link rel="stylesheet" href="~/css/kanban.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/css/analytics.css" asp-append-version="true" />
+}
+
+<partial name="_ProjectHeader" model="Model.Project" />
+
+<section class="analytics-panel px-3 px-md-4 py-3 py-md-4 d-flex flex-column gap-3" aria-label="Project analytics">
+
+  <!-- Row 1: 4 KPI Cards -->
+  <section class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3" aria-label="Key project metrics">
+    <!-- Total Tasks -->
+    <div class="col">
+      <article class="analytics-card bg-white border p-3 h-100 d-flex flex-column justify-content-between gap-2">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+          <span class="analytics-kpi__label fw-semibold text-uppercase">Total Tasks</span>
+          <span class="analytics-kpi__badge analytics-kpi__badge--neutral fw-bold px-2 py-1 text-uppercase">
+            @Model.ScopedPercent% Scoped
+          </span>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <strong class="analytics-kpi__value fw-semibold lh-1">@Model.TotalTasksCount</strong>
+          <svg class="analytics-kpi__sparkline flex-shrink-0" width="56" height="22" viewBox="0 0 56 22" fill="none" aria-hidden="true">
+            <polyline points="2,18 14,15 24,17 36,9 46,12 54,4" stroke="#0067B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="analytics-kpi__foot analytics-kpi__foot--strong">
+          +@Model.AddedThisWeekCount this week
+        </div>
+      </article>
+    </div>
+
+    <!-- Completed Tasks -->
+    <div class="col">
+      <article class="analytics-card bg-white border p-3 h-100 d-flex flex-column justify-content-between gap-2">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+          <span class="analytics-kpi__label fw-semibold text-uppercase">Completed Tasks</span>
+          <span class="analytics-kpi__badge analytics-kpi__badge--blue fw-bold px-2 py-1 text-uppercase">
+            ↗ +@Model.CompletedThisWeekCount vs last wk
+          </span>
+        </div>
+
+        <div class="d-flex align-items-baseline justify-content-between gap-2">
+          <strong class="analytics-kpi__value fw-semibold lh-1">@Model.CompletedTasksCount</strong>
+          <span class="analytics-kpi__right analytics-kpi__right--blue fw-bold">@Model.CompletedPercent%</span>
+        </div>
+
+        <div class="progress analytics-kpi__bar rounded-pill" aria-hidden="true">
+          <div class="progress-bar analytics-kpi__bar-fill" style="width: @Model.CompletedPercent%"></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- In Progress -->
+    <div class="col">
+      <article class="analytics-card bg-white border p-3 h-100 d-flex flex-column justify-content-between gap-2">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+          <span class="analytics-kpi__label fw-semibold text-uppercase">In Progress</span>
+          <span class="analytics-kpi__badge @(Model.IsOnTrack ? "analytics-kpi__badge--blue" : "analytics-kpi__badge--red") fw-bold px-2 py-1 text-uppercase">
+            @(Model.IsOnTrack ? "On Track" : "At Risk")
+          </span>
+        </div>
+
+        <div class="d-flex align-items-baseline justify-content-between gap-2">
+          <strong class="analytics-kpi__value fw-semibold lh-1">@Model.InProgressTasksCount</strong>
+          <span class="analytics-kpi__right">@Model.InProgressPercent% of pool</span>
+        </div>
+
+        <div class="analytics-kpi__foot d-inline-flex align-items-center gap-1">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+          </svg>
+          <span>Currently active</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Overdue Tasks -->
+    <div class="col">
+      <article class="analytics-card bg-white border p-3 h-100 d-flex flex-column justify-content-between gap-2">
+        <div class="d-flex align-items-start justify-content-between gap-2">
+          <span class="analytics-kpi__label fw-semibold text-uppercase">Overdue Tasks</span>
+          <span class="analytics-kpi__badge @(Model.OverdueTasksCount > 0 ? "analytics-kpi__badge--red" : "analytics-kpi__badge--neutral") fw-bold px-2 py-1 text-uppercase">
+            @(Model.CriticalBlockersCount > 0 ? $"△ {Model.CriticalBlockersCount} Critical Blockers" : "No Critical Blockers")
+          </span>
+        </div>
+
+        <div class="d-flex align-items-baseline justify-content-between gap-2">
+          <strong class="analytics-kpi__value @(Model.OverdueTasksCount > 0 ? "analytics-kpi__value--red" : "") fw-semibold lh-1">
+            @Model.OverdueTasksCount
+          </strong>
+          <span class="analytics-kpi__right @(Model.OverdueTasksCount > 0 ? "analytics-kpi__right--red" : "")">
+            @Model.OverdueRiskPercent% risk
+          </span>
+        </div>
+
+        <div class="analytics-kpi__foot @(Model.OverdueTasksCount > 0 ? "analytics-kpi__foot--red" : "")">
+          @(Model.OverdueTasksCount > 0 ? "! Requires technical attention" : "All deadlines healthy")
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Row 2: Tasks by Status (Donut) + Team Workload & Allocation -->
+  <section class="analytics-mid-grid">
+    <!-- Tasks by Status -->
+    <article class="analytics-card bg-white border p-3 p-md-4 d-flex flex-column justify-content-between">
+      <div>
+        <h2 class="analytics-card__title fw-semibold mb-1">Tasks by Status</h2>
+        <p class="analytics-card__sub mb-0">Distribution across @Model.TotalTasksCount total tracked tasks</p>
+      </div>
+
+      <div class="analytics-donut__wrap d-flex align-items-center justify-content-center py-4">
+        <svg id="analyticsDonutSvg" class="analytics-donut__svg" viewBox="0 0 200 200" role="img" aria-label="Task distribution by status">
+          <!-- Rendered dynamically from server payload -->
+        </svg>
+      </div>
+
+      <div class="analytics-status-grid">
+        @foreach (var item in Model.StatusBreakdown)
+        {
+          <button type="button"
+                  class="analytics-status-tile d-flex align-items-center justify-content-between gap-2 border px-3 py-2 text-start"
+                  data-status-key="@item.Key">
+            <span class="d-inline-flex align-items-center gap-2 analytics-status-tile__name">
+              <span class="analytics-dot analytics-dot--@item.Key rounded-circle flex-shrink-0"></span>
+              <span>@item.Label</span>
+            </span>
+            <span>
+              <strong class="analytics-status-tile__val">@item.Count</strong>
+              <span class="analytics-status-tile__pct">(@item.Percent%)</span>
+            </span>
+          </button>
+        }
+      </div>
+    </article>
+
+    <!-- Team Workload & Allocation -->
+    <article class="analytics-card bg-white border p-3 p-md-4 d-flex flex-column justify-content-between">
+      <div>
+        <h2 class="analytics-card__title fw-semibold mb-1">Team Workload &amp; Allocation</h2>
+        <p class="analytics-card__sub mb-0">Active capacity and assigned tasks per member</p>
+
+        @if (!Model.MemberWorkloads.Any())
+        {
+          <p class="analytics-empty text-center py-5 mb-0">No active workspace members found.</p>
+        }
+        else
+        {
+          <div class="d-flex flex-column gap-3 mt-4">
+            @foreach (var member in Model.MemberWorkloads)
+            {
+              var statsLabel = member.TotalTasks == 0
+                  ? "0 tasks assigned"
+                  : $"{member.TotalTasks} {(member.TotalTasks == 1 ? "task" : "tasks")} ({member.CompletedCount} done, {member.InProgressCount} prog{(member.OverdueCount > 0 ? $", {member.OverdueCount} blk" : "")})";
+
+              <div class="d-flex flex-column gap-2">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <div class="d-inline-flex align-items-center gap-2">
+                    <span class="analytics-member__avatar analytics-member__avatar--@member.AvatarVariant d-inline-flex align-items-center justify-content-center rounded-circle fw-bold flex-shrink-0">
+                      @member.Initials
+                    </span>
+                    <span class="analytics-member__name fw-bold">@member.FullName</span>
+                    <span class="analytics-member__role">@member.RoleOrTeam</span>
+                  </div>
+                  <span class="analytics-member__stats">@statsLabel</span>
+                </div>
+
+                <div class="analytics-stack-bar d-flex w-100 overflow-hidden" role="img" aria-label="@member.FullName workload: @statsLabel">
+                  @if (member.CompletedCount > 0)
+                  {
+                    <span class="analytics-stack-bar__seg analytics-stack-bar__seg--done" style="width: @member.CompletedPct%"></span>
+                  }
+                  @if (member.InProgressCount > 0)
+                  {
+                    <span class="analytics-stack-bar__seg analytics-stack-bar__seg--prog" style="width: @member.InProgressPct%"></span>
+                  }
+                  @if (member.OverdueCount > 0)
+                  {
+                    <span class="analytics-stack-bar__seg analytics-stack-bar__seg--blk" style="width: @member.OverduePct%"></span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="analytics-workload__legend d-flex flex-wrap align-items-center gap-3 border-top pt-3 mt-4">
+        <span class="d-inline-flex align-items-center gap-2">
+          <span class="analytics-workload__swatch analytics-workload__swatch--done"></span>
+          <span>Completed</span>
+        </span>
+        <span class="d-inline-flex align-items-center gap-2">
+          <span class="analytics-workload__swatch analytics-workload__swatch--prog"></span>
+          <span>In Progress</span>
+        </span>
+        <span class="d-inline-flex align-items-center gap-2">
+          <span class="analytics-workload__swatch analytics-workload__swatch--blk"></span>
+          <span>Overdue / Blocked</span>
+        </span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Row 3: Project Progress Over Time -->
+  <article class="analytics-card bg-white border p-3 p-md-4">
+    <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
+      <div>
+        <h2 class="analytics-card__title fw-semibold mb-1">Project Progress Over Time</h2>
+        <p class="analytics-card__sub mb-0">
+          Cumulative completed tasks vs planned velocity baseline (@Model.ChartDateRangeLabel)
+        </p>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-3">
+        <div class="analytics-progress__legend d-flex flex-wrap align-items-center gap-3">
+          <span class="d-inline-flex align-items-center gap-2">
+            <span class="analytics-progress__sample analytics-progress__sample--actual"></span>
+            <span>Actual Completed</span>
+          </span>
+          <span class="d-inline-flex align-items-center gap-2">
+            <span class="analytics-progress__sample analytics-progress__sample--ideal"></span>
+            <span>Ideal Baseline</span>
+          </span>
+          <span class="d-inline-flex align-items-center gap-2">
+            <span class="analytics-progress__sample analytics-progress__sample--scope"></span>
+            <span>Total Scope (@Model.TotalTasksCount)</span>
+          </span>
+        </div>
+
+        <div class="analytics-seg d-inline-flex align-items-center border p-1 gap-1" role="group" aria-label="Progress chart granularity">
+          <button type="button" class="analytics-seg__btn border-0 px-2 py-1" data-chart-mode="daily">Daily</button>
+          <button type="button" class="analytics-seg__btn border-0 px-2 py-1" data-chart-mode="weekly">Weekly</button>
+          <button type="button" class="analytics-seg__btn analytics-seg__btn--active border-0 px-2 py-1 fw-semibold" data-chart-mode="cumulative">Cumulative</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="analytics-chart-wrap mt-3">
+      <svg id="analyticsProgressSvg" class="analytics-line-svg" viewBox="0 0 880 260" role="img" aria-label="Project progress over time chart">
+        <!-- Rendered dynamically from server payload -->
+      </svg>
+    </div>
+  </article>
+</section>
+
+<!-- Floating Tooltip -->
+<div id="analyticsTooltip" class="analytics-tooltip shadow-sm" hidden></div>
+
+<!-- Initial Server Data Payload -->
+<script id="analyticsInitialData" type="application/json">@Html.Raw(Model.ChartDataJson)</script>
+
+@section Scripts {
+  <script src="~/js/analytics.js" asp-append-version="true"></script>
+}

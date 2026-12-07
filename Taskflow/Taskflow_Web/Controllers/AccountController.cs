@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Taskflow_Model.Models.Workspaces;
 using Taskflow_Model.ViewModels.Account;
@@ -19,12 +20,19 @@ namespace Taskflow_Web.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public IActionResult Register()
         {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return RedirectToAction("Index", "Workspace");
+            }
+
             return View();
         }
 
         [HttpPost]
+        [AllowAnonymous]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterVM model)
         {
@@ -45,7 +53,7 @@ namespace Taskflow_Web.Controllers
             if (result.Succeeded)
             {
                 await _signInManager.SignInAsync(user, isPersistent: false);
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Index", "Workspace");
             }
 
             foreach (var error in result.Errors)
@@ -57,13 +65,20 @@ namespace Taskflow_Web.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public IActionResult Login(string returnUrl = null)
         {
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return RedirectToAction("Index", "Workspace");
+            }
+
             var model = new LoginVM { ReturnUrl = returnUrl };
             return View(model);
         }
 
         [HttpPost]
+        [AllowAnonymous]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginVM model)
         {
@@ -85,7 +100,7 @@ namespace Taskflow_Web.Controllers
                     return LocalRedirect(model.ReturnUrl);
                 }
 
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("Index", "Workspace");
             }
 
             ModelState.AddModelError(string.Empty, "Invalid email or password.");
@@ -101,6 +116,7 @@ namespace Taskflow_Web.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public IActionResult AccessDenied()
         {
             return View();

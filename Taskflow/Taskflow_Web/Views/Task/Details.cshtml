@@ -1,0 +1,644 @@
+﻿@model Taskflow_Model.ViewModels.Tasks.TaskDetailVM
+@using System.Text.RegularExpressions
+@using System.Net
+@{
+  ViewData["Title"] = $"{Model.TaskKey}: {Model.Title}";
+  ViewData["WorkspaceRole"] = Model.CurrentUserRole ?? "Member";
+  ViewData["ActiveWorkspaceId"] = Model.Workspace.Id;
+
+  var statusModifier = Model.Status switch
+  {
+    "Done" => "task-rail__select--done",
+    "In Progress" => "task-rail__select--progress",
+    _ => ""
+  };
+
+  var priorityModifier = Model.Priority switch
+  {
+    "Critical" => "task-rail__select--critical",
+    "High" => "task-rail__select--high",
+    _ => ""
+  };
+
+  var primaryInitials = Model.Assignees.FirstOrDefault()?.Initials ?? "TF";
+
+  string RenderFormattedDescription(string raw)
+  {
+    if (string.IsNullOrWhiteSpace(raw))
+    {
+      var emptyText = Model.CanEditDescription
+          ? "No description yet. Click to add context, acceptance notes, or code snippets."
+          : "No description provided yet.";
+      return $"<p class=\"task-detail-desc__placeholder\">{emptyText}</p>";
+    }
+
+    var parts = Regex.Split(raw, @"```([^\n]*)\n([\s\S]*?)```");
+    var sb = new System.Text.StringBuilder();
+
+    for (var i = 0; i < parts.Length; i++)
+    {
+      if (i % 3 == 0)
+      {
+        var paragraphs = Regex.Split(parts[i], @"\r?\n\s*\r?\n")
+            .Where(p => !string.IsNullOrWhiteSpace(p));
+
+        foreach (var p in paragraphs)
+        {
+          var encoded = WebUtility.HtmlEncode(p.Trim());
+          encoded = Regex.Replace(encoded, @"`([^`]+)`", "<code class=\"task-inline-code\">$1</code>");
+          encoded = Regex.Replace(encoded, @"\*\*([^*]+)\*\*", "<strong>$1</strong>");
+          encoded = Regex.Replace(encoded, @"\*([^*]+)\*", "<em>$1</em>");
+          encoded = encoded.Replace("\r\n", "<br />").Replace("\n", "<br />");
+          sb.Append($"<p class=\"mb-0\">{encoded}</p>");
+        }
+      }
+      else if (i % 3 == 1)
+      {
+        var lang = WebUtility.HtmlEncode(string.IsNullOrWhiteSpace(parts[i]) ? "CODE" : parts[i].Trim().ToUpperInvariant());
+        var code = WebUtility.HtmlEncode(parts[i + 1].TrimEnd());
+        sb.Append($@"
+                    <div class=""task-code-card border overflow-hidden"">
+                        <div class=""task-code-card__head d-flex align-items-center justify-content-between px-3 py-2 border-bottom"">
+                            <span class=""d-inline-flex align-items-center gap-2 fw-bold"">
+                                <span>CODE FRAGMENT</span>
+                            </span>
+                            <span class=""d-inline-flex align-items-center gap-2 task-code-card__lang"">
+                                <span>{lang}</span>
+                                <button type=""button"" class=""task-detail-link bg-transparent border-0 p-0 fw-semibold"" data-copy-code>Copy</button>
+                            </span>
+                        </div>
+                        <pre class=""task-code-card__pre m-0 p-3"">{code}</pre>
+                    </div>");
+        i++;
+      }
+    }
+
+    return sb.ToString();
+  }
+}
+
+@section Styles {
+  <link rel="stylesheet" href="~/css/task-details.css" asp-append-version="true" />
+}
+
+<section class="task-detail-page d-flex flex-column"
+         data-board-url="@Url.Action("Index", "Board", new { projectId = Model.Project.Id })"
+         data-toggle-subtask-url="@Url.Action("ToggleSubtask", "Task")"
+         data-update-hours-url="@Url.Action("UpdateEstimatedHours", "Task")">
+
+  <form id="taskDetailAntiForgeryForm" class="d-none">
+    @Html.AntiForgeryToken()
+  </form>
+
+  <!-- Sub-header -->
+  <header class="task-detail-header bg-white border-bottom px-3 px-md-4 py-3 d-flex flex-wrap align-items-start justify-content-between gap-3">
+    <div class="d-flex flex-column gap-1">
+      <nav class="task-detail-header__crumbs" aria-label="Breadcrumb">
+        <a class="task-detail-header__crumb-link text-decoration-none"
+           asp-controller="Workspace" asp-action="Index" asp-route-workspaceId="@Model.Workspace.Id">
+          @Model.Workspace.Name
+        </a>
+        <span class="mx-1" aria-hidden="true">›</span>
+        <a class="task-detail-header__crumb-link text-decoration-none"
+           asp-controller="Board" asp-action="Index" asp-route-projectId="@Model.Project.Id">
+          Projects
+        </a>
+        <span class="mx-1" aria-hidden="true">›</span>
+        <span class="task-detail-header__crumb-code fw-semibold">@Model.Project.KeyPrefix</span>
+      </nav>
+
+      <p class="task-detail-header__title fw-bold mb-0">@Model.TaskKey: @Model.Title</p>
+
+      <div class="task-detail-header__sync d-inline-flex align-items-center gap-2">
+        <span class="task-detail-header__sync-dot rounded-circle flex-shrink-0" aria-hidden="true"></span>
+        <span>Live Sync Active · @Model.LastActivityLabel</span>
+      </div>
+    </div>
+
+    <div class="d-flex flex-column align-items-start align-items-md-end gap-2">
+      <div class="d-inline-flex align-items-center gap-2">
+        <span class="task-detail-header__id-pill border px-2 py-1 fw-semibold">@Model.TaskKey</span>
+
+        @if (Model.CanEditTasks)
+        {
+          <div class="dropdown">
+            <button type="button"
+                    class="task-icon-btn border bg-white d-inline-flex align-items-center justify-content-center"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    aria-label="Task options">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="5" cy="12" r="1.8" />
+                <circle cx="12" cy="12" r="1.8" />
+                <circle cx="19" cy="12" r="1.8" />
+              </svg>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm rounded-1">
+              <li>
+                <button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#editTaskModal">
+                  Edit Task Details
+                </button>
+              </li>
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <form asp-controller="Task" asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                      onsubmit="return confirm('Delete task @Model.TaskKey?');">
+                  <button type="submit" class="dropdown-item text-danger">Delete Task</button>
+                </form>
+              </li>
+            </ul>
+          </div>
+        }
+
+        <a class="task-icon-btn border bg-white d-inline-flex align-items-center justify-content-center text-decoration-none"
+           asp-controller="Board" asp-action="Index" asp-route-projectId="@Model.Project.Id"
+           title="Back to Kanban Board (Esc)"
+           aria-label="Back to Kanban Board">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="task-detail-header__alloc d-inline-flex align-items-center gap-1">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        <span id="headerHoursLabel">@((int)Model.EstimatedHours)h allocation</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="px-3 px-md-4 pt-3">
+    @if (TempData["Success"] is string successMsg)
+    {
+      <div class="alert alert-success fade show d-flex align-items-center justify-content-between gap-2 py-2 px-3 mb-0 rounded-1 task-detail__alert" role="alert">
+        <span>@successMsg</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    }
+
+    @if (TempData["Error"] is string errorMsg)
+    {
+      <div class="alert alert-danger fade show d-flex align-items-center justify-content-between gap-2 py-2 px-3 mb-0 rounded-1 task-detail__alert" role="alert">
+        <span>@errorMsg</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    }
+  </div>
+
+  <!-- Two-Column Body -->
+  <div class="task-detail-body px-3 px-md-4 py-3 py-md-4">
+
+    <!-- Left Primary Column -->
+    <div class="task-detail-main bg-white border p-3 p-md-4 d-flex flex-column gap-4">
+
+      <!-- Title & Category Chips -->
+      <div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          @if (Model.Labels.Any())
+          {
+            for (var i = 0; i < Model.Labels.Count; i++)
+            {
+              <span class="task-detail-main__chip @(i == 0 ? "task-detail-main__chip--primary" : "") fw-bold text-uppercase px-2 py-1">
+                @Model.Labels[i].Name
+              </span>
+            }
+          }
+          else
+          {
+            <span class="task-detail-main__chip task-detail-main__chip--primary fw-bold text-uppercase px-2 py-1">
+              @Model.Project.KeyPrefix
+            </span>
+          }
+        </div>
+
+        <h1 class="task-detail-main__title fw-bold mb-1">@Model.Title</h1>
+        <p class="task-detail-main__subtitle mb-0">
+          @Model.Project.Name · Tracked work item @Model.TaskKey
+        </p>
+      </div>
+
+      <!-- Description Section -->
+      <section class="task-detail-section border-top pt-3 d-flex flex-column gap-3" aria-labelledby="descHeading">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <h2 id="descHeading" class="task-detail-section__title d-inline-flex align-items-center gap-2 fw-bold mb-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            <span>Description</span>
+          </h2>
+
+          @if (Model.CanEditDescription)
+          {
+            <div class="task-rte d-inline-flex align-items-center gap-1 border bg-white p-1" role="toolbar" aria-label="Description formatting">
+              <button type="button" class="task-rte__btn border-0 bg-transparent fw-bold" data-rte="bold" title="Bold">B</button>
+              <button type="button" class="task-rte__btn border-0 bg-transparent fst-italic" data-rte="italic" title="Italic">I</button>
+              <button type="button" class="task-rte__btn border-0 bg-transparent" data-rte="code" title="Inline code">&lt;&gt;</button>
+              <button type="button" class="task-rte__btn border-0 bg-transparent" data-rte="edit" title="Edit description">✎</button>
+            </div>
+          }
+        </div>
+
+        <div id="descReadView"
+             class="task-detail-desc d-flex flex-column gap-3 @(Model.CanEditDescription ? "task-detail-desc--editable" : "")"
+             title="@(Model.CanEditDescription ? "Click to edit description" : "")">
+          @Html.Raw(RenderFormattedDescription(Model.Description))
+        </div>
+
+        @if (Model.CanEditDescription)
+        {
+          <form id="descEditForm"
+                class="d-none d-flex flex-column gap-2"
+                asp-controller="Task" asp-action="UpdateDescription" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <textarea id="descTextarea"
+                      name="description"
+                      class="form-control task-detail-desc__textarea rounded-1"
+                      rows="5"
+                      placeholder="Write a clear technical specification. Wrap inline code in `backticks` or fenced ```blocks```.">@Model.Description</textarea>
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" id="descCancelBtn" class="btn btn-light btn-sm">Cancel</button>
+              <button type="submit" class="btn btn-dark btn-sm fw-semibold">Save Description</button>
+            </div>
+          </form>
+        }
+      </section>
+
+      <!-- Subtasks & Acceptance Criteria -->
+      <section class="task-detail-section border-top pt-3 d-flex flex-column gap-3" aria-labelledby="subtasksHeading">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <h2 id="subtasksHeading" class="task-detail-section__title d-inline-flex align-items-center gap-2 fw-bold mb-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="9 11 12 14 22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <span>Subtasks &amp; Acceptance Criteria</span>
+          </h2>
+
+          <div class="task-subtasks__meta d-inline-flex align-items-center gap-2">
+            <span id="subtaskSummaryText">@Model.SubtasksDone of @Model.SubtasksTotal completed (@Model.SubtasksPercent%)</span>
+            <div class="progress task-subtasks__bar rounded-pill" aria-hidden="true">
+              <div id="subtaskProgressBar" class="progress-bar task-subtasks__bar-fill" style="width: @Model.SubtasksPercent%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column gap-2" id="subtasksList">
+          @foreach (var sub in Model.Subtasks)
+          {
+            <div class="task-subtask @(sub.IsCompleted ? "task-subtask--done" : "") d-flex align-items-center justify-content-between gap-2 border px-3 py-2"
+                 data-subtask-row="@sub.Id">
+              <button type="button"
+                      class="task-subtask__toggle d-flex align-items-center gap-2 bg-transparent border-0 p-0 text-start flex-grow-1"
+                      data-subtask-toggle="@sub.Id"
+                      disabled="@(!Model.CanEditTasks)"
+                      aria-pressed="@sub.IsCompleted.ToString().ToLowerInvariant()">
+                <span class="task-subtask__box d-inline-flex align-items-center justify-content-center flex-shrink-0" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span class="task-subtask__text">@sub.Title</span>
+              </button>
+
+              <div class="d-inline-flex align-items-center gap-2 flex-shrink-0">
+                <span class="task-subtask__pill @(sub.IsCompleted ? "" : "task-subtask__pill--pending") border px-2 py-1 fw-semibold"
+                      data-subtask-pill>
+                  @primaryInitials · @(sub.IsCompleted ? "Done" : "Pending")
+                </span>
+
+                @if (Model.CanEditTasks)
+                {
+                  <form asp-controller="Task" asp-action="DeleteSubtask" method="post" class="d-inline">
+                    <input type="hidden" name="subtaskId" value="@sub.Id" />
+                    <button type="submit" class="task-subtask__remove bg-transparent border-0 p-0" title="Remove subtask" aria-label="Remove subtask">×</button>
+                  </form>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        @if (Model.CanEditTasks)
+        {
+          <button type="button" id="openAddSubtaskBtn" class="task-subtasks__add-btn w-100 py-2 px-3 bg-transparent">
+            + Add subtask...
+          </button>
+
+          <form id="addSubtaskForm"
+                class="task-subtasks__add-form d-none d-flex align-items-center gap-2 border p-2"
+                asp-controller="Task" asp-action="AddSubtask" method="post">
+            <input type="hidden" name="taskId" value="@Model.Id" />
+            <input type="text"
+                   id="newSubtaskInput"
+                   name="title"
+                   class="form-control form-control-sm rounded-1"
+                   placeholder="Enter acceptance criterion or subtask..."
+                   required
+                   maxlength="200" />
+            <button type="submit" class="btn btn-dark btn-sm fw-semibold">Add</button>
+            <button type="button" id="cancelAddSubtaskBtn" class="btn btn-light btn-sm">Cancel</button>
+          </form>
+        }
+      </section>
+
+      <!-- Comments Section -->
+      <section class="task-detail-section border-top pt-3 d-flex flex-column gap-3" aria-labelledby="commentsHeading">
+        <h2 id="commentsHeading" class="task-detail-section__title d-inline-flex align-items-center gap-2 fw-bold mb-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Comments (@Model.Comments.Count)</span>
+        </h2>
+
+        @if (Model.Comments.Any())
+        {
+          <div class="d-flex flex-column gap-3">
+            @foreach (var comment in Model.Comments)
+            {
+              <article class="task-comment d-flex align-items-start gap-3 border p-3">
+                <span class="task-avatar task-avatar--@comment.AvatarVariant d-inline-flex align-items-center justify-content-center rounded-circle fw-bold flex-shrink-0">
+                  @comment.AuthorInitials
+                </span>
+
+                <div class="flex-grow-1">
+                  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                    <div class="d-inline-flex align-items-center gap-2">
+                      <strong class="task-comment__author">@comment.AuthorName</strong>
+                      <span class="task-comment__role">@comment.AuthorRole</span>
+                    </div>
+
+                    <div class="d-inline-flex align-items-center gap-2">
+                      <span class="task-comment__time">@comment.RelativeTime</span>
+                      @if (comment.CanDelete)
+                      {
+                        <form asp-controller="Task" asp-action="DeleteComment" method="post" class="d-inline">
+                          <input type="hidden" name="commentId" value="@comment.Id" />
+                          <button type="submit" class="task-comment__delete bg-transparent border-0 p-0" title="Delete comment" aria-label="Delete comment">×</button>
+                        </form>
+                      }
+                    </div>
+                  </div>
+
+                  <p class="task-comment__text mb-0">@comment.Content</p>
+                </div>
+              </article>
+            }
+          </div>
+        }
+
+        <form class="task-composer border bg-white overflow-hidden"
+              asp-controller="Task" asp-action="AddComment" method="post">
+          <input type="hidden" name="taskId" value="@Model.Id" />
+          <textarea id="commentTextarea"
+                    name="content"
+                    class="task-composer__input w-100 border-0 p-3"
+                    rows="3"
+                    placeholder="Write a comment or mention team members with @@..."
+                    required></textarea>
+          <div class="task-composer__foot d-flex align-items-center justify-content-between border-top px-3 py-2">
+            <button type="button"
+                    id="mentionHelperBtn"
+                    class="task-rte__btn border-0 bg-transparent fw-semibold"
+                    data-first-member="@(Model.Assignees.FirstOrDefault()?.FullName ?? Model.ReporterName)"
+                    title="Mention teammate">
+              @@
+            </button>
+            <button type="submit" class="btn btn-dark btn-sm task-composer__submit fw-semibold">
+              Post Comment ›
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- Right Metadata Rail -->
+    <aside class="task-rail bg-white border p-3 d-flex flex-column gap-3" aria-label="Task metadata">
+
+      <!-- Workflow Status & Priority -->
+      <div class="task-rail__block border-bottom pb-3 d-flex flex-column gap-2">
+        <span class="task-rail__label fw-semibold text-uppercase">Workflow Status</span>
+        <div class="row g-2">
+          <div class="col-6">
+            <form asp-controller="Task" asp-action="UpdateStatus" method="post">
+              <input type="hidden" name="id" value="@Model.Id" />
+              <select name="boardColumnId"
+                      class="form-select form-select-sm task-rail__select @statusModifier fw-semibold"
+                      data-auto-submit
+                      disabled="@(!Model.CanChangeStatus)"
+                      title="@(!Model.CanChangeStatus ? "Only the project owner can change workflow status" : "")"
+                      aria-label="Workflow status">
+                @foreach (var col in Model.Columns)
+                {
+                  var prefix = col.Name == "In Progress" ? "● " : col.Name == "Done" ? "✓ " : "";
+                  <option value="@col.Id" selected="@(Model.BoardColumnId == col.Id)">@prefix@col.Name</option>
+                }
+              </select>
+            </form>
+          </div>
+
+          <div class="col-6">
+            <form asp-controller="Task" asp-action="UpdatePriority" method="post">
+              <input type="hidden" name="id" value="@Model.Id" />
+              <select name="priority"
+                      class="form-select form-select-sm task-rail__select @priorityModifier fw-semibold"
+                      data-auto-submit
+                      disabled="@(!Model.CanChangeStatus)"
+                      title="@(!Model.CanChangeStatus ? "Only the project owner can change priority" : "")"
+                      aria-label="Task priority">
+                <option value="Critical" selected="@(Model.Priority == "Critical")">⚑ Critical (P1)</option>
+                <option value="High" selected="@(Model.Priority == "High")">⚑ High (P2)</option>
+                <option value="Medium" selected="@(Model.Priority == "Medium")">Medium (P3)</option>
+                <option value="Low" selected="@(Model.Priority == "Low")">Low (P4)</option>
+              </select>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Assignees -->
+      <div class="task-rail__block border-bottom pb-3 d-flex flex-column gap-2">
+        <div class="d-flex align-items-center justify-content-between">
+          <span class="task-rail__label fw-semibold text-uppercase">Assignees</span>
+          @if (Model.CanManageAssignees && Model.AvailableMembers.Any())
+          {
+            <button type="button" id="toggleAssignFormBtn" class="task-detail-link bg-transparent border-0 p-0 fw-semibold">
+              + Add Assignee
+            </button>
+          }
+        </div>
+
+        @if (!Model.Assignees.Any())
+        {
+          <p class="task-rail__empty mb-0">No one assigned yet.</p>
+        }
+        else
+        {
+          foreach (var person in Model.Assignees)
+          {
+            <div class="task-rail__assignee-card d-flex align-items-center justify-content-between gap-2 border p-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="task-avatar task-avatar--@person.AvatarVariant d-inline-flex align-items-center justify-content-center rounded-circle fw-bold flex-shrink-0">
+                  @person.Initials
+                </span>
+                <div class="lh-sm">
+                  <div class="task-rail__assignee-name fw-bold">@person.FullName</div>
+                  <div class="task-rail__assignee-sub">@person.RoleLabel</div>
+                </div>
+              </div>
+
+              @if (Model.CanManageAssignees)
+              {
+                <form asp-controller="Task" asp-action="RemoveAssignee" method="post">
+                  <input type="hidden" name="taskId" value="@Model.Id" />
+                  <input type="hidden" name="userId" value="@person.UserId" />
+                  <button type="submit" class="task-rail__remove bg-transparent border-0 p-1" title="Remove assignee" aria-label="Remove @person.FullName">×</button>
+                </form>
+              }
+            </div>
+          }
+        }
+
+        @if (Model.CanManageAssignees && Model.AvailableMembers.Any())
+        {
+          <form id="addAssigneeForm"
+                class="d-none d-flex flex-column gap-2 pt-1"
+                asp-controller="Task" asp-action="AddAssignee" method="post">
+            <input type="hidden" name="taskId" value="@Model.Id" />
+            <select name="userId" class="form-select form-select-sm rounded-1" required>
+              @foreach (var m in Model.AvailableMembers)
+              {
+                <option value="@m.Id">@m.FullName</option>
+              }
+            </select>
+            <button type="submit" class="btn btn-dark btn-sm fw-semibold">Assign Member</button>
+          </form>
+        }
+
+        <div class="task-rail__reporter d-flex align-items-center justify-content-between pt-1">
+          <span>Reporter</span>
+          <span class="d-inline-flex align-items-center gap-2 fw-semibold task-rail__reporter-name">
+            <span class="task-avatar task-avatar--xs task-avatar--@Model.ReporterAvatarVariant d-inline-flex align-items-center justify-content-center rounded-circle fw-bold">
+              @Model.ReporterInitials
+            </span>
+            <span>@Model.ReporterName</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Planning & Estimation -->
+      <div class="task-rail__block border-bottom pb-3 d-flex flex-column gap-2">
+        <span class="task-rail__label fw-semibold text-uppercase">Planning &amp; Estimation</span>
+        <div class="d-flex align-items-center justify-content-between task-rail__hours-row fw-semibold">
+          <span>Estimated Hours</span>
+          <span id="railHoursLabel">@((int)Model.EstimatedHours)h</span>
+        </div>
+        <input type="range"
+               id="estimatedHoursRange"
+               class="task-rail__range w-100"
+               min="0"
+               max="60"
+               step="2"
+               value="@((int)Model.EstimatedHours)"
+               data-task-id="@Model.Id"
+               disabled="@(!Model.CanEditTasks)"
+               aria-label="Estimated hours" />
+      </div>
+
+      <!-- Milestones -->
+      <div class="task-rail__block border-bottom pb-3 d-flex flex-column gap-2">
+        <span class="task-rail__label fw-semibold text-uppercase">Milestones</span>
+
+        <div class="d-flex align-items-center justify-content-between task-rail__ms-row">
+          <span class="task-rail__ms-key">Due Date</span>
+          <form asp-controller="Task" asp-action="UpdateDueDate" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="date"
+                   name="dueDate"
+                   class="task-rail__date-input @(Model.IsOverdue ? "task-rail__date-input--overdue" : "") fw-semibold"
+                   value="@(Model.DueDate?.ToString("yyyy-MM-dd") ?? "")"
+                   data-auto-submit
+                   disabled="@(!Model.CanEditTasks)"
+                   aria-label="Due date" />
+          </form>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between task-rail__ms-row">
+          <span class="task-rail__ms-key">Start Date</span>
+          <span class="task-rail__ms-val fw-semibold">
+            @(Model.StartDate.HasValue ? Model.StartDate.Value.ToString("MMM dd, yyyy") : "Not set")
+          </span>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between task-rail__ms-row">
+          <span class="task-rail__ms-key">Created</span>
+          <span class="task-rail__ms-val fw-semibold">@Model.CreatedAt.ToString("MMM dd, HH:mm") UTC</span>
+        </div>
+      </div>
+
+      <!-- Tags & Labels -->
+      <div class="task-rail__block d-flex flex-column gap-2">
+        <div class="d-flex align-items-center justify-content-between">
+          <span class="task-rail__label fw-semibold text-uppercase">Tags &amp; Labels</span>
+          @if (Model.CanManageTags)
+          {
+            <button type="button" id="toggleAddTagBtn" class="task-detail-link bg-transparent border-0 p-0 fw-semibold">
+              + Add
+            </button>
+          }
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          @for (var i = 0; i < Model.Labels.Count; i++)
+          {
+            var tag = Model.Labels[i];
+            <span class="task-rail__tag task-rail__tag--c@(i % 4) d-inline-flex align-items-center gap-1 px-2 py-1 fw-semibold">
+              <span>@tag.Name</span>
+              @if (Model.CanManageTags)
+              {
+                <form asp-controller="Task" asp-action="RemoveTag" method="post" class="d-inline">
+                  <input type="hidden" name="taskId" value="@Model.Id" />
+                  <input type="hidden" name="labelId" value="@tag.LabelId" />
+                  <button type="submit" class="task-rail__tag-remove bg-transparent border-0 p-0" aria-label="Remove @tag.Name">×</button>
+                </form>
+              }
+            </span>
+          }
+        </div>
+
+        @if (Model.CanManageTags)
+        {
+          <form id="addTagForm"
+                class="d-none d-flex gap-2 pt-1"
+                asp-controller="Task" asp-action="AddTag" method="post">
+            <input type="hidden" name="taskId" value="@Model.Id" />
+            <input type="text"
+                   id="newTagInput"
+                   name="tagName"
+                   class="form-control form-control-sm rounded-1"
+                   placeholder="Tag name..."
+                   required
+                   maxlength="40" />
+            <button type="submit" class="btn btn-dark btn-sm fw-semibold">Add</button>
+          </form>
+        }
+      </div>
+    </aside>
+  </div>
+</section>
+
+@if (Model.CanEditTasks)
+{
+  <partial name="_EditTaskModal" model="Model" />
+}
+
+@section Scripts {
+  <script src="~/js/task-details.js" asp-append-version="true"></script>
+}

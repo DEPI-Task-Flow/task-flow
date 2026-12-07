@@ -1,0 +1,56 @@
+﻿@model Taskflow_Model.ViewModels.Projects.CreateProjectVM
+
+<div class="modal fade" id="createProjectModal" tabindex="-1" aria-labelledby="createProjectTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-1">
+      <form asp-controller="Project" asp-action="Create" method="post">
+        <input type="hidden" asp-for="WorkspaceId" />
+
+        <div class="modal-header py-3 px-4">
+          <h2 class="modal-title fs-6 fw-bold" id="createProjectTitle">New Project</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <div class="mb-3">
+            <label asp-for="Name" class="form-label fw-semibold">Project Name</label>
+            <input asp-for="Name" class="form-control rounded-1" placeholder="e.g., Azure Cloud Migration" required />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label asp-for="KeyPrefix" class="form-label fw-semibold">Project Key</label>
+              <input asp-for="KeyPrefix" class="form-control rounded-1 text-uppercase" placeholder="PRJ-CLD-102" required />
+              <span asp-validation-for="KeyPrefix" class="text-danger small"></span>
+            </div>
+            <div class="col-6">
+              <label asp-for="Status" class="form-label fw-semibold">Status</label>
+              <select asp-for="Status" class="form-select rounded-1">
+                <option value="Active">Active</option>
+                <option value="In Review">In Review</option>
+                <option value="Planning">Planning</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label asp-for="Description" class="form-label fw-semibold">Description</label>
+            <textarea asp-for="Description" class="form-control rounded-1" rows="2" placeholder="Brief project summary..."></textarea>
+            <span asp-validation-for="Description" class="text-danger small"></span>
+          </div>
+
+          <div class="mb-0">
+            <label asp-for="EndDate" class="form-label fw-semibold">Target Due Date</label>
+            <input asp-for="EndDate" class="form-control rounded-1" type="date" />
+          </div>
+        </div>
+
+        <div class="modal-footer py-2 px-4">
+          <button class="btn btn-light btn-sm" type="button" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-dark btn-sm fw-semibold" type="submit">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,210 @@
+﻿@model Taskflow_Model.ViewModels.Gantt.GanttChartVM
+@{
+  ViewData["Title"] = $"{Model.Project.Name} — Gantt Chart";
+  ViewData["WorkspaceRole"] = Model.CurrentUserRole ?? "Member";
+  ViewData["ActiveWorkspaceId"] = Model.Workspace.Id;
+  ViewData["ActiveProjectTab"] = "Gantt";
+}
+
+@section Styles {
+  <link rel="stylesheet" href="~/css/kanban.css" asp-append-version="true" />
+  <link rel="stylesheet" href="~/css/gantt.css" asp-append-version="true" />
+}
+
+<partial name="_ProjectHeader" model="Model.Project" />
+
+<section id="ganttPanel"
+         class="gantt-panel bg-white px-3 px-md-4 py-3 d-flex flex-column gap-3"
+         data-reschedule-url="@Url.Action("RescheduleTask", "Gantt")"
+         data-can-edit="@Model.CanDragDrop.ToString().ToLowerInvariant()"
+         data-today-iso="@Model.TodayIso"
+         data-window-start-iso="@Model.DefaultWindowStartIso">
+
+  <form id="ganttAntiForgeryForm" class="d-none">
+    @Html.AntiForgeryToken()
+  </form>
+
+  @if (TempData["Success"] is string successMsg)
+  {
+    <div class="alert alert-success fade show d-flex align-items-center justify-content-between gap-2 py-2 px-3 mb-0 rounded-1 gantt-panel__alert" role="alert">
+      <span>@successMsg</span>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  }
+
+  @if (TempData["Error"] is string errorMsg)
+  {
+    <div class="alert alert-danger fade show d-flex align-items-center justify-content-between gap-2 py-2 px-3 mb-0 rounded-1 gantt-panel__alert" role="alert">
+      <span>@errorMsg</span>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  }
+
+  <!-- Gantt Toolbar -->
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <!-- Time Scale Switcher -->
+      <div class="gantt-scale d-inline-flex align-items-center bg-white border overflow-hidden" role="group" aria-label="Timeline scale">
+        <button type="button" class="gantt-scale__btn border-0 bg-transparent px-3" data-gantt-scale="day">Day</button>
+        <button type="button" class="gantt-scale__btn gantt-scale__btn--active border-0 px-3 fw-semibold" data-gantt-scale="week">Week</button>
+        <button type="button" class="gantt-scale__btn border-0 bg-transparent px-3" data-gantt-scale="month">Month</button>
+        <button type="button" class="gantt-scale__btn border-0 bg-transparent px-3" data-gantt-scale="quarter">Quarter</button>
+      </div>
+
+      <!-- Jump to Today -->
+      <button type="button" id="ganttTodayBtn" class="btn btn-sm gantt-control-btn d-inline-flex align-items-center gap-2 fw-semibold">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <rect x="8" y="14" width="3" height="3" fill="currentColor" stroke="none" />
+        </svg>
+        <span>Today</span>
+      </button>
+
+      <!-- Date Range Navigation -->
+      <div class="gantt-range d-inline-flex align-items-center bg-white border" aria-label="Date range navigation">
+        <button type="button" id="ganttPrevRange" class="gantt-range__arrow border-0 bg-transparent d-inline-flex align-items-center justify-content-center" aria-label="Previous date range">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <span id="ganttRangeLabel" class="gantt-range__label px-2 fw-semibold"></span>
+        <button type="button" id="ganttNextRange" class="gantt-range__arrow border-0 bg-transparent d-inline-flex align-items-center justify-content-center" aria-label="Next date range">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Assignee Filter (Server-backed) -->
+      <form id="ganttFilterForm" asp-controller="Gantt" asp-action="Index" method="get" class="d-inline-block">
+        <input type="hidden" name="projectId" value="@Model.Project.Id" />
+        <select name="assignee"
+                class="form-select form-select-sm gantt-assignee-select"
+                data-auto-submit
+                aria-label="Filter timeline by assignee">
+          <option value="All" selected="@(Model.AssigneeFilter == "All")">Assignee: All</option>
+          @foreach (var member in Model.WorkspaceMembers)
+          {
+            <option value="@member.Id" selected="@(Model.AssigneeFilter == member.Id)">@member.FullName</option>
+          }
+        </select>
+      </form>
+
+      <!-- Critical Path Toggle -->
+      <button type="button"
+              id="ganttCriticalBtn"
+              class="btn btn-sm gantt-control-btn gantt-critical-btn gantt-critical-btn--active d-inline-flex align-items-center gap-2 fw-semibold"
+              aria-pressed="true">
+        <span class="gantt-critical-btn__check d-inline-flex align-items-center justify-content-center flex-shrink-0" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </span>
+        <span>Critical Path</span>
+        <span id="ganttCriticalPill" class="gantt-critical-btn__pill px-1 fw-bold">Active</span>
+      </button>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button type="button"
+              id="ganttToggleWbsBtn"
+              class="btn btn-sm gantt-tool-btn d-inline-flex align-items-center justify-content-center"
+              title="Toggle WBS panel"
+              aria-label="Toggle WBS panel"
+              aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <line x1="9" y1="3" x2="9" y2="21" />
+        </svg>
+      </button>
+
+      <button type="button"
+              id="ganttFullscreenBtn"
+              class="btn btn-sm gantt-tool-btn d-inline-flex align-items-center justify-content-center"
+              title="Toggle fullscreen view"
+              aria-label="Toggle fullscreen view"
+              aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      </button>
+
+      @if (Model.CanEditTasks)
+      {
+        <button type="button"
+                class="btn btn-dark btn-sm gantt-add-btn fw-semibold text-nowrap"
+                data-bs-toggle="modal"
+                data-bs-target="#ganttAddTaskModal">
+          + Add Task <span aria-hidden="true">›</span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Mobile View Mode Switcher (Phones <= 767px) -->
+  <div id="ganttMobileSwitch" class="gantt-mobile-switch align-items-center justify-content-between gap-2 border p-2">
+    <span class="gantt-mobile-switch__hint fw-semibold">Mobile View:</span>
+    <div class="gantt-scale d-inline-flex align-items-center bg-white border overflow-hidden" role="group" aria-label="Mobile timeline layout">
+      <button type="button" class="gantt-scale__btn gantt-scale__btn--active border-0 px-2 fw-semibold" data-gantt-mobile-mode="split" aria-pressed="true">Split</button>
+      <button type="button" class="gantt-scale__btn border-0 bg-transparent px-2" data-gantt-mobile-mode="graph" aria-pressed="false">Graph Only</button>
+      <button type="button" class="gantt-scale__btn border-0 bg-transparent px-2" data-gantt-mobile-mode="wbs" aria-pressed="false">Task List</button>
+    </div>
+  </div>
+
+  <!-- Unified Gantt Chart Frame -->
+  <div class="gantt-frame border bg-white overflow-hidden d-flex flex-column">
+    <div id="ganttSplit" class="gantt-split d-flex align-items-stretch w-100"></div>
+
+    <!-- Footer Legend -->
+    <div class="gantt-legend d-flex flex-wrap align-items-center gap-3 border-top px-3 py-2" aria-label="Gantt chart legend">
+      <span class="gantt-legend__heading fw-bold text-uppercase">Legend:</span>
+
+      <span class="gantt-legend__item d-inline-flex align-items-center gap-2">
+        <span class="gantt-legend__swatch gantt-legend__swatch--completed"></span>
+        <span>Completed</span>
+      </span>
+
+      <span class="gantt-legend__item d-inline-flex align-items-center gap-2">
+        <span class="gantt-legend__swatch gantt-legend__swatch--progress"></span>
+        <span>In Progress</span>
+      </span>
+
+      <span class="gantt-legend__item gantt-legend__item--critical d-inline-flex align-items-center gap-2 fw-semibold">
+        <span class="gantt-legend__swatch gantt-legend__swatch--critical"></span>
+        <span>Critical Path</span>
+      </span>
+
+      <span class="gantt-legend__item d-inline-flex align-items-center gap-2">
+        <span class="gantt-legend__diamond"></span>
+        <span>Milestone</span>
+      </span>
+
+      <span class="gantt-legend__item d-inline-flex align-items-center gap-2">
+        <span class="gantt-legend__swatch gantt-legend__swatch--planned"></span>
+        <span>Planned</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- Floating Tooltip & Status Toast -->
+<div id="ganttTooltip" class="gantt-tooltip shadow-sm" hidden></div>
+<div id="ganttToast" class="gantt-toast shadow-sm" role="status" aria-live="polite" hidden></div>
+
+<!-- Initial Server Data Payload -->
+<script id="ganttInitialData" type="application/json">@Html.Raw(Model.PhasesJson)</script>
+
+@if (Model.CanEditTasks)
+{
+  <partial name="_GanttAddTaskModal" model="Model" />
+}
+
+@section Scripts {
+  <script src="~/js/gantt.js" asp-append-version="true"></script>
+}
