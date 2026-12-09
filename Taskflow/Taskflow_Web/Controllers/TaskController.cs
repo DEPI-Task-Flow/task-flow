@@ -101,7 +101,8 @@ namespace Taskflow_Web.Controllers
                 ? $"Updated {FormatRelativeTime(lastComment.CreatedAt, now)} by {lastComment.Author?.FullName ?? "Team"}"
                 : $"Created {FormatRelativeTime(task.CreatedAt, now)} by {task.CreatedBy?.FullName ?? "Owner"}";
 
-            var isProjectOwner = membership.Role == "Owner" || task.Project.CreatedById == currentUserId;
+            var isOwner = membership.Role == "Owner";
+            var isOwnerOrAdmin = isOwner || membership.Role == "Admin";
 
             var vm = new TaskDetailVM
             {
@@ -146,8 +147,9 @@ namespace Taskflow_Web.Controllers
                     })
                     .ToList(),
                 CurrentUserRole = membership.Role,
-                CanChangeStatus = isProjectOwner,
-                CanEditDescription = isProjectOwner || membership.Role == "Admin"
+                CanChangeStatus = isOwnerOrAdmin,
+                CanChangePriority = isOwner,
+                CanEditDescription = isOwnerOrAdmin
             };
 
             return View(vm);
@@ -163,7 +165,7 @@ namespace Taskflow_Web.Controllers
                 tracked: true);
 
             if (task == null) return NotFound();
-            if (!await CanEditDescriptionAsync(task.Project)) return Forbid();
+            if (!await IsOwnerOrAdminAsync(task.Project.WorkspaceId)) return Forbid();
 
             task.Description = description?.Trim();
             await _unitOfWork.SaveAsync();
@@ -182,7 +184,7 @@ namespace Taskflow_Web.Controllers
                 tracked: true);
 
             if (task == null) return NotFound();
-            if (!await IsProjectOwnerAsync(task.Project)) return Forbid();
+            if (!await IsOwnerOrAdminAsync(task.Project.WorkspaceId)) return Forbid();
 
             var column = await _unitOfWork.BoardColumns.GetAsync(
                 c => c.Id == boardColumnId,
@@ -212,7 +214,7 @@ namespace Taskflow_Web.Controllers
                 tracked: true);
 
             if (task == null) return NotFound();
-            if (!await IsProjectOwnerAsync(task.Project)) return Forbid();
+            if (!await IsOwnerAsync(task.Project.WorkspaceId)) return Forbid();
 
             if (!ValidPriorities.Contains(priority))
             {
@@ -282,7 +284,7 @@ namespace Taskflow_Web.Controllers
                 return RedirectToAction(nameof(Details), new { id = model.Id });
             }
 
-            if (await IsProjectOwnerAsync(task.Project))
+            if (await IsOwnerOrAdminAsync(task.Project.WorkspaceId))
             {
                 var column = await _unitOfWork.BoardColumns.GetAsync(
                     c => c.Id == model.BoardColumnId,
@@ -293,11 +295,11 @@ namespace Taskflow_Web.Controllers
                     task.BoardColumnId = column.Id;
                     task.Status = column.Name;
                 }
+            }
 
-                if (ValidPriorities.Contains(model.Priority))
-                {
-                    task.Priority = model.Priority;
-                }
+            if (await IsOwnerAsync(task.Project.WorkspaceId) && ValidPriorities.Contains(model.Priority))
+            {
+                task.Priority = model.Priority;
             }
 
             task.Title = model.Title.Trim();
@@ -403,7 +405,7 @@ namespace Taskflow_Web.Controllers
                 includeProperties: "Project");
 
             if (task == null) return NotFound();
-            if (!await CanManageAssigneesAsync(task.Project.WorkspaceId)) return Forbid();
+            if (!await IsOwnerOrAdminAsync(task.Project.WorkspaceId)) return Forbid();
 
             var isMember = await _unitOfWork.WorkspaceMembers.AnyAsync(
                 wm => wm.WorkspaceId == task.Project.WorkspaceId &&
@@ -462,7 +464,7 @@ namespace Taskflow_Web.Controllers
                 tracked: true);
 
             if (assignment == null) return NotFound();
-            if (!await CanManageAssigneesAsync(assignment.TaskItem.Project.WorkspaceId)) return Forbid();
+            if (!await IsOwnerOrAdminAsync(assignment.TaskItem.Project.WorkspaceId)) return Forbid();
 
             _unitOfWork.TaskAssignments.Remove(assignment);
             await _unitOfWork.SaveAsync();
@@ -480,7 +482,7 @@ namespace Taskflow_Web.Controllers
                 includeProperties: "Project");
 
             if (task == null) return NotFound();
-            if (!await CanManageTagsAsync(task.Project.WorkspaceId)) return Forbid();
+            if (!await IsOwnerOrAdminAsync(task.Project.WorkspaceId)) return Forbid();
 
             var cleanName = tagName?.Trim();
             if (string.IsNullOrWhiteSpace(cleanName))
@@ -533,7 +535,7 @@ namespace Taskflow_Web.Controllers
                 tracked: true);
 
             if (taskLabel == null) return NotFound();
-            if (!await CanManageTagsAsync(taskLabel.TaskItem.Project.WorkspaceId)) return Forbid();
+            if (!await IsOwnerOrAdminAsync(taskLabel.TaskItem.Project.WorkspaceId)) return Forbid();
 
             _unitOfWork.TaskLabels.Remove(taskLabel);
             await _unitOfWork.SaveAsync();
@@ -669,7 +671,7 @@ namespace Taskflow_Web.Controllers
             return membership != null && membership.Role != "Viewer";
         }
 
-        private async Task<bool> CanManageAssigneesAsync(int workspaceId)
+        private async Task<bool> IsOwnerOrAdminAsync(int workspaceId)
         {
             var userId = _userManager.GetUserId(User);
             var membership = await _unitOfWork.WorkspaceMembers.GetAsync(
@@ -680,7 +682,7 @@ namespace Taskflow_Web.Controllers
             return membership != null && (membership.Role == "Owner" || membership.Role == "Admin");
         }
 
-        private async Task<bool> CanManageTagsAsync(int workspaceId)
+        private async Task<bool> IsOwnerAsync(int workspaceId)
         {
             var userId = _userManager.GetUserId(User);
             var membership = await _unitOfWork.WorkspaceMembers.GetAsync(
@@ -688,30 +690,7 @@ namespace Taskflow_Web.Controllers
                       wm.UserId == userId &&
                       wm.InvitationStatus == "Active");
 
-            return membership != null && (membership.Role == "Owner" || membership.Role == "Admin");
-        }
-
-        private async Task<bool> IsProjectOwnerAsync(Project project)
-        {
-            var userId = _userManager.GetUserId(User);
-            var membership = await _unitOfWork.WorkspaceMembers.GetAsync(
-                wm => wm.WorkspaceId == project.WorkspaceId &&
-                      wm.UserId == userId &&
-                      wm.InvitationStatus == "Active");
-
-            return membership != null && (membership.Role == "Owner" || project.CreatedById == userId);
-        }
-
-        private async Task<bool> CanEditDescriptionAsync(Project project)
-        {
-            var userId = _userManager.GetUserId(User);
-            var membership = await _unitOfWork.WorkspaceMembers.GetAsync(
-                wm => wm.WorkspaceId == project.WorkspaceId &&
-                      wm.UserId == userId &&
-                      wm.InvitationStatus == "Active");
-
-            return membership != null &&
-                   (membership.Role == "Owner" || membership.Role == "Admin" || project.CreatedById == userId);
+            return membership != null && membership.Role == "Owner";
         }
 
         private static string GetInitials(string fullName)

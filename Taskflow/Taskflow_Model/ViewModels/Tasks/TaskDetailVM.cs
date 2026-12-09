@@ -39,6 +39,7 @@ namespace Taskflow_Model.ViewModels.Tasks
         public bool CanManageAssignees => CurrentUserRole == "Owner" || CurrentUserRole == "Admin";
         public bool CanManageTags => CurrentUserRole == "Owner" || CurrentUserRole == "Admin";
         public bool CanChangeStatus { get; set; }
+        public bool CanChangePriority { get; set; }
         public bool CanEditDescription { get; set; }
 
         public int SubtasksDone => Subtasks.Count(s => s.IsCompleted);

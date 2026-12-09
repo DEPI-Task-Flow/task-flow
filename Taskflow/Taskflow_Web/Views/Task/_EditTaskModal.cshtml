@@ -8,6 +8,9 @@
         @if (!Model.CanChangeStatus)
         {
           <input type="hidden" name="BoardColumnId" value="@Model.BoardColumnId" />
+        }
+        @if (!Model.CanChangePriority)
+        {
           <input type="hidden" name="Priority" value="@Model.Priority" />
         }
 
@@ -38,7 +41,7 @@
             <div class="col-6">
               <label for="editTaskPriority" class="form-label fw-semibold">Priority</label>
               <select id="editTaskPriority" name="Priority" class="form-select rounded-1"
-                      disabled="@(!Model.CanChangeStatus)">
+                      disabled="@(!Model.CanChangePriority)">
                 <option value="Critical" selected="@(Model.Priority == "Critical")">Critical</option>
                 <option value="High" selected="@(Model.Priority == "High")">High</option>
                 <option value="Medium" selected="@(Model.Priority == "Medium")">Medium</option>

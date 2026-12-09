@@ -433,7 +433,7 @@
                       class="form-select form-select-sm task-rail__select @statusModifier fw-semibold"
                       data-auto-submit
                       disabled="@(!Model.CanChangeStatus)"
-                      title="@(!Model.CanChangeStatus ? "Only the project owner can change workflow status" : "")"
+                      title="@(!Model.CanChangeStatus ? "Only workspace owners and admins can change workflow status" : "")"
                       aria-label="Workflow status">
                 @foreach (var col in Model.Columns)
                 {
@@ -450,8 +450,8 @@
               <select name="priority"
                       class="form-select form-select-sm task-rail__select @priorityModifier fw-semibold"
                       data-auto-submit
-                      disabled="@(!Model.CanChangeStatus)"
-                      title="@(!Model.CanChangeStatus ? "Only the project owner can change priority" : "")"
+                      disabled="@(!Model.CanChangePriority)"
+                      title="@(!Model.CanChangePriority ? "Only the project owner can change priority" : "")"
                       aria-label="Task priority">
                 <option value="Critical" selected="@(Model.Priority == "Critical")">⚑ Critical (P1)</option>
                 <option value="High" selected="@(Model.Priority == "High")">⚑ High (P2)</option>

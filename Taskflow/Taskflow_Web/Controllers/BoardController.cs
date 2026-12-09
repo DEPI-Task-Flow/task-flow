@@ -335,14 +335,10 @@ namespace Taskflow_Web.Controllers
 
             if (task == null) return NotFound();
 
-            var currentUserId = _userManager.GetUserId(User);
             var membership = await GetActiveMembershipAsync(task.Project.WorkspaceId);
             if (membership == null) return Forbid();
 
-            var canDragDrop = membership.Role == "Owner" ||
-                              membership.Role == "Admin" ||
-                              task.Project.CreatedById == currentUserId;
-
+            var canDragDrop = membership.Role == "Owner" || membership.Role == "Admin";
             if (!canDragDrop) return Forbid();
 
             var targetColumn = await _unitOfWork.BoardColumns.GetAsync(
