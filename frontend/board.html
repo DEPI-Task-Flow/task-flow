@@ -1,0 +1,1275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud Infrastructure Migration — Board — TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/kanban.css" />
+  </head>
+  <body class="app-body">
+    <!-- Global Topbar -->
+    <header
+      class="app-topbar bg-white border-bottom px-3 d-flex align-items-center justify-content-between"
+    >
+      <div class="d-flex align-items-center gap-2">
+        <button
+          type="button"
+          class="btn btn-light btn-sm d-md-none app-topbar__menu-btn"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#workspaceSidebar"
+          aria-controls="workspaceSidebar"
+          aria-label="Toggle workspace navigation"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <a
+          class="app-topbar__brand d-inline-flex align-items-center gap-2 text-decoration-none"
+          href="workspace.html"
+          aria-label="TaskFlow Home"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect
+              x="1.5"
+              y="1.5"
+              width="7"
+              height="7"
+              rx="1.2"
+              fill="#0067B8"
+            />
+            <rect
+              x="11.5"
+              y="1.5"
+              width="7"
+              height="7"
+              rx="1.2"
+              fill="#111111"
+            />
+            <rect
+              x="1.5"
+              y="11.5"
+              width="7"
+              height="7"
+              rx="1.2"
+              fill="#111111"
+            />
+            <rect
+              x="11.5"
+              y="11.5"
+              width="7"
+              height="7"
+              rx="1.2"
+              fill="#0067B8"
+            />
+          </svg>
+          <span class="app-topbar__brand-text fw-bold">TaskFlow</span>
+        </a>
+
+        <span
+          class="app-topbar__divider mx-2 d-none d-sm-inline-block"
+          aria-hidden="true"
+        ></span>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a
+          class="app-topbar__icon-link position-relative d-inline-flex align-items-center justify-content-center text-decoration-none"
+          href="notifications.html"
+          aria-label="Notifications (3 unread)"
+          title="3 unread notifications"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none" />
+          </svg>
+          <span
+            class="app-topbar__notif-dot position-absolute rounded-circle border border-white"
+            style="
+              top: 2px;
+              right: 2px;
+              width: 8px;
+              height: 8px;
+              background-color: #0067b8;
+            "
+            aria-hidden="true"
+          ></span>
+        </a>
+
+        <span class="app-topbar__divider mx-1" aria-hidden="true"></span>
+
+        <div class="dropdown">
+          <button
+            type="button"
+            class="app-topbar__user-btn bg-transparent border-0 d-inline-flex align-items-center gap-2 p-0 text-start"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <span
+              class="app-topbar__avatar d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
+              aria-hidden="true"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 19.5c.4-3.2 3-5.2 7-5.2s6.6 2 7 5.2H5Z" />
+              </svg>
+            </span>
+            <span class="d-flex flex-column lh-1">
+              <span class="app-topbar__user-name fw-medium">Alex Rivera</span>
+              <span class="app-topbar__user-role">Owner</span>
+            </span>
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm rounded-1">
+            <li>
+              <a class="dropdown-item" href="notifications.html"
+                >Notifications (3)</a
+              >
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <a class="dropdown-item text-danger" href="login.html"
+                >Sign out</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace Shell -->
+    <div class="app-shell d-flex">
+      <aside
+        class="offcanvas-md offcanvas-start app-sidebar border-end"
+        tabindex="-1"
+        id="workspaceSidebar"
+        aria-labelledby="workspaceSidebarLabel"
+      >
+        <div class="offcanvas-header d-md-none border-bottom py-2 px-3">
+          <h2
+            id="workspaceSidebarLabel"
+            class="offcanvas-title fs-6 fw-bold mb-0"
+          >
+            Workspace
+          </h2>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="offcanvas-body p-0 d-flex flex-column">
+          <div
+            class="app-sidebar__label fw-semibold text-uppercase px-3 pt-3 pb-2"
+          >
+            Workspace
+          </div>
+          <nav
+            class="nav flex-column app-sidebar__nav"
+            aria-label="Workspace navigation"
+          >
+            <a
+              class="nav-link app-sidebar__link app-sidebar__link--active fw-bold bg-white px-3 py-2"
+              href="workspace.html"
+              aria-current="page"
+              >Projects</a
+            >
+            <a class="nav-link app-sidebar__link px-3 py-2" href="team.html"
+              >Team</a
+            >
+          </nav>
+        </div>
+      </aside>
+
+      <main class="app-main flex-grow-1" role="main">
+        <!-- Project Sub-Header -->
+        <header class="project-header bg-white border-bottom px-3 px-md-4 pt-3">
+          <nav class="project-header__crumbs mb-2" aria-label="Breadcrumb">
+            <a
+              class="project-header__crumb-link text-decoration-none"
+              href="workspace.html"
+              >Engineering Workspace</a
+            >
+            <span class="mx-1" aria-hidden="true">›</span>
+            <a
+              class="project-header__crumb-link text-decoration-none"
+              href="workspace.html"
+              >Projects</a
+            >
+            <span class="mx-1" aria-hidden="true">›</span>
+            <span class="project-header__crumb-current fw-semibold"
+              >PRJ-DESIGN-1</span
+            >
+          </nav>
+
+          <div
+            class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3"
+          >
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="project-header__title fw-bold mb-0">
+                Design System &amp; Core UI
+              </h1>
+              <span class="project-header__key border px-2 py-1 fw-semibold"
+                >PRJ-DESIGN-1</span
+              >
+              <span class="project-header__status px-2 py-1 fw-semibold"
+                >Active</span
+              >
+            </div>
+          </div>
+
+          <nav
+            class="project-tabs d-flex align-items-center gap-4"
+            aria-label="Project views"
+          >
+            <a
+              class="project-tabs__link project-tabs__link--active fw-semibold text-decoration-none pb-2"
+              href="board.html"
+              aria-current="page"
+              >Kanban Board</a
+            >
+            <a
+              class="project-tabs__link text-decoration-none pb-2"
+              href="gantt.html"
+              >Gantt Chart</a
+            >
+            <a
+              class="project-tabs__link text-decoration-none pb-2"
+              href="analytics.html"
+              >Analytics</a
+            >
+          </nav>
+        </header>
+
+        <!-- Kanban Board Workspace -->
+        <section
+          id="kanbanBoardSection"
+          class="kanban-page px-3 px-md-4 py-3 d-flex flex-column gap-3"
+          data-can-drag="true"
+          data-project-key="PRJ-DESIGN-1"
+        >
+          <!-- Filter & Action Toolbar -->
+          <div
+            class="kanban-toolbar d-flex flex-wrap align-items-center justify-content-between gap-2"
+          >
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <div class="kanban-search position-relative">
+                <input
+                  type="search"
+                  id="kanbanSearchInput"
+                  class="form-control form-control-sm kanban-search__input rounded-1"
+                  placeholder="Search tasks, keys, or tags..."
+                  aria-label="Search board tasks"
+                />
+              </div>
+
+              <select
+                id="kanbanPriorityFilter"
+                class="form-select form-select-sm kanban-toolbar__select rounded-1"
+                aria-label="Filter by priority"
+              >
+                <option value="All" selected>Priority: All</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+
+              <select
+                id="kanbanAssigneeFilter"
+                class="form-select form-select-sm kanban-toolbar__select rounded-1"
+                aria-label="Filter by assignee"
+              >
+                <option value="All" selected>Assignee: All</option>
+                <option value="AS">Alex Smith</option>
+                <option value="SM">Sara Mansour</option>
+                <option value="OK">Omar Khaled</option>
+              </select>
+
+              <button
+                type="button"
+                id="kanbanOnlyMineBtn"
+                class="btn btn-sm btn-light border rounded-1 kanban-toolbar__toggle"
+                aria-pressed="false"
+              >
+                Only My Tasks
+              </button>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              <span class="kanban-toolbar__count" id="kanbanVisibleCount"
+                >Showing 6 of 6 tasks</span
+              >
+              <button
+                type="button"
+                class="btn btn-dark btn-sm fw-semibold rounded-1"
+                data-open-create-modal="1"
+              >
+                + New Task <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kanban Columns Grid -->
+          <div class="kanban-columns" id="kanbanColumns">
+            <!-- Column: To Do -->
+            <section
+              class="kanban-col d-flex flex-column"
+              data-column-id="1"
+              data-column-name="To Do"
+              aria-label="To Do column"
+            >
+              <header
+                class="kanban-col__head d-flex align-items-center justify-content-between"
+              >
+                <div class="d-inline-flex align-items-center gap-2">
+                  <h2 class="kanban-col__title fw-bold mb-0">To Do</h2>
+                  <span
+                    class="kanban-col__count d-inline-flex align-items-center justify-content-center"
+                    data-col-count
+                    >3</span
+                  >
+                </div>
+                <div
+                  class="kanban-col__actions d-inline-flex align-items-center gap-1"
+                >
+                  <button
+                    type="button"
+                    class="kanban-col__action-btn d-inline-flex align-items-center justify-content-center"
+                    data-open-create-modal="1"
+                    title="Add card to To Do"
+                    aria-label="Add card to To Do"
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                  <div class="dropdown">
+                    <button
+                      type="button"
+                      class="kanban-col__action-btn d-inline-flex align-items-center justify-content-center"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                      aria-label="To Do column options"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <circle cx="5" cy="12" r="1.6" />
+                        <circle cx="12" cy="12" r="1.6" />
+                        <circle cx="19" cy="12" r="1.6" />
+                      </svg>
+                    </button>
+                    <ul
+                      class="dropdown-menu dropdown-menu-end shadow-sm rounded-1"
+                    >
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-open-create-modal="1"
+                        >
+                          Add card
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-sort-col="1"
+                          data-sort-by="priority"
+                        >
+                          Sort by priority
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-sort-col="1"
+                          data-sort-by="id"
+                        >
+                          Sort by key
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </header>
+
+              <div
+                class="kanban-col__body d-flex flex-column flex-grow-1"
+                data-dropzone="1"
+              >
+                <article
+                  class="kanban-card"
+                  draggable="true"
+                  data-task-id="3"
+                  data-priority="High"
+                  data-assignee=""
+                  data-search="PRJ-DESIGN-1-3 Design Register page"
+                >
+                  <div
+                    class="kanban-card__top d-flex align-items-center justify-content-between gap-2"
+                  >
+                    <span class="kanban-card__key">PRJ-DESIGN-1-3</span>
+                    <span class="kanban-badge kanban-badge--high">High</span>
+                  </div>
+                  <a
+                    class="kanban-card__title text-decoration-none"
+                    href="task-details.html"
+                  >
+                    Design Register page
+                  </a>
+                  <div class="kanban-card__divider"></div>
+                </article>
+
+                <article
+                  class="kanban-card"
+                  draggable="true"
+                  data-task-id="6"
+                  data-priority="Medium"
+                  data-assignee=""
+                  data-search="PRJ-DESIGN-1-6 Hi people"
+                >
+                  <div
+                    class="kanban-card__top d-flex align-items-center justify-content-between gap-2"
+                  >
+                    <span class="kanban-card__key">PRJ-DESIGN-1-6</span>
+                    <span class="kanban-badge kanban-badge--medium"
+                      >Medium</span
+                    >
+                  </div>
+                  <a
+                    class="kanban-card__title text-decoration-none"
+                    href="task-details.html"
+                  >
+                    Hi people
+                  </a>
+                  <div class="kanban-card__divider"></div>
+                </article>
+
+                <article
+                  class="kanban-card"
+                  draggable="true"
+                  data-task-id="10"
+                  data-priority="Critical"
+                  data-assignee="AS"
+                  data-search="PRJ-DESIGN-1-10 Design a building Civil Engineering"
+                >
+                  <div
+                    class="kanban-card__top d-flex align-items-center justify-content-between gap-2"
+                  >
+                    <span class="kanban-card__key">PRJ-DESIGN-1-10</span>
+                    <span class="kanban-badge kanban-badge--critical"
+                      >Critical</span
+                    >
+                  </div>
+                  <a
+                    class="kanban-card__title text-decoration-none"
+                    href="task-details.html"
+                  >
+                    Design a building
+                  </a>
+                  <div class="kanban-card__tags d-flex flex-wrap gap-2">
+                    <span class="kanban-tag">Civil Engineering</span>
+                  </div>
+                  <footer
+                    class="kanban-card__foot d-flex align-items-center justify-content-between"
+                  >
+                    <div
+                      class="kanban-card__meta d-inline-flex align-items-center gap-2"
+                    >
+                      <span
+                        class="kanban-card__due d-inline-flex align-items-center gap-1"
+                        title="Due date"
+                      >
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="3" y="4" width="18" height="18" rx="2" />
+                          <line x1="16" y1="2" x2="16" y2="6" />
+                          <line x1="8" y1="2" x2="8" y2="6" />
+                          <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        <span>Dec 31</span>
+                      </span>
+                    </div>
+                    <span
+                      class="kanban-avatar kanban-avatar--blue d-inline-flex align-items-center justify-content-center rounded-circle fw-bold"
+                      title="Alex Smith"
+                      >AS</span
+                    >
+                  </footer>
+                </article>
+              </div>
+
+              <footer class="kanban-col__foot">
+                <button
+                  type="button"
+                  class="kanban-add-card-btn w-100"
+                  data-open-create-modal="1"
+                >
+                  + Add card
+                </button>
+              </footer>
+            </section>
+
+            <!-- Column: In Progress -->
+            <section
+              class="kanban-col d-flex flex-column"
+              data-column-id="2"
+              data-column-name="In Progress"
+              aria-label="In Progress column"
+            >
+              <header
+                class="kanban-col__head d-flex align-items-center justify-content-between"
+              >
+                <div class="d-inline-flex align-items-center gap-2">
+                  <h2 class="kanban-col__title fw-bold mb-0">In Progress</h2>
+                  <span
+                    class="kanban-col__count d-inline-flex align-items-center justify-content-center"
+                    data-col-count
+                    >1</span
+                  >
+                </div>
+                <div
+                  class="kanban-col__actions d-inline-flex align-items-center gap-1"
+                >
+                  <button
+                    type="button"
+                    class="kanban-col__action-btn d-inline-flex align-items-center justify-content-center"
+                    data-open-create-modal="2"
+                    title="Add card to In Progress"
+                    aria-label="Add card to In Progress"
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                  <div class="dropdown">
+                    <button
+                      type="button"
+                      class="kanban-col__action-btn d-inline-flex align-items-center justify-content-center"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                      aria-label="In Progress column options"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <circle cx="5" cy="12" r="1.6" />
+                        <circle cx="12" cy="12" r="1.6" />
+                        <circle cx="19" cy="12" r="1.6" />
+                      </svg>
+                    </button>
+                    <ul
+                      class="dropdown-menu dropdown-menu-end shadow-sm rounded-1"
+                    >
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-open-create-modal="2"
+                        >
+                          Add card
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-sort-col="2"
+                          data-sort-by="priority"
+                        >
+                          Sort by priority
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-sort-col="2"
+                          data-sort-by="id"
+                        >
+                          Sort by key
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </header>
+
+              <div
+                class="kanban-col__body d-flex flex-column flex-grow-1"
+                data-dropzone="2"
+              >
+                <article
+                  class="kanban-card"
+                  draggable="true"
+                  data-task-id="11"
+                  data-priority="High"
+                  data-assignee="SM"
+                  data-search="PRJ-DESIGN-1-11 Implement Responsive Navigation Shell Frontend"
+                >
+                  <div
+                    class="kanban-card__top d-flex align-items-center justify-content-between gap-2"
+                  >
+                    <span class="kanban-card__key">PRJ-DESIGN-1-11</span>
+                    <span class="kanban-badge kanban-badge--high">High</span>
+                  </div>
+                  <a
+                    class="kanban-card__title text-decoration-none"
+                    href="task-details.html"
+                  >
+                    Implement Responsive Navigation Shell
+                  </a>
+                  <div class="kanban-card__tags d-flex flex-wrap gap-2">
+                    <span class="kanban-tag">Frontend</span>
+                  </div>
+                  <footer
+                    class="kanban-card__foot d-flex align-items-center justify-content-between"
+                  >
+                    <div
+                      class="kanban-card__meta d-inline-flex align-items-center gap-2"
+                    >
+                      <span
+                        class="kanban-card__due d-inline-flex align-items-center gap-1"
+                        title="Due date"
+                      >
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="3" y="4" width="18" height="18" rx="2" />
+                          <line x1="16" y1="2" x2="16" y2="6" />
+                          <line x1="8" y1="2" x2="8" y2="6" />
+                          <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        <span>Dec 14</span>
+                      </span>
+                    </div>
+                    <span
+                      class="kanban-avatar kanban-avatar--blue d-inline-flex align-items-center justify-content-center rounded-circle fw-bold"
+                      title="Sara Mansour"
+                      >SM</span
+                    >
+                  </footer>
+                </article>
+              </div>
+
+              <footer class="kanban-col__foot">
+                <button
+                  type="button"
+                  class="kanban-add-card-btn w-100"
+                  data-open-create-modal="2"
+                >
+                  + Add card
+                </button>
+              </footer>
+            </section>
+
+            <!-- Column: In Review -->
+            <section
+              class="kanban-col d-flex flex-column"
+              data-column-id="3"
+              data-column-name="In Review"
+              aria-label="In Review column"
+            >
+              <header
+                class="kanban-col__head d-flex align-items-center justify-content-between"
+              >
+                <div class="d-inline-flex align-items-center gap-2">
+                  <h2 class="kanban-col__title fw-bold mb-0">In Review</h2>
+                  <span
+                    class="kanban-col__count d-inline-flex align-items-center justify-content-center"
+                    data-col-count
+                    >1</span
+                  >
+                </div>
+                <div
+                  class="kanban-col__actions d-inline-flex align-items-center gap-1"
+                >
+                  <button
+                    type="button"
+                    class="kanban-col__action-btn d-inline-flex align-items-center justify-content-center"
+                    data-open-create-modal="3"
+                    title="Add card to In Review"
+                    aria-label="Add card to In Review"
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                  <div class="dropdown">
+                    <button
+                      type="button"
+                      class="kanban-col__action-btn d-inline-flex align-items-center justify-content-center"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                      aria-label="In Review column options"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <circle cx="5" cy="12" r="1.6" />
+                        <circle cx="12" cy="12" r="1.6" />
+                        <circle cx="19" cy="12" r="1.6" />
+                      </svg>
+                    </button>
+                    <ul
+                      class="dropdown-menu dropdown-menu-end shadow-sm rounded-1"
+                    >
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-open-create-modal="3"
+                        >
+                          Add card
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-sort-col="3"
+                          data-sort-by="priority"
+                        >
+                          Sort by priority
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-sort-col="3"
+                          data-sort-by="id"
+                        >
+                          Sort by key
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </header>
+
+              <div
+                class="kanban-col__body d-flex flex-column flex-grow-1"
+                data-dropzone="3"
+              >
+                <article
+                  class="kanban-card"
+                  draggable="true"
+                  data-task-id="12"
+                  data-priority="Medium"
+                  data-assignee="OK"
+                  data-search="PRJ-DESIGN-1-12 QA Contrast Verification QA"
+                >
+                  <div
+                    class="kanban-card__top d-flex align-items-center justify-content-between gap-2"
+                  >
+                    <span class="kanban-card__key">PRJ-DESIGN-1-12</span>
+                    <span class="kanban-badge kanban-badge--medium"
+                      >Medium</span
+                    >
+                  </div>
+                  <a
+                    class="kanban-card__title text-decoration-none"
+                    href="task-details.html"
+                  >
+                    QA Contrast Verification
+                  </a>
+                  <div class="kanban-card__tags d-flex flex-wrap gap-2">
+                    <span class="kanban-tag">QA</span>
+                  </div>
+                  <footer
+                    class="kanban-card__foot d-flex align-items-center justify-content-between"
+                  >
+                    <div
+                      class="kanban-card__meta d-inline-flex align-items-center gap-2"
+                    >
+                      <span
+                        class="kanban-card__due d-inline-flex align-items-center gap-1"
+                        title="Due date"
+                      >
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="3" y="4" width="18" height="18" rx="2" />
+                          <line x1="16" y1="2" x2="16" y2="6" />
+                          <line x1="8" y1="2" x2="8" y2="6" />
+                          <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        <span>Dec 18</span>
+                      </span>
+                    </div>
+                    <span
+                      class="kanban-avatar kanban-avatar--slate d-inline-flex align-items-center justify-content-center rounded-circle fw-bold"
+                      title="Omar Khaled"
+                      >OK</span
+                    >
+                  </footer>
+                </article>
+              </div>
+
+              <footer class="kanban-col__foot">
+                <button
+                  type="button"
+                  class="kanban-add-card-btn w-100"
+                  data-open-create-modal="3"
+                >
+                  + Add card
+                </button>
+              </footer>
+            </section>
+
+            <!-- Column: Done -->
+            <section
+              class="kanban-col d-flex flex-column"
+              data-column-id="4"
+              data-column-name="Done"
+              aria-label="Done column"
+            >
+              <header
+                class="kanban-col__head d-flex align-items-center justify-content-between"
+              >
+                <div class="d-inline-flex align-items-center gap-2">
+                  <h2 class="kanban-col__title fw-bold mb-0">Done</h2>
+                  <span
+                    class="kanban-col__count d-inline-flex align-items-center justify-content-center"
+                    data-col-count
+                    >1</span
+                  >
+                </div>
+                <div
+                  class="kanban-col__actions d-inline-flex align-items-center gap-1"
+                >
+                  <button
+                    type="button"
+                    class="kanban-col__action-btn d-inline-flex align-items-center justify-content-center"
+                    data-open-create-modal="4"
+                    title="Add card to Done"
+                    aria-label="Add card to Done"
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </button>
+                  <div class="dropdown">
+                    <button
+                      type="button"
+                      class="kanban-col__action-btn d-inline-flex align-items-center justify-content-center"
+                      data-bs-toggle="dropdown"
+                      aria-expanded="false"
+                      aria-label="Done column options"
+                    >
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <circle cx="5" cy="12" r="1.6" />
+                        <circle cx="12" cy="12" r="1.6" />
+                        <circle cx="19" cy="12" r="1.6" />
+                      </svg>
+                    </button>
+                    <ul
+                      class="dropdown-menu dropdown-menu-end shadow-sm rounded-1"
+                    >
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-open-create-modal="4"
+                        >
+                          Add card
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-sort-col="4"
+                          data-sort-by="priority"
+                        >
+                          Sort by priority
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          type="button"
+                          class="dropdown-item"
+                          data-sort-col="4"
+                          data-sort-by="id"
+                        >
+                          Sort by key
+                        </button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </header>
+
+              <div
+                class="kanban-col__body d-flex flex-column flex-grow-1"
+                data-dropzone="4"
+              >
+                <article
+                  class="kanban-card kanban-card--done"
+                  draggable="true"
+                  data-task-id="1"
+                  data-priority="Low"
+                  data-assignee="AS"
+                  data-search="PRJ-DESIGN-1-1 Define Typography and Spacing Tokens"
+                >
+                  <div
+                    class="kanban-card__top d-flex align-items-center justify-content-between gap-2"
+                  >
+                    <span class="kanban-card__key">PRJ-DESIGN-1-1</span>
+                    <span class="kanban-badge kanban-badge--low">Low</span>
+                  </div>
+                  <a
+                    class="kanban-card__title text-decoration-none"
+                    href="task-details.html"
+                  >
+                    Define Typography and Spacing Tokens
+                  </a>
+                  <footer
+                    class="kanban-card__foot d-flex align-items-center justify-content-between"
+                  >
+                    <div
+                      class="kanban-card__meta d-inline-flex align-items-center gap-2"
+                    >
+                      <span
+                        class="kanban-card__due d-inline-flex align-items-center gap-1"
+                        title="Completed date"
+                      >
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect x="3" y="4" width="18" height="18" rx="2" />
+                          <line x1="16" y1="2" x2="16" y2="6" />
+                          <line x1="8" y1="2" x2="8" y2="6" />
+                          <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        <span>Dec 05</span>
+                      </span>
+                    </div>
+                    <span
+                      class="kanban-avatar kanban-avatar--blue d-inline-flex align-items-center justify-content-center rounded-circle fw-bold"
+                      title="Alex Smith"
+                      >AS</span
+                    >
+                  </footer>
+                </article>
+              </div>
+
+              <footer class="kanban-col__foot">
+                <button
+                  type="button"
+                  class="kanban-add-card-btn w-100"
+                  data-open-create-modal="4"
+                >
+                  + Add card
+                </button>
+              </footer>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Create Task Modal -->
+    <div
+      class="modal fade"
+      id="createTaskModal"
+      tabindex="-1"
+      aria-labelledby="createTaskModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-1">
+          <form id="createTaskForm">
+            <div class="modal-header py-3 px-4">
+              <h2 class="modal-title fs-6 fw-bold" id="createTaskModalTitle">
+                Create New Card
+              </h2>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body p-4">
+              <div class="mb-3">
+                <label for="newTaskTitle" class="form-label fw-semibold"
+                  >Task Title</label
+                >
+                <input
+                  id="newTaskTitle"
+                  name="Title"
+                  type="text"
+                  class="form-control rounded-1"
+                  placeholder="e.g., Design Login Screen"
+                  required
+                  maxlength="200"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="newTaskDesc" class="form-label fw-semibold"
+                  >Description</label
+                >
+                <textarea
+                  id="newTaskDesc"
+                  name="Description"
+                  class="form-control rounded-1"
+                  rows="3"
+                  placeholder="Optional scope or acceptance criteria..."
+                ></textarea>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <label for="newTaskColumn" class="form-label fw-semibold"
+                    >Column</label
+                  >
+                  <select
+                    id="newTaskColumn"
+                    name="BoardColumnId"
+                    class="form-select rounded-1"
+                  >
+                    <option value="1">To Do</option>
+                    <option value="2">In Progress</option>
+                    <option value="3">In Review</option>
+                    <option value="4">Done</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="newTaskPriority" class="form-label fw-semibold"
+                    >Priority</label
+                  >
+                  <select
+                    id="newTaskPriority"
+                    name="Priority"
+                    class="form-select rounded-1"
+                  >
+                    <option value="Critical">Critical</option>
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <label for="newTaskAssignee" class="form-label fw-semibold"
+                    >Assignee</label
+                  >
+                  <select
+                    id="newTaskAssignee"
+                    name="AssigneeUserId"
+                    class="form-select rounded-1"
+                  >
+                    <option value="">Unassigned</option>
+                    <option value="AS">Alex Smith</option>
+                    <option value="SM">Sara Mansour</option>
+                    <option value="OK">Omar Khaled</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="newTaskTags" class="form-label fw-semibold"
+                    >Tags (comma-separated)</label
+                  >
+                  <input
+                    id="newTaskTags"
+                    name="Tags"
+                    type="text"
+                    class="form-control rounded-1"
+                    placeholder="e.g., Civil Engineering"
+                  />
+                </div>
+              </div>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label for="newTaskStart" class="form-label fw-semibold"
+                    >Start Date</label
+                  >
+                  <input
+                    id="newTaskStart"
+                    name="StartDate"
+                    type="date"
+                    class="form-control rounded-1"
+                  />
+                </div>
+                <div class="col-6">
+                  <label for="newTaskDue" class="form-label fw-semibold"
+                    >Due Date</label
+                  >
+                  <input
+                    id="newTaskDue"
+                    name="DueDate"
+                    type="date"
+                    class="form-control rounded-1"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer py-2 px-4">
+              <button
+                type="button"
+                class="btn btn-light btn-sm"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-dark btn-sm fw-semibold">
+                Add Card
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="js/app.js"></script>
+    <script src="js/kanban.js"></script>
+  </body>
+</html>

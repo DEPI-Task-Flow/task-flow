@@ -1,0 +1,236 @@
+/* Enterprise Auth Page Shell */
+body.app-body--auth {
+  background-color: #f5f5f5;
+  overflow-x: hidden;
+}
+
+.auth-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Top Navigation Bar */
+.auth-topbar {
+  height: 3.25rem;
+  border-color: #eaecef !important;
+  flex-shrink: 0;
+}
+
+.auth-topbar__brand {
+  color: #111111;
+}
+
+.auth-topbar__brand-text {
+  font-size: 0.9375rem;
+  letter-spacing: -0.02em;
+}
+
+.auth-topbar__meta {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.auth-topbar__badge {
+  width: 1.75rem;
+  height: 1.75rem;
+  background-color: #111111;
+  color: #ffffff;
+  border-radius: 0.1875rem;
+}
+
+/* Main Centered Area */
+.auth-shell {
+  width: 100%;
+}
+
+/* Auth Card */
+.auth-card {
+  max-width: 26.25rem;
+  padding: 2.25rem 2rem;
+  border-color: #eaecef !important;
+  border-radius: 0.125rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.auth-portal__name {
+  font-size: 0.875rem;
+  color: #111111;
+  letter-spacing: -0.01em;
+}
+
+.auth-portal__sub {
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+  margin-top: 0.1875rem;
+}
+
+.auth-card__title {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: #111111;
+}
+
+.auth-card__subtitle {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #525252;
+}
+
+/* Form Labels & Metadata */
+.auth-form__label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: #111111;
+}
+
+.auth-form__tag {
+  font-family: var(--tf-font-mono);
+  font-size: 0.6875rem;
+  color: #6b7280;
+}
+
+.auth-form__meta {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Form Inputs */
+.auth-form__input {
+  height: 2.625rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  color: #111111;
+  background-color: #ffffff;
+  border: 1px solid #d8dce2;
+  border-radius: 0.125rem;
+}
+
+.auth-form__input::placeholder {
+  color: #8c949e;
+}
+
+.auth-form__input:focus {
+  border-color: #0067b8;
+  box-shadow: 0 0 0 0.125rem rgba(0, 103, 184, 0.14);
+}
+
+.auth-form__input--password {
+  padding-right: 3.75rem;
+}
+
+/* Prevent Bootstrap validation icon from colliding with inline "Show" button */
+.was-validated .auth-form__input--password:invalid,
+.was-validated .auth-form__input--password:valid,
+.auth-form__input--password.is-invalid,
+.auth-form__input--password.is-valid {
+  background-image: none;
+  padding-right: 3.75rem;
+}
+
+.auth-password-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 2.625rem;
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+  color: #0067b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-password-toggle:hover {
+  color: #004e8c;
+  text-decoration: underline;
+}
+
+/* Checkbox */
+.auth-form__checkbox {
+  border-radius: 0.125rem;
+  border-color: #c5cbd3;
+  cursor: pointer;
+}
+
+.auth-form__checkbox:checked {
+  background-color: #111111;
+  border-color: #111111;
+}
+
+.auth-form__check-label {
+  font-size: 0.8125rem;
+  color: #111111;
+  cursor: pointer;
+}
+
+/* Submit Button */
+.auth-form__submit {
+  height: 2.625rem;
+  font-size: 0.8125rem;
+  background-color: #000000;
+  border: 1px solid #000000;
+  color: #ffffff;
+  border-radius: 0.125rem;
+  transition: background-color 0.15s ease;
+}
+
+.auth-form__submit:hover,
+.auth-form__submit:focus-visible {
+  background-color: #1f2937;
+  border-color: #1f2937;
+  color: #ffffff;
+}
+
+/* Links */
+.auth-link {
+  font-size: 0.75rem;
+  color: #0067b8;
+}
+
+.auth-link:hover {
+  color: #004e8c;
+  text-decoration: underline !important;
+}
+
+.auth-card__foot-text {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Bottom Enterprise Footer */
+.auth-footer {
+  border-color: #eaecef !important;
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  color: #6b7280;
+}
+
+.auth-footer__link {
+  color: #6b7280;
+}
+
+.auth-footer__link:hover {
+  color: #111111;
+  text-decoration: underline !important;
+}
+
+.auth-footer__locale {
+  color: #525252;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 575.98px) {
+  .auth-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .auth-card__title {
+    font-size: 1.25rem;
+  }
+
+  .auth-footer {
+    text-align: center;
+  }
+}

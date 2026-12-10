@@ -1,0 +1,321 @@
+/* Shared Project Header & Tabs (used by Board, Gantt, Analytics) */
+.project-header {
+  border-color: var(--tf-border) !important;
+}
+
+.project-header__crumbs {
+  font-size: 0.75rem;
+  color: var(--tf-ink-muted);
+}
+
+.project-header__crumb-link {
+  color: var(--tf-ink-muted);
+}
+
+.project-header__crumb-link:hover {
+  color: var(--tf-ink-primary);
+}
+
+.project-header__crumb-current {
+  color: var(--tf-ink-primary);
+}
+
+.project-header__title {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--tf-ink-primary);
+}
+
+.project-header__key {
+  font-family: var(--tf-font-mono);
+  font-size: 0.6875rem;
+  background-color: var(--tf-bg-subtle);
+  color: var(--tf-ink-secondary);
+  border-color: var(--tf-border) !important;
+  border-radius: var(--tf-radius);
+}
+
+.project-header__status {
+  font-size: 0.6875rem;
+  color: var(--tf-accent);
+  background-color: var(--tf-accent-soft);
+  border-radius: var(--tf-radius);
+}
+
+.project-tabs__link {
+  font-size: 0.8125rem;
+  color: var(--tf-ink-muted);
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.project-tabs__link:hover {
+  color: var(--tf-ink-primary);
+}
+
+.project-tabs__link--active {
+  color: var(--tf-ink-primary);
+  border-bottom-color: var(--tf-accent);
+}
+
+/* Kanban Toolbar */
+.kanban-search__input {
+  min-width: 14rem;
+  border-color: var(--tf-border-strong);
+}
+
+.kanban-toolbar__select {
+  width: auto;
+  border-color: var(--tf-border-strong);
+}
+
+.kanban-toolbar__toggle.is-active {
+  background-color: #111111;
+  border-color: #111111 !important;
+  color: #ffffff;
+}
+
+.kanban-toolbar__count {
+  font-size: 0.75rem;
+  color: var(--tf-ink-muted);
+}
+
+/* Kanban Columns Grid */
+.kanban-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(19rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+/* Column Container */
+.kanban-col {
+  background-color: #f4f5f7;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.125rem;
+  padding: 0 0.75rem;
+}
+
+.kanban-col__head {
+  padding: 0.875rem 0.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: transparent;
+}
+
+.kanban-col__title {
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  color: #111111;
+}
+
+.kanban-col__count {
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #4b5563;
+  background-color: #ffffff;
+  border: 1px solid #d8dce2;
+  border-radius: 0.125rem;
+}
+
+.kanban-col__action-btn {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 0.125rem;
+  background-color: transparent;
+  color: #4b5563;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.kanban-col__action-btn:hover {
+  background-color: #e5e7eb;
+  color: #111111;
+}
+
+.kanban-col__body {
+  padding: 0.875rem 0 0.25rem;
+  gap: 0.75rem;
+  min-height: 10rem;
+  transition: background-color 0.15s ease;
+}
+
+.kanban-col__body--dragover {
+  background-color: rgba(0, 103, 184, 0.06);
+  outline: 1px dashed var(--tf-accent);
+  outline-offset: -4px;
+}
+
+/* Task Cards */
+.kanban-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e5e9;
+  border-radius: 0.125rem;
+  padding: 1rem 1.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  cursor: grab;
+  transition:
+    border-color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.kanban-card:hover {
+  border-color: #c5cbd3;
+}
+
+.kanban-card--dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+
+.kanban-card--done .kanban-card__title {
+  color: var(--tf-ink-muted);
+  text-decoration: line-through !important;
+}
+
+.kanban-card__key {
+  font-family: var(--tf-font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #6b7280;
+}
+
+/* Priority Badges */
+.kanban-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: 0.125rem;
+}
+
+.kanban-badge--high {
+  background-color: #fdecc8;
+  color: #9a5b13;
+}
+
+.kanban-badge--medium {
+  background-color: #e6f0fa;
+  color: #0067b8;
+}
+
+.kanban-badge--critical {
+  background-color: #fce4e4;
+  color: #c42b1c;
+}
+
+.kanban-badge--low {
+  background-color: #f3f4f6;
+  color: #4b5563;
+}
+
+.kanban-card__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #111111;
+}
+
+.kanban-card__title:hover {
+  color: var(--tf-accent);
+}
+
+/* Flat Tag Pills */
+.kanban-card__tags {
+  margin-top: 0.125rem;
+}
+
+.kanban-tag {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #374151;
+  background-color: #f1f3f5;
+  border-radius: 0.125rem;
+}
+
+/* Bottom Divider & Metadata Footer */
+.kanban-card__divider {
+  margin-top: 0.25rem;
+  padding-bottom: 0.5rem;
+  border-top: 1px solid #f0f2f5;
+}
+
+.kanban-card__foot {
+  margin-top: 0.25rem;
+  padding-top: 0.625rem;
+  border-top: 1px solid #f0f2f5;
+}
+
+.kanban-card__meta {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.kanban-card__due {
+  color: #6b7280;
+}
+
+.kanban-card__due--overdue {
+  color: var(--tf-danger);
+  font-weight: 600;
+}
+
+.kanban-avatar {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0.6875rem;
+  color: #ffffff;
+}
+
+.kanban-avatar--blue {
+  background-color: #005a9e;
+}
+.kanban-avatar--black {
+  background-color: #111111;
+}
+.kanban-avatar--slate {
+  background-color: #475569;
+}
+.kanban-avatar--gray {
+  background-color: #6b7280;
+}
+
+/* Column Footer "+ Add card" */
+.kanban-col__foot {
+  padding: 0.375rem 0 0.625rem;
+  background-color: transparent;
+}
+
+.kanban-add-card-btn {
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: 0.125rem;
+  background-color: transparent;
+  color: #4b5563;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: center;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.kanban-add-card-btn:hover {
+  background-color: #e5e7eb;
+  color: #111111;
+}

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account — TaskFlow Enterprise Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body class="app-body app-body--auth">
+    <div class="auth-page d-flex flex-column">
+      <!-- Enterprise Topbar -->
+      <header
+        class="auth-topbar bg-white border-bottom px-3 px-md-4 d-flex align-items-center justify-content-between gap-2"
+      >
+        <a
+          class="auth-topbar__brand d-inline-flex align-items-center gap-2 text-decoration-none"
+          href="login.html"
+          aria-label="TaskFlow Home"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="1" y="1" width="8" height="8" rx="1" fill="#111111" />
+            <rect x="11" y="1" width="8" height="8" rx="1" fill="#0067B8" />
+            <rect x="1" y="11" width="8" height="8" rx="1" fill="#111111" />
+            <rect x="11" y="11" width="8" height="8" rx="1" fill="#0067B8" />
+          </svg>
+          <span class="auth-topbar__brand-text fw-bold">TaskFlow</span>
+        </a>
+
+        <div class="d-inline-flex align-items-center gap-3">
+          <span class="auth-topbar__meta d-none d-sm-inline"
+            >Corporate Privacy &amp; Compliance</span
+          >
+          <span
+            class="auth-topbar__badge d-inline-flex align-items-center justify-content-center flex-shrink-0"
+            aria-hidden="true"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </span>
+        </div>
+      </header>
+
+      <!-- Centered Auth Surface -->
+      <main
+        class="auth-shell flex-grow-1 d-flex align-items-center justify-content-center px-3 py-4 py-md-5"
+        role="main"
+      >
+        <section
+          class="auth-card bg-white border w-100"
+          aria-labelledby="registerHeading"
+        >
+          <!-- Left-aligned Brand & Heading -->
+          <header class="auth-card__head mb-4">
+            <div
+              class="auth-portal d-inline-flex align-items-center gap-2 mb-3"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect x="1" y="1" width="8" height="8" rx="1" fill="#111111" />
+                <rect x="11" y="1" width="8" height="8" rx="1" fill="#0067B8" />
+                <rect x="1" y="11" width="8" height="8" rx="1" fill="#111111" />
+                <rect
+                  x="11"
+                  y="11"
+                  width="8"
+                  height="8"
+                  rx="1"
+                  fill="#0067B8"
+                />
+              </svg>
+              <div class="d-flex flex-column lh-1">
+                <span class="auth-portal__name fw-bold">TaskFlow</span>
+                <span class="auth-portal__sub text-uppercase"
+                  >Enterprise Portal</span
+                >
+              </div>
+            </div>
+
+            <h1 id="registerHeading" class="auth-card__title fw-bold mb-2">
+              Create your account
+            </h1>
+            <p class="auth-card__subtitle mb-0">
+              Register your organization profile to create workspaces or accept
+              team invitations.
+            </p>
+          </header>
+
+          <!-- Inline Validation / Status Alert -->
+          <div
+            id="authAlert"
+            class="alert alert-danger py-2 px-3 mb-3 rounded-1 d-none"
+            role="alert"
+            aria-live="polite"
+          ></div>
+
+          <form
+            id="registerForm"
+            action="workspace.html"
+            method="get"
+            novalidate
+          >
+            <!-- Full Name -->
+            <div class="mb-3">
+              <div
+                class="auth-field-head d-flex flex-wrap align-items-baseline justify-content-between gap-1 mb-1"
+              >
+                <label
+                  for="registerFullName"
+                  class="auth-form__label text-uppercase fw-bold mb-0"
+                  >Full Name</label
+                >
+                <span class="auth-form__tag">Directory Profile</span>
+              </div>
+              <input
+                id="registerFullName"
+                name="FullName"
+                type="text"
+                class="form-control auth-form__input"
+                placeholder="Alex Rivera"
+                autocomplete="name"
+                maxlength="100"
+                required
+              />
+              <div class="invalid-feedback">Please enter your full name.</div>
+            </div>
+
+            <!-- Work Email -->
+            <div class="mb-3">
+              <div
+                class="auth-field-head d-flex flex-wrap align-items-baseline justify-content-between gap-1 mb-1"
+              >
+                <label
+                  for="registerEmail"
+                  class="auth-form__label text-uppercase fw-bold mb-0"
+                  >Work Email Address</label
+                >
+                <span class="auth-form__tag">Federated ID</span>
+              </div>
+              <input
+                id="registerEmail"
+                name="Email"
+                type="email"
+                class="form-control auth-form__input"
+                placeholder="name@company.com"
+                autocomplete="email"
+                required
+              />
+              <div class="invalid-feedback">
+                Enter a valid work email address.
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <div
+                class="auth-field-head d-flex flex-wrap align-items-baseline justify-content-between gap-1 mb-1"
+              >
+                <label
+                  for="registerPassword"
+                  class="auth-form__label text-uppercase fw-bold mb-0"
+                  >Password</label
+                >
+                <span class="auth-form__tag">Min. 6 characters</span>
+              </div>
+
+              <div class="auth-password-wrap position-relative">
+                <input
+                  id="registerPassword"
+                  name="Password"
+                  type="password"
+                  class="form-control auth-form__input auth-form__input--password"
+                  placeholder="Create a secure password"
+                  autocomplete="new-password"
+                  minlength="6"
+                  required
+                />
+                <button
+                  type="button"
+                  class="auth-password-toggle bg-transparent border-0 fw-semibold"
+                  data-toggle-password="registerPassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  Show
+                </button>
+                <div class="invalid-feedback">
+                  Password must be at least 6 characters.
+                </div>
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-4">
+              <div
+                class="auth-field-head d-flex flex-wrap align-items-baseline justify-content-between gap-1 mb-1"
+              >
+                <label
+                  for="registerConfirmPassword"
+                  class="auth-form__label text-uppercase fw-bold mb-0"
+                  >Confirm Password</label
+                >
+                <span class="auth-form__tag">Verification</span>
+              </div>
+
+              <div class="auth-password-wrap position-relative">
+                <input
+                  id="registerConfirmPassword"
+                  name="ConfirmPassword"
+                  type="password"
+                  class="form-control auth-form__input auth-form__input--password"
+                  placeholder="Re-enter your password"
+                  autocomplete="new-password"
+                  minlength="6"
+                  required
+                />
+                <button
+                  type="button"
+                  class="auth-password-toggle bg-transparent border-0 fw-semibold"
+                  data-toggle-password="registerConfirmPassword"
+                  aria-label="Show confirm password"
+                  aria-pressed="false"
+                >
+                  Show
+                </button>
+                <div class="invalid-feedback" id="confirmPasswordFeedback">
+                  Passwords do not match.
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="btn auth-form__submit w-100 fw-semibold"
+            >
+              Create Account <span aria-hidden="true">›</span>
+            </button>
+          </form>
+
+          <!-- Card Footer Links -->
+          <footer
+            class="auth-card__foot text-center mt-4 d-flex flex-column gap-2"
+          >
+            <p class="auth-card__foot-text mb-0">
+              Already have an enterprise account?
+              <a
+                class="auth-link text-decoration-none fw-semibold ms-1"
+                href="login.html"
+                >Sign in<span aria-hidden="true">›</span></a
+              >
+            </p>
+            <p class="mb-0">
+              <button
+                type="button"
+                id="authHelpBtn"
+                class="auth-link bg-transparent border-0 p-0 fw-semibold"
+              >
+                Need help signing in?<span aria-hidden="true">›</span>
+              </button>
+            </p>
+          </footer>
+        </section>
+      </main>
+
+      <!-- Enterprise Footer -->
+      <footer
+        class="auth-footer bg-white border-top px-3 px-md-4 py-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-2"
+      >
+        <span class="auth-footer__copy"
+          >© 2025 TaskFlow Technologies Inc. All rights reserved.</span
+        >
+
+        <nav
+          class="auth-footer__links d-flex flex-wrap align-items-center justify-content-center gap-3"
+          aria-label="Legal and language"
+        >
+          <a class="auth-footer__link text-decoration-none" href="#terms"
+            >Terms of Use</a
+          >
+          <a class="auth-footer__link text-decoration-none" href="#privacy"
+            >Privacy &amp; Cookies</a
+          >
+          <span
+            class="auth-footer__locale d-inline-flex align-items-center gap-1"
+          >
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              />
+            </svg>
+            <span>English (US)</span>
+          </span>
+        </nav>
+      </footer>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

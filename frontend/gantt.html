@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud Infrastructure Migration — Gantt Chart — TaskFlow</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/kanban.css" />
+    <link rel="stylesheet" href="css/gantt.css" />
+  </head>
+  <body class="app-body">
+    <!-- Global Topbar -->
+    <header
+      class="app-topbar bg-white border-bottom px-3 d-flex align-items-center justify-content-between"
+    >
+      <div class="d-flex align-items-center gap-2">
+        <button
+          type="button"
+          class="btn btn-light btn-sm d-md-none app-topbar__menu-btn"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#workspaceSidebar"
+          aria-controls="workspaceSidebar"
+          aria-label="Toggle workspace navigation"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <a
+          class="app-topbar__brand d-inline-flex align-items-center gap-2 text-decoration-none"
+          href="workspace.html"
+          aria-label="TaskFlow Home"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect
+              x="1.5"
+              y="1.5"
+              width="7"
+              height="7"
+              rx="1.2"
+              fill="#0067B8"
+            />
+            <rect
+              x="11.5"
+              y="1.5"
+              width="7"
+              height="7"
+              rx="1.2"
+              fill="#111111"
+            />
+            <rect
+              x="1.5"
+              y="11.5"
+              width="7"
+              height="7"
+              rx="1.2"
+              fill="#111111"
+            />
+            <rect
+              x="11.5"
+              y="11.5"
+              width="7"
+              height="7"
+              rx="1.2"
+              fill="#0067B8"
+            />
+          </svg>
+          <span class="app-topbar__brand-text fw-bold">TaskFlow</span>
+        </a>
+
+        <span
+          class="app-topbar__divider mx-2 d-none d-sm-inline-block"
+          aria-hidden="true"
+        ></span>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <a
+          class="app-topbar__icon-link position-relative d-inline-flex align-items-center justify-content-center text-decoration-none"
+          href="notifications.html"
+          aria-label="Notifications (3 unread)"
+          title="3 unread notifications"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none" />
+          </svg>
+          <span
+            class="app-topbar__notif-dot position-absolute rounded-circle border border-white"
+            style="
+              top: 2px;
+              right: 2px;
+              width: 8px;
+              height: 8px;
+              background-color: #0067b8;
+            "
+            aria-hidden="true"
+          ></span>
+        </a>
+
+        <span class="app-topbar__divider mx-1" aria-hidden="true"></span>
+
+        <div class="dropdown">
+          <button
+            type="button"
+            class="app-topbar__user-btn bg-transparent border-0 d-inline-flex align-items-center gap-2 p-0 text-start"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <span
+              class="app-topbar__avatar d-inline-flex align-items-center justify-content-center rounded-circle flex-shrink-0"
+              aria-hidden="true"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 19.5c.4-3.2 3-5.2 7-5.2s6.6 2 7 5.2H5Z" />
+              </svg>
+            </span>
+            <span class="d-flex flex-column lh-1">
+              <span class="app-topbar__user-name fw-medium">Alex Rivera</span>
+              <span class="app-topbar__user-role">Owner</span>
+            </span>
+          </button>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm rounded-1">
+            <li>
+              <a class="dropdown-item" href="notifications.html"
+                >Notifications (3)</a
+              >
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <a class="dropdown-item text-danger" href="login.html"
+                >Sign out</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Workspace Shell -->
+    <div class="app-shell d-flex">
+      <aside
+        class="offcanvas-md offcanvas-start app-sidebar border-end"
+        tabindex="-1"
+        id="workspaceSidebar"
+        aria-labelledby="workspaceSidebarLabel"
+      >
+        <div class="offcanvas-header d-md-none border-bottom py-2 px-3">
+          <h2
+            id="workspaceSidebarLabel"
+            class="offcanvas-title fs-6 fw-bold mb-0"
+          >
+            Workspace
+          </h2>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="offcanvas-body p-0 d-flex flex-column">
+          <div
+            class="app-sidebar__label fw-semibold text-uppercase px-3 pt-3 pb-2"
+          >
+            Workspace
+          </div>
+          <nav
+            class="nav flex-column app-sidebar__nav"
+            aria-label="Workspace navigation"
+          >
+            <a
+              class="nav-link app-sidebar__link app-sidebar__link--active fw-bold bg-white px-3 py-2"
+              href="workspace.html"
+              aria-current="page"
+              >Projects</a
+            >
+            <a class="nav-link app-sidebar__link px-3 py-2" href="team.html"
+              >Team</a
+            >
+          </nav>
+        </div>
+      </aside>
+
+      <main class="app-main flex-grow-1" role="main">
+        <!-- Project Sub-Header -->
+        <header class="project-header bg-white border-bottom px-3 px-md-4 pt-3">
+          <nav class="project-header__crumbs mb-2" aria-label="Breadcrumb">
+            <a
+              class="project-header__crumb-link text-decoration-none"
+              href="workspace.html"
+              >Engineering Workspace</a
+            >
+            <span class="mx-1" aria-hidden="true">›</span>
+            <a
+              class="project-header__crumb-link text-decoration-none"
+              href="workspace.html"
+              >Projects</a
+            >
+            <span class="mx-1" aria-hidden="true">›</span>
+            <span class="project-header__crumb-current fw-semibold">CLD</span>
+          </nav>
+
+          <div
+            class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3"
+          >
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="project-header__title fw-bold mb-0">
+                Cloud Infrastructure Migration
+              </h1>
+              <span class="project-header__key border px-2 py-1 fw-semibold"
+                >CLD</span
+              >
+              <span class="project-header__status px-2 py-1 fw-semibold"
+                >Active</span
+              >
+            </div>
+          </div>
+
+          <nav
+            class="project-tabs d-flex align-items-center gap-4"
+            aria-label="Project views"
+          >
+            <a
+              class="project-tabs__link text-decoration-none pb-2"
+              href="board.html"
+              >Kanban Board</a
+            >
+            <a
+              class="project-tabs__link project-tabs__link--active fw-semibold text-decoration-none pb-2"
+              href="gantt.html"
+              aria-current="page"
+              >Gantt Chart</a
+            >
+            <a
+              class="project-tabs__link text-decoration-none pb-2"
+              href="analytics.html"
+              >Analytics</a
+            >
+          </nav>
+        </header>
+
+        <section
+          id="ganttPanel"
+          class="gantt-panel bg-white px-3 px-md-4 py-3 d-flex flex-column gap-3"
+          data-can-edit="true"
+          data-today-iso="2026-12-10"
+          data-window-start-iso="2026-12-01"
+        >
+          <!-- Gantt Toolbar -->
+          <div
+            class="d-flex flex-wrap align-items-center justify-content-between gap-2"
+          >
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <div
+                class="gantt-scale d-inline-flex align-items-center bg-white border overflow-hidden"
+                role="group"
+                aria-label="Timeline scale"
+              >
+                <button
+                  type="button"
+                  class="gantt-scale__btn border-0 bg-transparent px-3"
+                  data-gantt-scale="day"
+                >
+                  Day
+                </button>
+                <button
+                  type="button"
+                  class="gantt-scale__btn gantt-scale__btn--active border-0 px-3 fw-semibold"
+                  data-gantt-scale="week"
+                >
+                  Week
+                </button>
+                <button
+                  type="button"
+                  class="gantt-scale__btn border-0 bg-transparent px-3"
+                  data-gantt-scale="month"
+                >
+                  Month
+                </button>
+                <button
+                  type="button"
+                  class="gantt-scale__btn border-0 bg-transparent px-3"
+                  data-gantt-scale="quarter"
+                >
+                  Quarter
+                </button>
+              </div>
+
+              <button
+                type="button"
+                id="ganttTodayBtn"
+                class="btn btn-sm gantt-control-btn d-inline-flex align-items-center gap-2 fw-semibold"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                  <rect
+                    x="8"
+                    y="14"
+                    width="3"
+                    height="3"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+                <span>Today</span>
+              </button>
+
+              <div
+                class="gantt-range d-inline-flex align-items-center bg-white border"
+                aria-label="Date range navigation"
+              >
+                <button
+                  type="button"
+                  id="ganttPrevRange"
+                  class="gantt-range__arrow border-0 bg-transparent d-inline-flex align-items-center justify-content-center"
+                  aria-label="Previous date range"
+                >
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    aria-hidden="true"
+                  >
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <span
+                  id="ganttRangeLabel"
+                  class="gantt-range__label px-2 fw-semibold"
+                  >Dec 1 – Dec 28, 2026</span
+                >
+                <button
+                  type="button"
+                  id="ganttNextRange"
+                  class="gantt-range__arrow border-0 bg-transparent d-inline-flex align-items-center justify-content-center"
+                  aria-label="Next date range"
+                >
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    aria-hidden="true"
+                  >
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
+
+              <select
+                id="ganttAssigneeFilter"
+                class="form-select form-select-sm gantt-assignee-select"
+                aria-label="Filter timeline by assignee"
+              >
+                <option value="All" selected>Assignee: All</option>
+                <option value="AR">Alex Rivera</option>
+                <option value="SM">Sara Mansour</option>
+                <option value="OK">Omar Khaled</option>
+              </select>
+
+              <button
+                type="button"
+                id="ganttCriticalBtn"
+                class="btn btn-sm gantt-control-btn gantt-critical-btn gantt-critical-btn--active d-inline-flex align-items-center gap-2 fw-semibold"
+                aria-pressed="true"
+              >
+                <span
+                  class="gantt-critical-btn__check d-inline-flex align-items-center justify-content-center flex-shrink-0"
+                  aria-hidden="true"
+                >
+                  <svg
+                    width="10"
+                    height="10"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <span>Critical Path</span>
+                <span
+                  id="ganttCriticalPill"
+                  class="gantt-critical-btn__pill px-1 fw-bold"
+                  >Active</span
+                >
+              </button>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+              <button
+                type="button"
+                id="ganttToggleWbsBtn"
+                class="btn btn-sm gantt-tool-btn d-inline-flex align-items-center justify-content-center"
+                title="Toggle WBS panel"
+                aria-label="Toggle WBS panel"
+                aria-pressed="false"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <line x1="9" y1="3" x2="9" y2="21" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                id="ganttFullscreenBtn"
+                class="btn btn-sm gantt-tool-btn d-inline-flex align-items-center justify-content-center"
+                title="Toggle fullscreen view"
+                aria-label="Toggle fullscreen view"
+                aria-pressed="false"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  aria-hidden="true"
+                >
+                  <polyline points="15 3 21 3 21 9" />
+                  <polyline points="9 21 3 21 3 15" />
+                  <line x1="21" y1="3" x2="14" y2="10" />
+                  <line x1="3" y1="21" x2="10" y2="14" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-dark btn-sm gantt-add-btn fw-semibold text-nowrap"
+                data-bs-toggle="modal"
+                data-bs-target="#ganttAddTaskModal"
+              >
+                + Add Task <span aria-hidden="true">›</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile View Mode Switcher -->
+          <div
+            id="ganttMobileSwitch"
+            class="gantt-mobile-switch align-items-center justify-content-between gap-2 border p-2"
+          >
+            <span class="gantt-mobile-switch__hint fw-semibold"
+              >Mobile View:</span
+            >
+            <div
+              class="gantt-scale d-inline-flex align-items-center bg-white border overflow-hidden"
+              role="group"
+              aria-label="Mobile timeline layout"
+            >
+              <button
+                type="button"
+                class="gantt-scale__btn gantt-scale__btn--active border-0 px-2 fw-semibold"
+                data-gantt-mobile-mode="split"
+                aria-pressed="true"
+              >
+                Split
+              </button>
+              <button
+                type="button"
+                class="gantt-scale__btn border-0 bg-transparent px-2"
+                data-gantt-mobile-mode="graph"
+                aria-pressed="false"
+              >
+                Graph Only
+              </button>
+              <button
+                type="button"
+                class="gantt-scale__btn border-0 bg-transparent px-2"
+                data-gantt-mobile-mode="wbs"
+                aria-pressed="false"
+              >
+                Task List
+              </button>
+            </div>
+          </div>
+
+          <!-- Unified Gantt Chart Frame -->
+          <div
+            class="gantt-frame border bg-white overflow-hidden d-flex flex-column"
+          >
+            <div
+              id="ganttSplit"
+              class="gantt-split d-flex align-items-stretch w-100"
+            ></div>
+
+            <div
+              class="gantt-legend d-flex flex-wrap align-items-center gap-3 border-top px-3 py-2"
+              aria-label="Gantt chart legend"
+            >
+              <span class="gantt-legend__heading fw-bold text-uppercase"
+                >Legend:</span
+              >
+              <span
+                class="gantt-legend__item d-inline-flex align-items-center gap-2"
+              >
+                <span
+                  class="gantt-legend__swatch gantt-legend__swatch--completed"
+                ></span>
+                <span>Completed</span>
+              </span>
+              <span
+                class="gantt-legend__item d-inline-flex align-items-center gap-2"
+              >
+                <span
+                  class="gantt-legend__swatch gantt-legend__swatch--progress"
+                ></span>
+                <span>In Progress</span>
+              </span>
+              <span
+                class="gantt-legend__item gantt-legend__item--critical d-inline-flex align-items-center gap-2 fw-semibold"
+              >
+                <span
+                  class="gantt-legend__swatch gantt-legend__swatch--critical"
+                ></span>
+                <span>Critical Path</span>
+              </span>
+              <span
+                class="gantt-legend__item d-inline-flex align-items-center gap-2"
+              >
+                <span class="gantt-legend__diamond"></span>
+                <span>Milestone</span>
+              </span>
+              <span
+                class="gantt-legend__item d-inline-flex align-items-center gap-2"
+              >
+                <span
+                  class="gantt-legend__swatch gantt-legend__swatch--planned"
+                ></span>
+                <span>Planned</span>
+              </span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="ganttTooltip" class="gantt-tooltip shadow-sm" hidden></div>
+    <div
+      id="ganttToast"
+      class="gantt-toast shadow-sm"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+
+    <!-- Static Initial Timeline Data -->
+    <script id="ganttInitialData" type="application/json">
+      [
+        {
+          "id": "phase-1",
+          "title": "Phase 1: Core Infrastructure",
+          "tasks": [
+            {
+              "id": 100,
+              "taskKey": "CLD-100",
+              "phaseId": "phase-1",
+              "title": "Provision Staging Kubernetes Cluster",
+              "status": "Done",
+              "priority": "Medium",
+              "visualState": "done",
+              "progress": 100,
+              "isCritical": false,
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-05",
+              "isUnscheduled": false,
+              "assigneeId": "AR",
+              "assigneeInitials": "AR",
+              "assigneeName": "Alex Rivera",
+              "detailsUrl": "task-details.html"
+            },
+            {
+              "id": 104,
+              "taskKey": "CLD-104",
+              "phaseId": "phase-1",
+              "title": "Implement Zero-Downtime RDS Failover",
+              "status": "In Progress",
+              "priority": "Critical",
+              "visualState": "progress",
+              "progress": 67,
+              "isCritical": true,
+              "startDate": "2026-12-04",
+              "endDate": "2026-12-11",
+              "isUnscheduled": false,
+              "assigneeId": "AR",
+              "assigneeInitials": "AR",
+              "assigneeName": "Alex Rivera",
+              "detailsUrl": "task-details.html"
+            },
+            {
+              "id": 105,
+              "taskKey": "CLD-105",
+              "phaseId": "phase-1",
+              "title": "Terraform Multi-Region VPC Peering",
+              "status": "In Progress",
+              "priority": "High",
+              "visualState": "progress",
+              "progress": 60,
+              "isCritical": false,
+              "startDate": "2026-12-07",
+              "endDate": "2026-12-14",
+              "isUnscheduled": false,
+              "assigneeId": "SM",
+              "assigneeInitials": "SM",
+              "assigneeName": "Sara Mansour",
+              "detailsUrl": "task-details.html"
+            }
+          ],
+          "milestone": {
+            "id": "ms-1",
+            "phaseId": "phase-1",
+            "title": "Core Infrastructure Gate Approval",
+            "shortLabel": "Infra Gate",
+            "date": "2026-12-14",
+            "isCompleted": false,
+            "isCritical": true,
+            "dependsOnTaskId": 105
+          }
+        },
+        {
+          "id": "phase-2",
+          "title": "Phase 2: QA Verification & Edge",
+          "tasks": [
+            {
+              "id": 106,
+              "taskKey": "CLD-106",
+              "phaseId": "phase-2",
+              "title": "Blue-Green Deployment Load Tests",
+              "status": "In Review",
+              "priority": "High",
+              "visualState": "progress",
+              "progress": 85,
+              "isCritical": true,
+              "startDate": "2026-12-12",
+              "endDate": "2026-12-17",
+              "isUnscheduled": false,
+              "assigneeId": "OK",
+              "assigneeInitials": "OK",
+              "assigneeName": "Omar Khaled",
+              "detailsUrl": "task-details.html"
+            },
+            {
+              "id": 101,
+              "taskKey": "CLD-101",
+              "phaseId": "phase-2",
+              "title": "Configure CloudFront Edge Caching Rules",
+              "status": "To Do",
+              "priority": "Medium",
+              "visualState": "planned",
+              "progress": 0,
+              "isCritical": false,
+              "startDate": "2026-12-16",
+              "endDate": "2026-12-21",
+              "isUnscheduled": false,
+              "assigneeId": "OK",
+              "assigneeInitials": "OK",
+              "assigneeName": "Omar Khaled",
+              "detailsUrl": "task-details.html"
+            }
+          ],
+          "milestone": {
+            "id": "ms-2",
+            "phaseId": "phase-2",
+            "title": "Production Cutover Gate",
+            "shortLabel": "Cutover Gate",
+            "date": "2026-12-21",
+            "isCompleted": false,
+            "isCritical": true,
+            "dependsOnTaskId": 101
+          }
+        }
+      ]
+    </script>
+
+    <!-- Schedule New Task Modal -->
+    <div
+      class="modal fade"
+      id="ganttAddTaskModal"
+      tabindex="-1"
+      aria-labelledby="ganttAddTaskTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-1">
+          <form id="ganttAddTaskForm">
+            <div class="modal-header py-3 px-4">
+              <h2 class="modal-title fs-6 fw-bold" id="ganttAddTaskTitle">
+                Schedule New Task
+              </h2>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body p-4">
+              <div class="mb-3">
+                <label for="ganttTaskTitle" class="form-label fw-semibold"
+                  >Task Title</label
+                >
+                <input
+                  id="ganttTaskTitle"
+                  name="Title"
+                  type="text"
+                  class="form-control rounded-1"
+                  placeholder="e.g., Terraform Multi-Region DNS Failover"
+                  required
+                  maxlength="200"
+                />
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <label for="ganttTaskColumn" class="form-label fw-semibold"
+                    >Status</label
+                  >
+                  <select
+                    id="ganttTaskColumn"
+                    name="BoardColumnId"
+                    class="form-select rounded-1"
+                  >
+                    <option value="To Do">To Do</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="In Review">In Review</option>
+                    <option value="Done">Done</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="ganttTaskPriority" class="form-label fw-semibold"
+                    >Priority</label
+                  >
+                  <select
+                    id="ganttTaskPriority"
+                    name="Priority"
+                    class="form-select rounded-1"
+                  >
+                    <option value="Critical">Critical (Critical Path)</option>
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <label for="ganttTaskAssignee" class="form-label fw-semibold"
+                    >Assignee</label
+                  >
+                  <select
+                    id="ganttTaskAssignee"
+                    name="AssigneeUserId"
+                    class="form-select rounded-1"
+                  >
+                    <option value="">Unassigned</option>
+                    <option value="AR">Alex Rivera</option>
+                    <option value="SM">Sara Mansour</option>
+                    <option value="OK">Omar Khaled</option>
+                  </select>
+                </div>
+                <div class="col-6">
+                  <label for="ganttTaskPhase" class="form-label fw-semibold"
+                    >Phase / Tag</label
+                  >
+                  <input
+                    id="ganttTaskPhase"
+                    name="Tags"
+                    type="text"
+                    class="form-control rounded-1"
+                    placeholder="e.g., Core Infrastructure"
+                  />
+                </div>
+              </div>
+              <div class="row g-3">
+                <div class="col-6">
+                  <label for="ganttTaskStart" class="form-label fw-semibold"
+                    >Start Date</label
+                  >
+                  <input
+                    id="ganttTaskStart"
+                    name="StartDate"
+                    type="date"
+                    class="form-control rounded-1"
+                    value="2026-12-10"
+                    required
+                  />
+                </div>
+                <div class="col-6">
+                  <label for="ganttTaskDue" class="form-label fw-semibold"
+                    >Due Date</label
+                  >
+                  <input
+                    id="ganttTaskDue"
+                    name="DueDate"
+                    type="date"
+                    class="form-control rounded-1"
+                    value="2026-12-14"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer py-2 px-4">
+              <button
+                type="button"
+                class="btn btn-light btn-sm"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-dark btn-sm fw-semibold">
+                Add to Timeline
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="js/app.js"></script>
+    <script src="js/gantt.js"></script>
+  </body>
+</html>
