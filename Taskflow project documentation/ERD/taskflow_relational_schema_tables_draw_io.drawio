@@ -1,0 +1,251 @@
+<mxfile host="Electron" agent="Mozilla/5.0">
+  <diagram id="taskflow-relational-schema" name="Relational Schema (Tables &amp; FKs)">
+    <mxGraphModel dx="2054" dy="1219" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1700" background="#0D0D0D" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tbl_user" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;ApplicationUser&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (nvarchar(450))&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;FullName&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;UK&lt;/td&gt;&lt;td&gt;Email&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;UK&lt;/td&gt;&lt;td&gt;UserName&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;AvatarUrl&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;DarkModeEnabled&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;EmailNotificationsEnabled&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;DigestFrequency&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;CreatedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="223" width="220" x="60" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_workspace" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;Workspace&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Description&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;OwnerId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;SubscriptionPlan&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;BillingStatus&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;CreatedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="179" width="210" x="380" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_wmember" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;WorkspaceMember&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;38&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK,FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;WorkspaceId&lt;/b&gt;&lt;/u&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;PK,FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;UserId&lt;/b&gt;&lt;/u&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Role&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;InvitationStatus&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;JoinedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="150" width="210" x="380" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_team" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;Team&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;WorkspaceId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Description&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;CreatedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="134" width="220" x="60" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tmember" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;TeamMember&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;38&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK,FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;TeamId&lt;/b&gt;&lt;/u&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;PK,FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;UserId&lt;/b&gt;&lt;/u&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Role&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;JoinedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="130" width="220" x="60" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_project" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;Project&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;WorkspaceId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;UK&lt;/td&gt;&lt;td&gt;KeyPrefix&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Description&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;TemplateType&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Status&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;IsArchived&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;StartDate&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;EndDate&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;CreatedById&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;CreatedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="295" width="220" x="700" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_board" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;Board&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ProjectId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Description&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;CreatedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="134" width="220" x="700" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_column" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;BoardColumn&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;BoardId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;WipLimit&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;PositionOrder&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;ColorHex&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="170" width="220" x="700" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_swimlane" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;Swimlane&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;BoardId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;PositionOrder&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="130" width="220" x="700" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_task" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;TaskItem&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ProjectId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;BoardColumnId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;SwimlaneId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Title&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Description&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Priority&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Status&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;StartDate&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;DueDate&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;EstimatedHours&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;ActualHours&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;PositionOrder&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;IsMilestone&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;IsTemplate&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;IsArchived&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;ConcurrencyToken&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;CreatedById&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;CreatedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="450" width="230" x="1040" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Q7vPAllmTLNX5Nve2UCd-5" edge="1" parent="1" source="tbl_tassign" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="tbl_subtask" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tassign" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;TaskAssignment&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;38&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK,FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;TaskItemId&lt;/b&gt;&lt;/u&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;PK,FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;UserId&lt;/b&gt;&lt;/u&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;AssignedById&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;AssignedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="111.5" width="230" x="1040" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_subtask" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;Subtask&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;TaskItemId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Title&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;IsCompleted&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;PositionOrder&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;CompletedAt&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;CompletedById&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="190" width="230" x="1040" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_label" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;Label&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ProjectId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;ColorHex&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="111.5" width="210" x="1380" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tasklabel" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;TaskLabel&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;38&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK,FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;TaskItemId&lt;/b&gt;&lt;/u&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;PK,FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;LabelId&lt;/b&gt;&lt;/u&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="90" width="210" x="1380" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tdep" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;TaskDependency&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;PredecessorTaskId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;SuccessorTaskId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;DependencyType&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;LagDays&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="150" width="210" x="1380" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tcomment" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;TaskComment&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;TaskItemId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;AuthorId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ParentCommentId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Content&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;CreatedAt&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;UpdatedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="190" width="210" x="1380" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_tattach" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;TaskAttachment&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;TaskItemId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;UploadedById&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;FileName&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;FilePathUrl&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;ContentType&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;FileSizeBytes&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;UploadedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="210" width="220" x="1690" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_timelog" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;TimeLog&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;TaskItemId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;UserId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;StartTime&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;EndTime&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;DurationMinutes&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;IsTimerRunning&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Notes&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;LoggedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="230" width="220" x="1690" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_notif" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;Notification&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;RecipientUserId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ActorUserId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;TaskItemId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ProjectId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Type&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Title&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Message&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;IsRead&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;CreatedAt&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="250" width="220" x="1690" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_activity" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;ActivityLog&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (bigint)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;WorkspaceId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ProjectId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;TaskItemId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ActorUserId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;ActionType&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;EntityName&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;EntityId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;OldValuesJson&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;NewValuesJson&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Timestamp&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="275" width="220" x="380" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="tbl_automation" parent="1" style="text;html=1;strokeColor=none;fillColor=none;overflow=fill;" value="&lt;table style=&#39;width:100%;border-collapse:collapse;color:#ffffff;font-family:Arial;font-size:11px;&#39; border=&#39;1&#39; bordercolor=&#39;#ffffff&#39; cellpadding=&#39;4&#39;&gt;&lt;tr style=&#39;background:#1a1a1a;font-weight:bold;text-align:center;&#39;&gt;&lt;td colspan=&#39;2&#39;&gt;AutomationRule&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td width=&#39;28&#39; align=&#39;center&#39;&gt;&lt;b&gt;PK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;u&gt;&lt;b&gt;Id&lt;/b&gt;&lt;/u&gt; (int)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;ProjectId&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Name&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;TriggerType&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;ConditionJson&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;ActionType&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;ActionPayloadJson&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;WebhookUrl&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;IsActive&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td align=&#39;center&#39;&gt;&lt;b&gt;FK&lt;/b&gt;&lt;/td&gt;&lt;td&gt;CreatedById&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="250" width="220" x="60" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="fk1" edge="1" parent="1" source="tbl_workspace" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk2" edge="1" parent="1" source="tbl_wmember" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_workspace">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk3" edge="1" parent="1" source="tbl_wmember" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="341.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk4" edge="1" parent="1" source="tbl_team" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_workspace">
+          <mxGeometry relative="1" x="-0.376" as="geometry">
+            <Array as="points">
+              <mxPoint x="605.1" y="484.6" />
+              <mxPoint x="605.1" y="155" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk5" edge="1" parent="1" source="tbl_tmember" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_team">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk6" edge="1" parent="1" source="tbl_tmember" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_user">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="41.32" y="624.9999999999998" />
+              <mxPoint x="41.32" y="175.0000000000001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk7" edge="1" parent="1" source="tbl_project" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_workspace">
+          <mxGeometry relative="1" x="-0.288" as="geometry">
+            <Array as="points">
+              <mxPoint x="645" y="185.2" />
+              <mxPoint x="645" y="121.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk8" edge="1" parent="1" source="tbl_board" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_project">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk9" edge="1" parent="1" source="tbl_column" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_board">
+          <mxGeometry relative="1" x="0.0863" as="geometry">
+            <Array as="points">
+              <mxPoint x="662.7" y="723.3" />
+              <mxPoint x="662.7" y="477" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk10" edge="1" parent="1" source="tbl_swimlane" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_board">
+          <mxGeometry relative="1" x="-0.4418" as="geometry">
+            <Array as="points">
+              <mxPoint x="944.7" y="895" />
+              <mxPoint x="944.7" y="477" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk11" edge="1" parent="1" source="tbl_task" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_project">
+          <mxGeometry relative="1" x="0.0206" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="285" />
+              <mxPoint x="980" y="211" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk12" edge="1" parent="1" source="tbl_task" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_column">
+          <mxGeometry relative="1" x="-0.0746" as="geometry">
+            <Array as="points">
+              <mxPoint x="1106.9" y="550.8" />
+              <mxPoint x="680.4" y="550.8" />
+              <mxPoint x="680.4" y="695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk13" edge="1" parent="1" source="tbl_task" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_swimlane">
+          <mxGeometry relative="1" x="-0.0837" as="geometry">
+            <Array as="points">
+              <mxPoint x="983" y="316" />
+              <mxPoint x="983" y="925" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk14" edge="1" parent="1" source="tbl_tassign" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_task">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk15" edge="1" parent="1" source="tbl_subtask" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_task">
+          <mxGeometry relative="1" x="0.4491" as="geometry">
+            <Array as="points">
+              <mxPoint x="1012.2" y="835" />
+              <mxPoint x="1012.2" y="472.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk16" edge="1" parent="1" source="tbl_label" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_project">
+          <mxGeometry relative="1" x="0.3644" as="geometry">
+            <Array as="points">
+              <mxPoint x="1485" y="25.7" />
+              <mxPoint x="977.2" y="25.7" />
+              <mxPoint x="977.2" y="174" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk17" edge="1" parent="1" source="tbl_tasklabel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_task">
+          <mxGeometry relative="1" x="0.1489" as="geometry">
+            <Array as="points">
+              <mxPoint x="1297.17" y="254" />
+              <mxPoint x="1297.17" y="254" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk18" edge="1" parent="1" source="tbl_tasklabel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_label">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk19" edge="1" parent="1" source="tbl_tdep" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_task">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1307.2" y="435" />
+              <mxPoint x="1307.2" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk20" edge="1" parent="1" source="tbl_tcomment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_task">
+          <mxGeometry relative="1" x="0.1966" as="geometry">
+            <Array as="points">
+              <mxPoint x="1324.7" y="712.7" />
+              <mxPoint x="1324.7" y="373.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk21" edge="1" parent="1" source="tbl_tattach" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_task">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1592.17" y="207.3" />
+              <mxPoint x="1592.17" y="207.3" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk22" edge="1" parent="1" source="tbl_timelog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_task">
+          <mxGeometry relative="1" x="0.065" as="geometry">
+            <Array as="points">
+              <mxPoint x="1628" y="435" />
+              <mxPoint x="1628" y="319.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk23" edge="1" parent="1" source="tbl_notif" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_task">
+          <mxGeometry relative="1" x="0.0882" as="geometry">
+            <Array as="points">
+              <mxPoint x="1671.2" y="725" />
+              <mxPoint x="1671.2" y="546.8" />
+              <mxPoint x="1201.1" y="546.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk24" edge="1" parent="1" source="tbl_activity" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_workspace">
+          <mxGeometry relative="1" x="-0.0068" as="geometry">
+            <Array as="points">
+              <mxPoint x="638.4" y="657.5" />
+              <mxPoint x="638.4" y="140.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fk25" edge="1" parent="1" source="tbl_automation" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#FFFFFF;endArrow=block;endFill=1;" target="tbl_project">
+          <mxGeometry relative="1" x="0.0873" as="geometry">
+            <Array as="points">
+              <mxPoint x="653" y="906" />
+              <mxPoint x="653" y="207.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Q7vPAllmTLNX5Nve2UCd-2" edge="1" parent="1" source="tbl_team" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;" target="tbl_team">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
