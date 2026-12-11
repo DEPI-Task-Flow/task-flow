@@ -271,6 +271,28 @@
               </button>
               <button
                 type="button"
+                id="deleteWorkspaceBtn"
+                class="btn btn-outline-danger btn-sm rounded-1 fw-semibold d-inline-flex align-items-center gap-1"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteWorkspaceModal"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 6h18M8 6V4h8v2m-1 0v14H9V6h6z" />
+                </svg>
+                <span>Delete Workspace</span>
+              </button>
+              <button
+                type="button"
                 class="btn btn-dark btn-sm rounded-1 fw-semibold"
                 data-bs-toggle="modal"
                 data-bs-target="#createProjectModal"
@@ -867,6 +889,82 @@
               </button>
               <button type="submit" class="btn btn-dark btn-sm fw-semibold">
                 Create Workspace
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Workspace Modal -->
+    <div
+      class="modal fade"
+      id="deleteWorkspaceModal"
+      tabindex="-1"
+      aria-labelledby="deleteWorkspaceTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-1">
+          <form id="deleteWorkspaceForm">
+            <div class="modal-header py-3 px-4">
+              <h2
+                class="modal-title fs-6 fw-bold text-danger"
+                id="deleteWorkspaceTitle"
+              >
+                Delete Workspace
+              </h2>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body p-4">
+              <p class="mb-3">
+                Are you sure you want to permanently delete
+                <strong id="deleteWorkspaceTargetName"></strong>?
+              </p>
+              <div
+                class="alert alert-danger rounded-1 py-2 px-3 small mb-3"
+                role="alert"
+              >
+                This will permanently remove this workspace along with its
+                projects, boards, tasks, and team memberships. This action
+                cannot be undone.
+              </div>
+              <div class="mb-0">
+                <label
+                  for="deleteWorkspaceConfirmInput"
+                  class="form-label fw-semibold small"
+                >
+                  Type <strong id="deleteWorkspaceConfirmLabel"></strong> to
+                  confirm
+                </label>
+                <input
+                  id="deleteWorkspaceConfirmInput"
+                  type="text"
+                  class="form-control form-control-sm rounded-1"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+            <div class="modal-footer py-2 px-4">
+              <button
+                type="button"
+                class="btn btn-light btn-sm"
+                data-bs-dismiss="modal"
+              >
+                Cancel
+              </button>
+              <button
+                id="confirmDeleteWorkspaceBtn"
+                type="submit"
+                class="btn btn-danger btn-sm fw-semibold"
+                disabled
+              >
+                Delete Workspace
               </button>
             </div>
           </form>

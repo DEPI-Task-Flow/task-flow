@@ -62,7 +62,8 @@
 }
 
 .directory__btn-primary,
-.directory__btn-secondary {
+.directory__btn-secondary,
+.directory__btn-danger {
     height: var(--sp-32);
     font-size: var(--fs-12);
     border-radius: var(--sp-2);

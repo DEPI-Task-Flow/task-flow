@@ -94,6 +94,20 @@
                 data-bs-target="#createWorkspaceModal">
           + New Workspace
         </button>
+
+        @if (Model.CanDeleteWorkspace)
+        {
+          <button class="btn btn-outline-danger btn-sm directory__btn-danger d-inline-flex align-items-center gap-1"
+                  type="button"
+                  data-bs-toggle="modal"
+                  data-bs-target="#deleteWorkspaceModal"
+                  aria-label="Delete @Model.ActiveWorkspace.Name">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18M8 6V4h8v2m-1 0v14H9V6h6z" />
+            </svg>
+            <span>Delete Workspace</span>
+          </button>
+        }
       </div>
 
       <div class="d-flex flex-wrap align-items-center gap-2">
@@ -365,6 +379,11 @@
 </section>
 
 <partial name="_CreateWorkspaceModal" model="new CreateWorkspaceVM()" />
+
+@if (Model.CanDeleteWorkspace)
+{
+  <partial name="_DeleteWorkspaceModal" model="Model" />
+}
 
 @if (Model.ActiveWorkspace != null && Model.CanManageWorkspace)
 {

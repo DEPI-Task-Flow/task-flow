@@ -23,4 +23,30 @@
       document.getElementById("editProjectEndDate").value = btn.dataset.projectEnddate || "";
     });
   }
+
+  // 3. Require typing active workspace name to confirm workspace deletion
+  const deleteWorkspaceModal = document.getElementById("deleteWorkspaceModal");
+  if (deleteWorkspaceModal) {
+    const confirmInput = document.getElementById("deleteWorkspaceConfirmInput");
+    const confirmBtn = document.getElementById("confirmDeleteWorkspaceBtn");
+
+    if (confirmInput && confirmBtn) {
+      const expectedName = (confirmInput.dataset.expectedName || "").trim();
+
+      const updateConfirmState = () => {
+        confirmBtn.disabled = confirmInput.value.trim() !== expectedName;
+      };
+
+      confirmInput.addEventListener("input", updateConfirmState);
+
+      deleteWorkspaceModal.addEventListener("shown.bs.modal", () => {
+        confirmInput.focus();
+      });
+
+      deleteWorkspaceModal.addEventListener("hidden.bs.modal", () => {
+        confirmInput.value = "";
+        confirmBtn.disabled = true;
+      });
+    }
+  }
 });

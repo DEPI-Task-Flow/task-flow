@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Taskflow_DataAccess.Repository.IRepository;
+using Taskflow_Model.Models.Tasks;
 using Taskflow_Model.Models.Workspaces;
 using Taskflow_Model.ViewModels.Workspaces;
 
@@ -33,15 +34,16 @@ namespace Taskflow_Web.Controllers
             var memberships = (await _unitOfWork.WorkspaceMembers.GetAllAsync(
                 filter: wm => wm.UserId == userId && wm.InvitationStatus == "Active",
                 includeProperties: "Workspace"
-            )).ToList();
+            ))
+            .OrderByDescending(m => m.Workspace.CreatedAt)
+            .ToList();
 
             var workspaces = memberships
                 .Select(m => m.Workspace)
-                .OrderByDescending(w => w.CreatedAt)
                 .ToList();
 
             var activeMembership = workspaceId.HasValue
-                ? memberships.FirstOrDefault(m => m.WorkspaceId == workspaceId.Value)
+                ? memberships.FirstOrDefault(m => m.WorkspaceId == workspaceId.Value) ?? memberships.FirstOrDefault()
                 : memberships.FirstOrDefault();
 
             var activeWorkspace = activeMembership?.Workspace;
@@ -51,6 +53,7 @@ namespace Taskflow_Web.Controllers
                 Workspaces = workspaces,
                 ActiveWorkspace = activeWorkspace,
                 CurrentUserRole = activeMembership?.Role,
+                CanDeleteWorkspace = activeWorkspace != null && activeWorkspace.OwnerId == userId,
                 SearchQuery = search,
                 StatusFilter = string.IsNullOrWhiteSpace(status) ? "All" : status,
                 SortBy = string.IsNullOrWhiteSpace(sort) ? "updated" : sort,
@@ -68,6 +71,7 @@ namespace Taskflow_Web.Controllers
             )).ToList();
 
             // KPI counts across the active workspace
+            vm.TotalProjectsCount = workspaceProjects.Count;
             vm.ActiveProjectsCount = workspaceProjects.Count(p => p.Status == "Active" && !p.IsArchived);
             vm.InReviewProjectsCount = workspaceProjects.Count(p => p.Status == "In Review" && !p.IsArchived);
             vm.CompletedProjectsCount = workspaceProjects.Count(p => p.Status == "Completed" || p.IsArchived);
@@ -236,16 +240,106 @@ namespace Taskflow_Web.Controllers
             if (workspace == null) return NotFound();
             if (workspace.OwnerId != userId) return Forbid();
 
-            if (await _unitOfWork.Projects.AnyAsync(p => p.WorkspaceId == id))
+            var workspaceName = workspace.Name;
+
+            await _unitOfWork.ExecuteInTransactionAsync(async () =>
             {
-                TempData["Error"] = "Delete all projects inside this workspace before removing it.";
-                return RedirectToAction(nameof(Index), new { workspaceId = id });
-            }
+                var projects = (await _unitOfWork.Projects.GetAllAsync(
+                    filter: p => p.WorkspaceId == id)).ToList();
 
-            _unitOfWork.Workspaces.Remove(workspace);
-            await _unitOfWork.SaveAsync();
+                var projectIds = projects.Select(p => p.Id).ToHashSet();
 
-            TempData["Success"] = "Workspace deleted.";
+                var tasks = projectIds.Count > 0
+                    ? (await _unitOfWork.TaskItems.GetAllAsync(
+                        filter: t => projectIds.Contains(t.ProjectId),
+                        tracked: true)).ToList()
+                    : new List<TaskItem>();
+
+                var taskIds = tasks.Select(t => t.Id).ToHashSet();
+
+                var activityLogs = (await _unitOfWork.ActivityLogs.GetAllAsync(
+                    filter: al => al.WorkspaceId == id
+                                  || (al.ProjectId.HasValue && projectIds.Contains(al.ProjectId.Value))
+                                  || (al.TaskItemId.HasValue && taskIds.Contains(al.TaskItemId.Value)),
+                    tracked: true)).ToList();
+
+                if (activityLogs.Count > 0)
+                {
+                    _unitOfWork.ActivityLogs.RemoveRange(activityLogs);
+                }
+
+                if (projectIds.Count > 0)
+                {
+                    var notifications = (await _unitOfWork.Notifications.GetAllAsync(
+                        filter: n => (n.ProjectId.HasValue && projectIds.Contains(n.ProjectId.Value))
+                                     || (n.TaskItemId.HasValue && taskIds.Contains(n.TaskItemId.Value)),
+                        tracked: true)).ToList();
+
+                    if (notifications.Count > 0)
+                    {
+                        _unitOfWork.Notifications.RemoveRange(notifications);
+                    }
+
+                    var labels = (await _unitOfWork.Labels.GetAllAsync(
+                        filter: l => projectIds.Contains(l.ProjectId))).ToList();
+                    var labelIds = labels.Select(l => l.Id).ToHashSet();
+
+                    if (taskIds.Count > 0 || labelIds.Count > 0)
+                    {
+                        var taskLabels = (await _unitOfWork.TaskLabels.GetAllAsync(
+                            filter: tl => taskIds.Contains(tl.TaskItemId) || labelIds.Contains(tl.LabelId),
+                            tracked: true)).ToList();
+
+                        if (taskLabels.Count > 0)
+                        {
+                            _unitOfWork.TaskLabels.RemoveRange(taskLabels);
+                        }
+                    }
+
+                    if (taskIds.Count > 0)
+                    {
+                        var dependencies = (await _unitOfWork.TaskDependencies.GetAllAsync(
+                            filter: td => taskIds.Contains(td.PredecessorTaskId) || taskIds.Contains(td.SuccessorTaskId),
+                            tracked: true)).ToList();
+
+                        if (dependencies.Count > 0)
+                        {
+                            _unitOfWork.TaskDependencies.RemoveRange(dependencies);
+                        }
+
+                        var comments = (await _unitOfWork.TaskComments.GetAllAsync(
+                            filter: c => taskIds.Contains(c.TaskItemId),
+                            tracked: true)).ToList();
+
+                        if (comments.Count > 0)
+                        {
+                            if (comments.Any(c => c.ParentCommentId.HasValue))
+                            {
+                                foreach (var reply in comments.Where(c => c.ParentCommentId.HasValue))
+                                {
+                                    reply.ParentCommentId = null;
+                                }
+                                await _unitOfWork.SaveAsync();
+                            }
+
+                            _unitOfWork.TaskComments.RemoveRange(comments);
+                        }
+
+                        _unitOfWork.TaskItems.RemoveRange(tasks);
+                    }
+
+                    await _unitOfWork.SaveAsync();
+                }
+                else if (activityLogs.Count > 0)
+                {
+                    await _unitOfWork.SaveAsync();
+                }
+
+                _unitOfWork.Workspaces.Remove(workspace);
+                await _unitOfWork.SaveAsync();
+            });
+
+            TempData["Success"] = $"Workspace '{workspaceName}' deleted.";
             return RedirectToAction(nameof(Index));
         }
 

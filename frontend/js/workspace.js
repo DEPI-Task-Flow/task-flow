@@ -12,7 +12,21 @@
     const workspaceSwitcher = document.getElementById('workspaceSwitcher');
 
     const createWorkspaceForm = document.getElementById('createWorkspaceForm');
+    const deleteWorkspaceBtn = document.getElementById('deleteWorkspaceBtn');
+    const deleteWorkspaceModalEl = document.getElementById(
+      'deleteWorkspaceModal',
+    );
+    const deleteWorkspaceForm = document.getElementById('deleteWorkspaceForm');
     const createProjectForm = document.getElementById('createProjectForm');
+
+    function syncWorkspaceControls() {
+      if (!workspaceSwitcher) return;
+      const hasWorkspaces = workspaceSwitcher.options.length > 0;
+      workspaceSwitcher.disabled = !hasWorkspaces;
+      if (deleteWorkspaceBtn) {
+        deleteWorkspaceBtn.disabled = !hasWorkspaces;
+      }
+    }
 
     const { escapeHtml } = window.TaskFlow;
 
@@ -101,6 +115,7 @@
         option.textContent = name;
         option.selected = true;
         workspaceSwitcher.appendChild(option);
+        syncWorkspaceControls();
 
         createWorkspaceForm.reset();
         window.bootstrap?.Modal.getInstance(
@@ -108,6 +123,64 @@
         )?.hide();
       });
     }
+
+    // Delete Workspace modal handler
+    if (deleteWorkspaceModalEl && deleteWorkspaceForm && workspaceSwitcher) {
+      const targetNameEl = document.getElementById('deleteWorkspaceTargetName');
+      const confirmLabelEl = document.getElementById(
+        'deleteWorkspaceConfirmLabel',
+      );
+      const confirmInput = document.getElementById(
+        'deleteWorkspaceConfirmInput',
+      );
+      const confirmBtn = document.getElementById('confirmDeleteWorkspaceBtn');
+      let expectedName = '';
+
+      deleteWorkspaceModalEl.addEventListener('show.bs.modal', () => {
+        const selectedOption =
+          workspaceSwitcher.options[workspaceSwitcher.selectedIndex];
+        expectedName = (selectedOption?.textContent || '').trim();
+        if (targetNameEl) targetNameEl.textContent = expectedName;
+        if (confirmLabelEl) confirmLabelEl.textContent = expectedName;
+        if (confirmInput) {
+          confirmInput.value = '';
+          confirmInput.placeholder = expectedName;
+        }
+        if (confirmBtn) confirmBtn.disabled = true;
+      });
+
+      deleteWorkspaceModalEl.addEventListener('shown.bs.modal', () => {
+        confirmInput?.focus();
+      });
+
+      deleteWorkspaceModalEl.addEventListener('hidden.bs.modal', () => {
+        if (confirmInput) confirmInput.value = '';
+        if (confirmBtn) confirmBtn.disabled = true;
+      });
+
+      confirmInput?.addEventListener('input', () => {
+        if (confirmBtn) {
+          confirmBtn.disabled =
+            !expectedName || confirmInput.value.trim() !== expectedName;
+        }
+      });
+
+      deleteWorkspaceForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const idx = workspaceSwitcher.selectedIndex;
+        if (idx < 0) return;
+
+        workspaceSwitcher.remove(idx);
+        if (workspaceSwitcher.options.length > 0) {
+          workspaceSwitcher.selectedIndex = 0;
+        }
+        syncWorkspaceControls();
+
+        window.bootstrap?.Modal.getInstance(deleteWorkspaceModalEl)?.hide();
+      });
+    }
+
+    syncWorkspaceControls();
 
     // Create Project modal handler
     if (createProjectForm) {

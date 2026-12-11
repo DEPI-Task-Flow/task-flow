@@ -1,4 +1,5 @@
-﻿using Taskflow_DataAccess.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using Taskflow_DataAccess.Data;
 using Taskflow_DataAccess.Repository.IRepository;
 using Taskflow_Model.Models.Collaboration;
 using Taskflow_Model.Models.Projects;
@@ -69,6 +70,17 @@ namespace Taskflow_DataAccess.Repository
         public async Task<int> SaveAsync()
         {
             return await _db.SaveChangesAsync();
+        }
+
+        public async Task ExecuteInTransactionAsync(Func<Task> operation)
+        {
+            var strategy = _db.Database.CreateExecutionStrategy();
+            await strategy.ExecuteAsync(async () =>
+            {
+                await using var transaction = await _db.Database.BeginTransactionAsync();
+                await operation();
+                await transaction.CommitAsync();
+            });
         }
     }
 }

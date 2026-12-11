@@ -11,8 +11,10 @@ namespace Taskflow_Model.ViewModels.Workspaces
         public string CurrentUserRole { get; set; }
         public bool CanManageWorkspace =>
             CurrentUserRole == "Owner" || CurrentUserRole == "Admin";
+        public bool CanDeleteWorkspace { get; set; }
 
         // Summary KPIs
+        public int TotalProjectsCount { get; set; }
         public int ActiveProjectsCount { get; set; }
         public int InReviewProjectsCount { get; set; }
         public int CompletedProjectsCount { get; set; }

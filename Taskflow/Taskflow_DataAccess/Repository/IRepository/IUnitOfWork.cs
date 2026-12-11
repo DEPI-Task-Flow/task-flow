@@ -37,5 +37,7 @@ namespace Taskflow_DataAccess.Repository.IRepository
         IRepository<ActivityLog> ActivityLogs { get; }
 
         Task<int> SaveAsync();
+
+        Task ExecuteInTransactionAsync(Func<Task> operation);
     }
 }

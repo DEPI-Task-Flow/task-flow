@@ -1,0 +1,66 @@
+@model Taskflow_Model.ViewModels.Workspaces.WorkspaceDirectoryVM
+@{
+  var workspace = Model.ActiveWorkspace;
+  var projectCount = Model.TotalProjectsCount;
+  var memberCount = Model.TotalMembersCount;
+}
+
+<div class="modal fade" id="deleteWorkspaceModal" tabindex="-1" aria-labelledby="deleteWorkspaceTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-1">
+      <form asp-controller="Workspace" asp-action="Delete" asp-route-id="@workspace.Id" method="post">
+        <div class="modal-header py-3 px-4">
+          <h2 class="modal-title fs-6 fw-bold text-danger" id="deleteWorkspaceTitle">Delete Workspace</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <p class="mb-3">
+            Are you sure you want to permanently delete <strong>@workspace.Name</strong>?
+          </p>
+
+          <div class="alert alert-danger rounded-1 py-2 px-3 small mb-3" role="alert">
+            @if (projectCount > 0)
+            {
+              <span>
+                This will permanently remove <strong>@projectCount @(projectCount == 1 ? "project" : "projects")</strong>,
+                all boards, tasks, comments, teams, and <strong>@memberCount @(memberCount == 1 ? "member" : "members")</strong>
+                associated with this workspace. This action cannot be undone.
+              </span>
+            }
+            else
+            {
+              <span>
+                This will permanently remove this workspace, its teams, and
+                <strong>@memberCount @(memberCount == 1 ? "member" : "members")</strong>.
+                This action cannot be undone.
+              </span>
+            }
+          </div>
+
+          <div class="mb-0">
+            <label for="deleteWorkspaceConfirmInput" class="form-label fw-semibold small">
+              Type <strong>@workspace.Name</strong> to confirm
+            </label>
+            <input id="deleteWorkspaceConfirmInput"
+                   type="text"
+                   class="form-control form-control-sm rounded-1"
+                   placeholder="@workspace.Name"
+                   data-expected-name="@workspace.Name"
+                   autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="modal-footer py-2 px-4">
+          <button class="btn btn-light btn-sm" type="button" data-bs-dismiss="modal">Cancel</button>
+          <button id="confirmDeleteWorkspaceBtn"
+                  class="btn btn-danger btn-sm fw-semibold"
+                  type="submit"
+                  disabled>
+            Delete Workspace
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
